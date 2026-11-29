@@ -72,7 +72,7 @@ export const COHORTS = Object.freeze([
       "1회 일정·할 일 비서 + 업무 자동화(블로그·SNS)",
       "2회 나만의 지식창고(LLM Wiki) + 내 홈페이지",
       "3회 캐릭터 시트 + 쇼츠 + 롱폼",
-      "4회 주문 자동화 + 관리 자동화(대시보드)",
+      "4회 나만의 대시보드 만들기",
     ],
     // 커리큘럼 페이지: GitHub Pages(aihubos/builderslab-batch1)에서 VPS로 이전(2026-11-29).
     // aibuilderslab.kr/curriculum/ 는 builderslab-batch1 저장소에서 5분마다 자동 동기화됩니다.
