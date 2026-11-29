@@ -228,19 +228,23 @@ expect(!jsonLdOf(loungeHtml).length && !jsonLdOf(uploadHtml).length, "검색 제
 
 // 2026-11 커리큘럼 스타일: 1기·2기 커리큘럼 진입, 내비 커리큘럼 항목, 공통 토큰
 const { curriculumHtml, cohortLinksHtml, curriculumUrlOf } = await import(new URL("./render-lounge.mjs", import.meta.url).href);
-const COHORT1_CURRICULUM = "https://lounge.ai-hub-os.com/curriculum/cohort1.html";
+const COHORT1_CURRICULUM = "https://aibuilderslab.kr/curriculum/cohort1.html";
 const cohort1 = cohortData.find((cohort) => cohort.id === "1");
 const cohort2 = cohortData.find((cohort) => cohort.id === "2");
-expect(cohort1?.curriculumUrl === COHORT1_CURRICULUM && cohort1?.curriculumOverviewUrl === "https://lounge.ai-hub-os.com/curriculum/", "1기 커리큘럼 주소가 cohorts.js에 없습니다.");
+expect(cohort1?.curriculumUrl === COHORT1_CURRICULUM && cohort1?.curriculumOverviewUrl === "https://aibuilderslab.kr/curriculum/", "1기 커리큘럼 주소가 cohorts.js에 없습니다.");
 expect(cohort2 && "curriculumUrl" in cohort2, "2기 항목에 curriculumUrl 칸이 없습니다(없으면 null).");
 const heroHtml = loungeHtml.slice(loungeHtml.indexOf('class="lx-hero"'), loungeHtml.indexOf("SAMPLE VIDEOS"));
 expect(heroHtml.includes('id="curriculum"'), "라운지 홈 첫 화면에 커리큘럼 바로가기(#curriculum)가 없습니다.");
 expect(heroHtml.indexOf('id="curriculum"') < heroHtml.indexOf('class="lx-recruit '), "커리큘럼 바로가기가 모집 카드보다 먼저 나와야 합니다.");
-expect(new RegExp(`<a class="lx-curri-card" href="${COHORT1_CURRICULUM.replaceAll(".", "\\.")}" target="_blank" rel="noopener" data-curriculum="1">`).test(heroHtml), "첫 화면에 1기 커리큘럼 링크 카드(새 창)가 없습니다.");
-const extLinks = [...loungeHtml.matchAll(/<a [^>]*href="https:\/\/lounge\.ai-hub-os\.com[^"]*"[^>]*>[\s\S]*?<\/a>/g)].map((match) => match[0]);
-expect(extLinks.length >= 3 && extLinks.every((link) => link.includes('target="_blank"') && link.includes('rel="noopener"') && link.includes("↗") && link.includes("(새 창, 외부 사이트)")), "외부 커리큘럼 링크는 모두 새 창 + ↗ 표시여야 합니다.");
+// 같은 사이트(aibuilderslab.kr)로 옮긴 커리큘럼은 상대 경로 + 같은 창으로 엽니다.
+expect(heroHtml.includes('<a class="lx-curri-card" href="/curriculum/cohort1.html" data-curriculum="1">'), "첫 화면에 1기 커리큘럼 링크 카드(같은 사이트)가 없습니다.");
+const sameSiteCurri = [...loungeHtml.matchAll(/<a [^>]*href="\/curriculum\/[^"]*"[^>]*>[\s\S]*?<\/a>/g)].map((match) => match[0]);
+expect(sameSiteCurri.length >= 3 && sameSiteCurri.every((link) => !link.includes('target="_blank"') && !link.includes("(새 창, 외부 사이트)")), "같은 사이트 커리큘럼 링크는 새 창·외부 표시 없이 열려야 합니다.");
+expect(!/href="https:\/\/lounge\.ai-hub-os\.com\/curriculum/.test(loungeHtml + applyHtml), "라운지에 예전 커리큘럼 주소(lounge.ai-hub-os.com/curriculum)가 남아 있습니다.");
 if (curriculumUrlOf(cohort2.curriculumUrl)) {
-  expect(heroHtml.includes(`href="${cohort2.curriculumUrl}"`) && !heroHtml.includes('data-curriculum="2" data-curriculum-pending'), "2기 커리큘럼 주소가 있는데 첫 화면 카드가 링크가 아닙니다.");
+  const c2 = new URL(cohort2.curriculumUrl);
+  const c2href = c2.hostname === "aibuilderslab.kr" ? c2.pathname : cohort2.curriculumUrl;
+  expect(heroHtml.includes(`href="${c2href}"`) && !heroHtml.includes('data-curriculum="2" data-curriculum-pending'), "2기 커리큘럼 주소가 있는데 첫 화면 카드가 링크가 아닙니다.");
 } else {
   expect(/<a class="lx-curri-card is-pending" href="\/lounge\/apply\/#cohort-2" data-curriculum="2" data-curriculum-pending>[\s\S]*?2기 커리큘럼 <span class="lx-curri-state">준비 중<\/span>/.test(heroHtml), "2기 커리큘럼 카드가 ‘준비 중’ + 기수 신청 2기 안내 링크가 아닙니다.");
   expect(applyHtml.includes('id="cohort-2"') && applyHtml.includes("2기 커리큘럼 준비 중"), "2기 준비 중 링크가 가리키는 기수 신청 2기 안내가 없습니다.");

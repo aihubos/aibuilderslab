@@ -46,10 +46,10 @@ export const COHORTS = Object.freeze([
     deadline: null, // TODO(운영자)
     flowTitle: null,
     flow: [],
-    // 커리큘럼 페이지: 아직 없습니다(2026-11-20 기준 cohort2.html 등 404).
-    // 페이지 생기면 여기에 URL을 넣고 npm run build 하세요. 홈 카드가 ‘준비 중’에서 링크 카드로 바뀝니다.
-    curriculumUrl: null,
-    curriculumOverviewUrl: null,
+    // 커리큘럼(2기 모집) 페이지: GitHub Pages(aihubos/builderslab-batch2)에서 VPS로 이전(2026-11-29).
+    // aibuilderslab.kr/curriculum/cohort2/ 는 builderslab-batch2 저장소에서 5분마다 자동 동기화됩니다.
+    curriculumUrl: "https://aibuilderslab.kr/curriculum/cohort2/",
+    curriculumOverviewUrl: "https://aibuilderslab.kr/curriculum/cohort2/",
   },
   {
     id: "1",
@@ -59,7 +59,7 @@ export const COHORTS = Object.freeze([
     summary: "4주 동안 매주 한 번, 회마다 두 가지씩 내 AI 도구를 만들어요.",
     graduates: null, // TODO(운영자): 1기 수료생 수
     target: "무료 설치반을 들은 분",
-    schedule: "2026년 11월 시작 · 평일 수 오전 10~12시 · 오후 14~16시 (11/11~12/2) · 주말 토 10~12시 (11/14~12/5)",
+    schedule: "2026년 11월 시작 · 평일 수 오전 10~12시 · 오후 13:30~15:30 (11/11~12/2) · 주말 토 10~12시 (11/14~12/5)",
     sessions: { count: 4, hours: 2 },
     sessionsNote: "강사 시연을 보고, 공통 예제를 따라 한 뒤, 내 주제로 바꿉니다.",
     price: 120000,
@@ -74,9 +74,10 @@ export const COHORTS = Object.freeze([
       "3회 캐릭터 시트 + 쇼츠 + 롱폼",
       "4회 주문 자동화 + 관리 자동화(대시보드)",
     ],
-    // 커리큘럼 페이지 (외부 사이트 lounge.ai-hub-os.com, 2026-11-20 200 응답 확인)
-    curriculumUrl: "https://lounge.ai-hub-os.com/curriculum/cohort1.html", // 회차별 안내
-    curriculumOverviewUrl: "https://lounge.ai-hub-os.com/curriculum/", // 모집·커리큘럼 전체
+    // 커리큘럼 페이지: GitHub Pages(aihubos/builderslab-batch1)에서 VPS로 이전(2026-11-29).
+    // aibuilderslab.kr/curriculum/ 는 builderslab-batch1 저장소에서 5분마다 자동 동기화됩니다.
+    curriculumUrl: "https://aibuilderslab.kr/curriculum/cohort1.html", // 회차별 안내
+    curriculumOverviewUrl: "https://aibuilderslab.kr/curriculum/", // 모집·커리큘럼 전체
   },
 ]);
 
