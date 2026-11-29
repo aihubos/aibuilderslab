@@ -6,10 +6,8 @@ window.AI_BUILDERS_CONFIG = Object.freeze({
     kakaoGroup: "https://open.kakao.com/o/grZIANIi",
   }),
   course: Object.freeze({
-    duration: "3시간",
-    price: "20,000원",
-    additionalTime: "그 외 시간 별도 협의",
-    capacity: "최대 3명",
+    sessions: "무료 설치 1차시 + 정규과정 4차시",
+    duration: "각 2시간",
     locationLabel: "동탄",
     weekdays: "수요일·토요일",
     preparation: "개인 노트북과 충전기",

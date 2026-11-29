@@ -64,8 +64,9 @@ function expect(condition, message) {
 expect((indexHtml.match(/data-primary-cta/g) || []).length >= 4, "주요 카카오 CTA가 충분하지 않습니다.");
 expect(indexHtml.includes('data-contact-key="kakaoProfile"'), "개인 카카오 CTA 설정이 없습니다.");
 expect(indexHtml.includes("수요일·토요일"), "정기 운영 요일이 없습니다.");
-expect(indexHtml.includes("20,000원") && indexHtml.includes("최대 3명"), "현재 가격 또는 정원이 없습니다.");
-expect(indexHtml.includes("그 외 시간 별도 협의"), "추가 시간 협의 안내가 없습니다.");
+expect(indexHtml.includes("무료 설치 1차시") && indexHtml.includes("정규과정 4차시") && indexHtml.includes("각 2시간"), "현재 과정 구성(무료 설치 1차시 + 정규과정 4차시, 각 2시간)이 없습니다.");
+expect(!/(?<![0-9,])20,000원|"price":"20000"|최대 3명/.test(indexHtml), "예전 가격(3시간 20,000원·최대 3명)이 남아 있습니다.");
+expect(!/(?<![0-9,])20,000원|"price": "20000"/.test(hermesHtml), "Hermes 페이지에 예전 가격이 남아 있습니다.");
 expect((indexHtml.match(/class="course-option(?: |")/g) || []).length === 5, "교육 과정 다섯 개가 모두 표시되지 않습니다.");
 expect(indexHtml.includes("텔레그램 연결, Gateway, 자동화는 포함하지 않습니다."), "기본 설치 과정의 제외 범위가 없습니다.");
 expect((indexHtml.match(/logo-shimmer/g) || []).length >= 3, "로고 금속성 스윕 대상이 부족합니다.");
