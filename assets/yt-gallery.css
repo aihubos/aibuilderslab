@@ -1,0 +1,24 @@
+/* 쇼츠·롱폼 예시 영상: 썸네일을 누르면 그 자리에서 재생 (youtube-nocookie) */
+.ytg{margin-top:28px;word-break:keep-all}
+.ytg-head h3,.ytg-head h2{margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.3}
+.ytg-head p{margin:8px 0 0;color:var(--muted,#5b6577);font-size:15px}
+.ytg-group{display:flex;align-items:center;gap:10px;margin:24px 0 12px;font-size:13px;color:var(--muted,#5b6577)}
+.ytg-group span{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--ink,#0b1220);color:#fff;font-weight:700;font-size:12px}
+.ytg-grid{display:grid;gap:16px}
+.ytg-grid-long{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ytg-grid-short{grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px}
+.ytg-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line,#e3e8f0);border-radius:14px;overflow:hidden;min-width:0}
+.ytg-lite,.ytg-card iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#0b1220;border:0}
+.ytg-short .ytg-lite,.ytg-short iframe{aspect-ratio:9/16}
+.ytg-lite img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s ease,opacity .3s ease}
+.ytg-lite:hover img,.ytg-lite:focus-visible img{transform:scale(1.03);opacity:.92}
+.ytg-play{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;border-radius:12px;background:rgba(255,0,0,.92);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.ytg-play::after{content:"";position:absolute;left:26px;top:13px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.ytg-badge{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:999px;background:rgba(11,18,32,.82);color:#fff;font-size:12px;font-weight:700}
+.ytg-lite:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.ytg-text{padding:12px 14px 14px}
+.ytg-text h4{margin:0;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ytg-text p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--muted,#5b6577)}
+.ytg-text small{display:block;margin-top:8px;font-size:12px;color:var(--muted,#5b6577)}
+.ytg-text small a{color:inherit;text-decoration:underline}
+@media (max-width:760px){.ytg-grid-long{grid-template-columns:1fr}.ytg-grid-short{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ytg-play{width:52px;height:36px;margin:-18px 0 0 -26px}.ytg-play::after{left:21px;top:10px;border-width:8px 0 8px 13px}.ytg-text{padding:10px 12px 12px}}
