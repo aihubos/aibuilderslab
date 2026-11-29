@@ -33,7 +33,7 @@ const html = `<!doctype html>
   <meta property="og:url" content="https://aibuilderslab.kr/activities/ai-world-2026/"><meta property="og:image" content="https://aibuilderslab.kr/assets/ai-world-2026/field-104633-1600.webp">
   <meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-09-10T00:00:00+09:00">
   <link rel="icon" href="/assets/favicon.png"><link rel="preload" href="/assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/home.css?v=20260910-aiworld"><link rel="stylesheet" href="./archive.css?v=1">
+  <link rel="stylesheet" href="/home.css?v=20261129-courses"><link rel="stylesheet" href="./archive.css?v=1">
   <script src="./archive.js?v=1" type="module"></script>
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:'AI 이후, 인간의 다음 수. — AI WORLD 2026 현장 리포트',datePublished:'2026-09-10',author:{'@type':'Organization',name:'AI 빌더스 랩',url:'https://aibuilderslab.kr/'},image:'https://aibuilderslab.kr/assets/ai-world-2026/field-104633-1600.webp',about:{'@type':'Event',name:'AI WORLD 2026',startDate:'2026-09-09',location:{'@type':'Place',name:'서울 롯데월드타워 롯데시네마 5층'}},inLanguage:'ko',mainEntityOfPage:'https://aibuilderslab.kr/activities/ai-world-2026/'})}</script>
 </head>
