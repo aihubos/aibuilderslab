@@ -5,6 +5,7 @@
 # into the folders nginx serves. The repos are NOT modified, so GitHub Pages keeps working as-is.
 #   aihubos/builderslab-batch1 (1기)  -> /opt/curriculum/www/batch1  -> https://aibuilderslab.kr/curriculum/
 #   aihubos/builderslab-batch2 (2기)  -> /opt/curriculum/www/batch2  -> https://aibuilderslab.kr/curriculum/cohort2/
+#   aihubos/builderslab-batch3 (3기)  -> /opt/curriculum/www/batch3  -> https://aibuilderslab.kr/curriculum/cohort3/
 # Rewrites (served copy only): GitHub Pages base URLs -> aibuilderslab.kr, and the
 # "빌더스 라운지" nav link (https://lounge.ai-hub-os.com/) -> /lounge/.
 #
@@ -51,3 +52,4 @@ sync_one() {
 
 sync_one batch1 builderslab-batch1 "https://aibuilderslab.kr/curriculum/"
 sync_one batch2 builderslab-batch2 "https://aibuilderslab.kr/curriculum/cohort2/"
+sync_one batch3 builderslab-batch3 "https://aibuilderslab.kr/curriculum/cohort3/"
