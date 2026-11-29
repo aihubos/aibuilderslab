@@ -50,8 +50,13 @@ em { font-style: normal; color: var(--blue); }
 .skip-link { position: fixed; top: 12px; left: 20px; z-index: 100; transform: translateY(-160%); padding: 12px 20px; background: var(--ink); color: var(--white); }
 .skip-link:focus { transform: none; }
 .shell { width: min(100% - var(--gutter) * 2, 1440px); margin-inline: auto; }
-.mentor-character-card { max-width: 720px; }
-.mentor-character-card img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.mentor-namecard { max-width: 1040px; }
+.mentor-namecard-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 28px); align-items: start; }
+.mentor-namecard-pair picture, .mentor-namecard-pair img { display: block; width: 100%; height: auto; }
+.mentor-namecard-pair img { border-radius: var(--radius); }
+@media (max-width: 640px) {
+  .mentor-namecard-pair { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; }
+}
 .section-space { padding-block: var(--section-space); }
 .eyebrow { margin-bottom: 28px; font-size: 12px; font-weight: 600; letter-spacing: .1em; line-height: 1.4; }
 .muted { color: var(--muted); }
