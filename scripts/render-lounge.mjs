@@ -64,6 +64,22 @@ function externalAttrs(href) {
 }
 const EXT_MARK = `<span class="lx-ext" aria-hidden="true">↗</span><span class="lx-sr"> (새 창, 외부 사이트)</span>`;
 
+/* 같은 사이트(aibuilderslab.kr) 주소는 상대 경로로, 같은 창에서 엽니다. 그 밖의 주소는 외부 사이트 링크로 그립니다. */
+const OWN_HOSTS = new Set(["aibuilderslab.kr", "www.aibuilderslab.kr"]);
+export function isOwnSite(href) {
+  try { return OWN_HOSTS.has(new URL(href).hostname); } catch { return false; }
+}
+function linkAttrs(href) {
+  if (isOwnSite(href)) {
+    const url = new URL(href);
+    return `href="${esc(url.pathname + url.search + url.hash)}"`;
+  }
+  return externalAttrs(href);
+}
+function linkMark(href) {
+  return isOwnSite(href) ? "" : EXT_MARK;
+}
+
 const byCohortNumber = (list) => [...list].sort((a, b) => Number(a.id) - Number(b.id));
 
 /* 홈 첫 화면: 기수별 커리큘럼 진입 카드. 가격·날짜는 넣지 않습니다. */
@@ -74,10 +90,10 @@ export function curriculumHtml(cohorts = COHORTS) {
     if (url) {
       return `
               <li>
-                <a class="lx-curri-card" ${externalAttrs(url)} data-curriculum="${esc(cohort.id)}">
+                <a class="lx-curri-card" ${linkAttrs(url)} data-curriculum="${esc(cohort.id)}">
                   <span class="lx-curri-num" aria-hidden="true">${esc(cohort.label)}</span>
                   <span class="lx-curri-copy"><strong>${esc(cohort.label)} 커리큘럼</strong><small>회차별로 무엇을 배우고 만드는지 보기</small></span>
-                  <span class="lx-curri-go">${EXT_MARK}</span>
+                  <span class="lx-curri-go">${isOwnSite(url) ? `<span aria-hidden="true">→</span>` : EXT_MARK}</span>
                 </a>
               </li>`;
     }
@@ -93,7 +109,7 @@ export function curriculumHtml(cohorts = COHORTS) {
   const overviews = sorted
     .map((cohort) => [cohort, curriculumUrlOf(cohort.curriculumOverviewUrl)])
     .filter(([, url]) => url)
-    .map(([cohort, url]) => `<a ${externalAttrs(url)}>${esc(cohort.label)} 모집·커리큘럼 전체 페이지${EXT_MARK}</a>`)
+    .map(([cohort, url]) => `<a ${linkAttrs(url)}>${esc(cohort.label)} 모집·커리큘럼 전체 페이지${linkMark(url)}</a>`)
     .join("");
   return `
           <section class="lx-curri" id="curriculum" aria-labelledby="curriculum-title">
@@ -110,7 +126,7 @@ export function cohortLinksHtml(cohorts = COHORTS) {
   const rows = byCohortNumber(cohorts).map((cohort) => {
     const url = curriculumUrlOf(cohort.curriculumUrl);
     const curriculum = url
-      ? `<a class="lx-btn lx-btn-line" ${externalAttrs(url)}>커리큘럼${EXT_MARK}</a>`
+      ? `<a class="lx-btn lx-btn-line" ${linkAttrs(url)}>커리큘럼${linkMark(url)}</a>`
       : `<a class="lx-btn lx-btn-line" href="/lounge/apply/#cohort-${esc(cohort.id)}">커리큘럼 <span class="lx-curri-state">준비 중</span></a>`;
     return `
             <li class="lx-crow">
@@ -196,7 +212,7 @@ function cohortHtml(cohort, kakao, assets) {
     : kakaoButton(kakao, `카카오톡으로 ${cohort.label} 신청·문의`, { assets, size: "" });
   const curriculumUrl = curriculumUrlOf(cohort.curriculumUrl);
   const curriculum = curriculumUrl
-    ? `<a class="lx-btn lx-btn-soft" ${externalAttrs(curriculumUrl)}>${esc(cohort.label)} 커리큘럼 보기${EXT_MARK}</a>`
+    ? `<a class="lx-btn lx-btn-soft" ${linkAttrs(curriculumUrl)}>${esc(cohort.label)} 커리큘럼 보기${linkMark(curriculumUrl)}</a>`
     : `<span class="lx-badge">${esc(cohort.label)} 커리큘럼 준비 중</span>`;
   return `
             <article class="lx-cohort" id="cohort-${esc(cohort.id)}" aria-labelledby="cohort-${esc(cohort.id)}-title">
