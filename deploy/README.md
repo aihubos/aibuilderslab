@@ -159,3 +159,89 @@ node src/dev-server.js
   "빌더스 라운지" 메뉴 링크를 `/lounge/`로 바꿉니다.
 - `aibuilderslab-web` 컨테이너에 `/opt/curriculum/www:/srv/curriculum:ro`로 연결하고, nginx `location ^~ /curriculum/cohort3/`(batch3), `location ^~ /curriculum/cohort2/`(batch2)와 `location ^~ /curriculum/`(batch1)로 서비스합니다.
 - 수동 동기화: `/opt/curriculum/curriculum-sync.sh --full`
+
+## 키라쨩 카드뉴스 (/kirachan/) — GitHub Pages에서 이전
+
+공개 뷰어의 원본은 계속 `aihubos/kira-chan` `main`입니다. 카드 이미지와 날짜 HTML은 이 저장소에 넣지 않습니다. `deploy.sh`의 `rsync -a --delete`가 지우는 `/opt/aibuilderslab/public` 밖에 둡니다.
+
+매일 발행은 지금과 같습니다. 새 `YYYY-MM-DD/`, `YYYY-MM-DD/economy/`, `assets/YYYY-MM-DD/`를 `aihubos/kira-chan` `main`에 `git push` 하면 됩니다. `aibuilderslab`로 푸시하지 않습니다. 생성된 HTML에 GitHub Pages용 리다이렉트 태그를 넣지 않습니다. `main`은 실제 뷰어로 남고, VPS가 그 트리를 읽습니다.
+
+`aihubos.github.io`로 프록시하지 않습니다. 예전 주소는 나중에 이 주소로 리다이렉트하므로, 프록시를 걸면 서로 오갑니다.
+
+### 1. 동기화
+
+호스트에 `git`, `rsync`, `perl`, `flock`이 있어야 합니다. 첫 실행은 저장소 전체를 shallow clone 합니다(이미지 포함, 수백 MB).
+
+```bash
+sudo install -d -m 755 /opt/kirachan
+sudo cp /opt/aibuilderslab/src/deploy/kirachan-sync.sh /opt/kirachan/kirachan-sync.sh
+sudo chmod 755 /opt/kirachan/kirachan-sync.sh
+sudo /opt/kirachan/kirachan-sync.sh --full
+```
+
+복사본만 `https://aihubos.github.io/kira-chan`을 `https://aibuilderslab.kr/kirachan`으로 바꿉니다. `../assets/`, `../../assets/`, `reader.css`, `card-frame.css` 같은 상대 경로는 그대로입니다. 서빙 디렉터리는 `/opt/kirachan/www`입니다.
+
+스크립트를 고친 뒤에는 이 복사 명령을 다시 실행하고 `--full`을 한 번 돌립니다. 커밋이 같으면 일반 실행은 파일을 다시 쓰지 않습니다.
+
+### 2. 웹 컨테이너 마운트
+
+`aibuilderslab-web`의 기존 public, nginx.conf 마운트는 유지하고 아래 한 줄을 추가합니다.
+
+```yaml
+- /opt/kirachan/www:/srv/kirachan:ro
+```
+
+마운트는 reload로 적용되지 않습니다. 컨테이너를 다시 만든 뒤 `nginx -t`가 성공한 다음에만 reload 합니다.
+
+### 3. nginx
+
+`/opt/aibuilderslab/nginx.conf`를 먼저 복사해 둡니다.
+
+```bash
+sudo cp -a /opt/aibuilderslab/nginx.conf /opt/aibuilderslab/nginx.conf.bak-kirachan
+```
+
+`deploy/nginx/kirachan-locations.conf`의 `location` 블록만 기존 `server { }` 안에 붙여 넣습니다. 파일 전체를 교체하지 않습니다. `/curriculum/`과 같이 `location ^~` 라서 본 사이트의 `try_files`로 떨어지지 않습니다.
+
+```bash
+sudo docker exec aibuilderslab-web nginx -t
+sudo docker exec aibuilderslab-web nginx -s reload
+```
+
+### 4. cron
+
+커리큘럼 동기화(`2-59/5`)와 분이 겹치지 않게 5분마다 돌립니다. 아침 발행 push 이후 다음 회차에 반영됩니다.
+
+```bash
+sudo crontab -e
+```
+
+```cron
+4-59/5 * * * * /opt/kirachan/kirachan-sync.sh >> /var/log/kirachan-sync.log 2>&1
+```
+
+수동으로 바로 반영할 때는 `/opt/kirachan/kirachan-sync.sh --full` 입니다.
+
+### 5. 확인
+
+- `https://aibuilderslab.kr/kirachan/` 홈이 한국시간 오늘 경제판·AI판을 찾는다. 그 날짜 폴더가 없으면 준비 중으로 보이고, 이것은 지금 GitHub Pages와 같습니다.
+- `https://aibuilderslab.kr/kirachan/2026-09-25/` AI 10장, `https://aibuilderslab.kr/kirachan/2026-09-25/economy/` 경제 10장
+- 표지 PNG가 `/kirachan/assets/2026-09-25/` 아래에서 200
+- `https://aibuilderslab.kr/kirachan` 은 `/kirachan/` 로 이동합니다
+- 응답의 `server` 뒤 nginx 본문이 카드 HTML이어야 합니다. GitHub Pages로 프록시된 응답이면 안 됩니다
+
+Cloudflare가 `/kirachan` 404를 저장해 두었다면 Caching에서 그 경로만 purge 합니다. 확인 시점의 응답은 `cf-cache-status: DYNAMIC` 이었습니다.
+
+### 6. 예전 주소
+
+`https://aihubos.github.io/kira-chan/` 리다이렉트는 별도 저장소 PR입니다. `/kirachan/`이 위 주소들로 실제로 열린 뒤에만 적용합니다. 그 PR을 먼저 합쳐도 GitHub Pages 소스가 `main`인 동안에는 옛 사이트가 바뀌지 않습니다. 적용 순서는 그 PR에 적혀 있습니다.
+
+### 롤백
+
+```bash
+sudo cp -a /opt/aibuilderslab/nginx.conf.bak-kirachan /opt/aibuilderslab/nginx.conf
+sudo docker exec aibuilderslab-web nginx -t
+sudo docker exec aibuilderslab-web nginx -s reload
+```
+
+웹 컨테이너에서 `/opt/kirachan/www` 마운트 한 줄을 뺍니다. `/opt/kirachan` 데이터는 지우지 않아도 됩니다. cron 한 줄을 빼면 동기화가 멈춥니다.
