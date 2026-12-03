@@ -1,5 +1,6 @@
 "use strict";
 
+(function () {
 document.documentElement.classList.add("js");
 
 const mobileBreakpoint = window.matchMedia("(max-width: 767px)");
@@ -48,3 +49,4 @@ document.addEventListener("keydown", (event) => {
 });
 
 syncMenuForViewport();
+})();
