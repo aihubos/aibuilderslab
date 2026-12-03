@@ -13,7 +13,7 @@
   --ink: #191f28;
   --muted: #6b7684;
   --line: #e5e8eb;
-  --bg: #f2f4f6;
+  --bg: #ffffff;
   --card: #ffffff;
   --good: #eefaf3;
   --good-ink: #0b6e4f;
@@ -23,7 +23,7 @@
   --warn-ink: #8a5a00;
   --radius: 20px;
   --shadow: 0 8px 24px rgba(25, 31, 40, 0.06);
-  --font: "Wanted Sans Variable", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   --header: 64px;
 }
 

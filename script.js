@@ -66,20 +66,25 @@ function syncMenuForViewport() {
   document.body.classList.remove("menu-open");
 }
 
-menuToggle?.addEventListener("click", () => {
-  setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
-});
+// marketing.js owns the new home menu. Binding both toggles would open, then immediately close.
+const marketingOwnsMenu = Boolean(document.querySelector("script[src*='marketing.js']"));
 
-navLinks.forEach((link) => link.addEventListener("click", () => setMenu(false)));
-siteNav?.querySelectorAll(".nav-more-panel a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
-mobileBreakpoint.addEventListener("change", syncMenuForViewport);
-syncMenuForViewport();
+if (!marketingOwnsMenu) {
+  menuToggle?.addEventListener("click", () => {
+    setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+  });
 
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") {
-    setMenu(false, true);
-  }
-});
+  navLinks.forEach((link) => link.addEventListener("click", () => setMenu(false)));
+  siteNav?.querySelectorAll(".nav-more-panel a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+  mobileBreakpoint.addEventListener("change", syncMenuForViewport);
+  syncMenuForViewport();
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") {
+      setMenu(false, true);
+    }
+  });
+}
 
 const heroVideo = document.querySelector("[data-hero-video]");
 const heroVideoButton = document.querySelector("[data-hero-video-load]");

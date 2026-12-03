@@ -19,8 +19,9 @@
   <meta name="twitter:image" content="https://aibuilderslab.kr/assets/builderslab-brand-motion-poster.jpg">
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./guide.css?v=20261104">
+  <link rel="stylesheet" href="./guide.css?v=20261203">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="/assets/marketing.css?v=20261203">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -66,22 +67,32 @@
   }
   </script>
 </head>
-<body>
+<body class="mkt guide-page">
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="/" aria-label="AI 빌더스 랩 홈">
-        <img src="/assets/ai-builders-lab-logo-transparent-384.webp" width="384" height="128" alt="AI 빌더스 랩">
-      </a>
-      <nav class="site-nav" aria-label="가이드 목차">
+  <header class="site-header" data-header>
+    <div class="nav-bar">
+      <a class="wordmark" href="/">AI 빌더스 랩</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="메뉴 열기" data-menu-toggle><span></span><span></span></button>
+      <nav class="site-nav" id="primary-navigation" aria-label="주요 메뉴" data-site-nav>
+        <a href="/#top">3기</a>
+        <a href="/#courses">과정</a>
+        <a href="/guides/naver-blog/" aria-current="page">블로그</a>
+        <a href="/sitemap/">안내</a>
+        <a class="nav-cta" href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a>
+      </nav>
+    </div>
+  </header>
+  <div class="subnav">
+    <div class="subnav-inner">
+      <strong>블로그</strong>
+      <nav aria-label="가이드 목차">
         <a href="#cautions">주의</a>
         <a href="#disclose">대가 표시</a>
         <a href="#programs">지금 기준</a>
         <a href="#routine">30일</a>
-        <a class="home-link" href="/">홈</a>
       </nav>
     </div>
-  </header>
+  </div>
 
   <main id="main-content">
     <section class="hero">
@@ -384,14 +395,18 @@
     <div class="shell">
       <div class="footer-row">
         <a href="/">AI 빌더스 랩 홈</a>
+        <a href="/curriculum/cohort3/">3기 안내</a>
         <a href="/hermes.html">상세 교육 안내</a>
         <a href="/install/">설치 안내</a>
+        <a href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a>
+        <a href="https://open.kakao.com/o/grZIANIi">카카오 단체방</a>
         <a href="https://blog.naver.com/blogpeople" target="_blank" rel="noopener noreferrer">블로그팀 공식 블로그 ↗</a>
       </div>
       <p>© AI BUILDERS LAB · 배우고, 나누고, 성장한다. 네이버·공정위와 제휴한 페이지가 아닙니다. 외부 명칭은 각 기관의 것입니다.</p>
     </div>
   </footer>
 
+  <script src="/assets/marketing.js?v=20261203" defer></script>
   <script>
     (function () {
       var key = "abl-naver-blog-checks-v1";

@@ -3,143 +3,159 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#F7F9FC">
-    <meta name="description" content="Hermes와 LLM Wiki를 공식 경로로 설치하고 화면 구성과 기본 사용법을 익히는 3시간 입문 실습입니다.">
+    <meta name="theme-color" content="#f5f5f7">
+    <meta name="description" content="Hermes와 LLM Wiki를 공식 경로로 설치하고, 화면과 기본 사용을 익히는 3시간 입문 실습입니다. 제작과 자동화는 포함하지 않습니다.">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="ko_KR">
     <meta property="og:url" content="https://aibuilderslab.kr/hermes.html">
     <meta property="og:title" content="Hermes + LLM Wiki 3시간 기본 설치 | AI 빌더스 랩">
     <meta property="og:description" content="설치, 기본 화면, 테스트 대화, 샘플 노트만 차근차근 확인합니다.">
     <meta property="og:image" content="https://aibuilderslab.kr/assets/courses/course-hermes-llm-wiki.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hermes + LLM Wiki 3시간 기본 설치 | AI 빌더스 랩">
+    <meta name="twitter:description" content="설치, 기본 화면, 테스트 대화, 샘플 노트만 확인합니다.">
+    <meta name="twitter:image" content="https://aibuilderslab.kr/assets/courses/course-hermes-llm-wiki.jpg">
     <link rel="canonical" href="https://aibuilderslab.kr/hermes.html">
     <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="preload" href="assets/fonts/WantedSansVariable-page.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=20260829-personal-tone-courses-2">
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="assets/marketing.css?v=20261203">
     <title>Hermes + LLM Wiki 3시간 기본 설치 | AI 빌더스 랩</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Course",
         "name": "Hermes와 LLM Wiki 기본 설치",
-        "description": "공식 경로로 Hermes와 LLM Wiki를 설치하고 화면 구성과 기본 사용법을 익히는 3시간 입문 실습",
+        "description": "공식 경로로 Hermes와 LLM Wiki를 설치하고 화면 구성과 기본 사용법을 익히는 3시간 입문 실습. 텔레그램 연결, Gateway, 자동화는 포함하지 않습니다.",
         "provider": { "@type": "Organization", "name": "AI 빌더스 랩", "url": "https://aibuilderslab.kr/" },
-        "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "소수정예 실습", "courseWorkload": "PT3H" }
+        "url": "https://aibuilderslab.kr/hermes.html",
+        "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "오프라인 실습", "courseWorkload": "PT3H" }
       }
     </script>
   </head>
-  <body>
+  <body class="mkt">
     <a class="skip-link" href="#main-content">본문으로 바로가기</a>
-
-    <header class="site-header is-scrolled">
-      <div class="nav-shell hermes-detail-nav">
-        <a class="brand logo-shimmer" href="/" aria-label="AI 빌더스 랩 홈페이지">
-          <img src="assets/ai-builders-lab-logo-transparent.png" width="1200" height="400" alt="AI 빌더스 랩">
-          <span class="logo-shimmer-sweep" aria-hidden="true"></span>
-        </a>
-        <nav class="hermes-detail-links" aria-label="상세 교육 메뉴">
-          <a href="#scope">교육 범위</a>
-          <a href="#steps">3시간 구성</a>
-          <a class="header-cta" href="https://open.kakao.com/me/aibuilderslab" target="_blank" rel="noopener noreferrer">상담하기</a>
+    <header class="site-header" data-header>
+      <div class="nav-bar">
+        <a class="wordmark" href="/">AI 빌더스 랩</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="메뉴 열기" data-menu-toggle><span></span><span></span></button>
+        <nav class="site-nav" id="primary-navigation" aria-label="주요 메뉴" data-site-nav>
+          <a href="/#top">3기</a>
+          <a href="/#courses">과정</a>
+          <a href="/#schedule">일정</a>
+          <a href="/hermes.html" aria-current="page">설치 교육</a>
+          <a href="/sitemap/">안내</a>
+          <a class="nav-cta" href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a>
         </nav>
       </div>
     </header>
+    <div class="subnav">
+      <div class="subnav-inner">
+        <strong>기본 설치</strong>
+        <nav aria-label="이 페이지">
+          <a href="#scope">범위</a>
+          <a href="#steps">3시간</a>
+          <a href="#prep">준비물</a>
+          <a href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a>
+        </nav>
+      </div>
+    </div>
 
     <main id="main-content">
-      <section class="courses-section hermes-detail-hero" aria-labelledby="hermes-title">
-        <div class="section-shell hermes-detail-grid">
-          <div class="hermes-detail-copy">
-            <p class="eyebrow">Hermes + LLM Wiki 3시간 기본 설치</p>
-            <h1 id="hermes-title">설치하고,<br>기본 화면을 익히고,<br>한 번 더 실행합니다.</h1>
-            <p class="hero-builder-line">단순 설치와 기본 사용법 설명에 집중합니다.</p>
-            <p class="hero-lead">공식 경로로 Hermes와 LLM Wiki를 설치하고, 화면 구성과 기본 테스트 대화, 샘플 노트까지 확인합니다.</p>
-            <ul class="hero-facts" aria-label="교육 기본 정보">
-              <li>3시간</li>
-              <li>개인 노트북 지참</li>
-            </ul>
-            <div class="hero-actions">
-              <a class="button button-primary" href="https://open.kakao.com/me/aibuilderslab" target="_blank" rel="noopener noreferrer">이 과정 상담하기</a>
-              <a class="button button-secondary" href="#steps">3시간 구성 보기</a>
-            </div>
-          </div>
-          <figure class="hermes-detail-media">
-            <picture>
-              <source srcset="assets/courses/course-hermes-llm-wiki.avif" type="image/avif">
-              <img src="assets/courses/course-hermes-llm-wiki.jpg" width="1536" height="1024" fetchpriority="high" decoding="async" alt="노트북의 기본 AI 대화 화면과 폴더, 연결된 노트로 Hermes와 LLM Wiki 설치 교육을 표현한 이미지">
-            </picture>
-          </figure>
+      <section class="tile tile-dark" aria-labelledby="hermes-title">
+        <div data-reveal>
+          <h1 id="hermes-title">설치하고,<br>한 번 더 실행합니다.</h1>
+          <p class="dek">3시간. 기본 화면까지.</p>
+          <p class="fine">공식 경로로 Hermes와 LLM Wiki를 설치하고, 화면과 테스트 대화, 샘플 노트까지 확인합니다. 개인 노트북을 가져옵니다.</p>
+          <p class="link-row">
+            <a class="cta" href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a>
+            <a class="cta" href="#steps">3시간 구성</a>
+          </p>
         </div>
+        <picture>
+          <source srcset="assets/courses/course-hermes-llm-wiki.avif" type="image/avif">
+          <img class="product" src="assets/courses/course-hermes-llm-wiki.jpg" width="1536" height="1024" alt="노트북의 기본 AI 대화 화면과 폴더, 연결된 노트로 Hermes와 LLM Wiki 설치 교육을 표현한 이미지" fetchpriority="high" decoding="async">
+        </picture>
       </section>
 
-      <section class="outcomes-section section-shell" id="scope" aria-labelledby="scope-title">
-        <div class="section-intro">
-          <p class="eyebrow">교육 범위</p>
-          <h2 id="scope-title">기본 과정에서<br>여기까지 확인합니다.</h2>
-        </div>
-        <ol class="outcome-list">
-          <li><span class="outcome-number">1</span><div><h3>Hermes 공식 설치</h3><p>운영체제와 설치 권한을 확인하고 Desktop App을 실행합니다.</p><small>남는 결과: 실행되는 Hermes와 오류 메모</small></div></li>
-          <li><span class="outcome-number">2</span><div><h3>기본 화면과 테스트 대화</h3><p>메뉴와 입력 위치를 살펴보고 안전한 샘플로 한 번 실행합니다.</p><small>남는 결과: 기본 테스트 결과 1개</small></div></li>
-          <li><span class="outcome-number">3</span><div><h3>LLM Wiki 기본 폴더</h3><p>Obsidian Vault와 기본 폴더를 만들고 샘플 노트를 저장합니다.</p><small>남는 결과: 기본 Wiki 폴더와 샘플 노트 1개</small></div></li>
-          <li><span class="outcome-number">4</span><div><h3>혼자 다시 실행</h3><p>설치부터 기본 사용까지 같은 순서를 교육생이 다시 반복합니다.</p><small>남는 결과: 다시 실행할 체크리스트</small></div></li>
+      <section class="doc" id="scope" aria-labelledby="scope-title">
+        <h2 id="scope-title">여기까지 확인합니다.</h2>
+        <ol class="steps">
+          <li><span>01</span><div><strong>Hermes 공식 설치</strong><p>운영체제와 설치 권한을 확인하고 Desktop App을 실행합니다. 남는 것은 실행되는 Hermes와 오류 메모입니다.</p></div></li>
+          <li><span>02</span><div><strong>기본 화면과 테스트 대화</strong><p>메뉴와 입력 위치를 살펴보고, 안전한 샘플로 한 번 실행합니다. 남는 것은 기본 테스트 결과 1개입니다.</p></div></li>
+          <li><span>03</span><div><strong>LLM Wiki 기본 폴더</strong><p>Obsidian Vault와 기본 폴더를 만들고 샘플 노트를 저장합니다. 남는 것은 기본 Wiki 폴더와 샘플 노트 1개입니다.</p></div></li>
+          <li><span>04</span><div><strong>혼자 다시 실행</strong><p>설치부터 기본 사용까지 같은 순서를 다시 반복합니다. 남는 것은 다시 실행할 체크리스트입니다.</p></div></li>
         </ol>
-        <p class="course-scope hermes-detail-scope">텔레그램 연결, Gateway, 자동화, 외부 서비스 연동, 고급 에이전트 운영은 기본 과정에 포함하지 않습니다.</p>
+        <p>텔레그램 연결, Gateway, 자동화, 외부 서비스 연동, 고급 에이전트 운영은 이 기본 과정에 포함하지 않습니다.</p>
       </section>
 
-      <section class="curriculum-section" id="steps" aria-labelledby="steps-title">
-        <div class="section-shell">
-          <div class="section-intro curriculum-intro">
-            <p class="eyebrow">3시간 구성</p>
-            <h2 id="steps-title">설치와 기본 사용법을<br>두 구간으로 나눕니다.</h2>
-          </div>
-          <div class="curriculum-list">
-            <article class="curriculum-item">
-              <div class="curriculum-trigger hermes-static-trigger"><span class="curriculum-part">Part 1</span><span class="curriculum-summary"><strong>Hermes 설치와 기본 화면</strong><small>공식 설치, 실행, 기본 대화를 확인합니다.</small></span><span class="curriculum-time">0:00-1:30</span></div>
-              <div class="curriculum-panel">
-                <ol class="timeline-list">
-                  <li><time>0:00-0:15</time><span>운영체제, 설치 권한, 공식 설치 경로 확인</span></li>
-                  <li><time>0:15-0:45</time><span>Hermes Desktop App 설치와 실행 상태 확인</span></li>
-                  <li><time>0:45-1:10</time><span>메뉴, 입력창, 결과 화면 살펴보기</span></li>
-                  <li><time>1:10-1:30</time><span>안전한 샘플로 기본 테스트 대화 실행</span></li>
-                </ol>
-              </div>
-            </article>
-            <article class="curriculum-item">
-              <div class="curriculum-trigger hermes-static-trigger"><span class="curriculum-part">Part 2</span><span class="curriculum-summary"><strong>LLM Wiki 설치와 기본 노트</strong><small>폴더를 만들고 샘플 노트를 열어봅니다.</small></span><span class="curriculum-time">1:30-3:00</span></div>
-              <div class="curriculum-panel">
-                <ol class="timeline-list">
-                  <li><time>1:30-1:50</time><span>LLM Wiki 기본 폴더와 Obsidian Vault 만들기</span></li>
-                  <li><time>1:50-2:20</time><span>개인정보가 없는 샘플 노트 저장과 열기</span></li>
-                  <li><time>2:20-2:40</time><span>노트 찾기와 기본 수정 방법 확인</span></li>
-                  <li><time>2:40-3:00</time><span>설치부터 기본 실행까지 교육생이 다시 반복</span></li>
-                </ol>
-              </div>
-            </article>
-          </div>
-        </div>
+      <section class="doc" id="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">두 구간으로 나눕니다.</h2>
+        <h3>Hermes 설치와 기본 화면 · 0:00–1:30</h3>
+        <ol class="timeline">
+          <li><time>0:00–0:15</time><span>운영체제, 설치 권한, 공식 설치 경로 확인</span></li>
+          <li><time>0:15–0:45</time><span>Hermes Desktop App 설치와 실행 상태 확인</span></li>
+          <li><time>0:45–1:10</time><span>메뉴, 입력창, 결과 화면 살펴보기</span></li>
+          <li><time>1:10–1:30</time><span>안전한 샘플로 기본 테스트 대화 실행</span></li>
+        </ol>
+        <h3>LLM Wiki 설치와 기본 노트 · 1:30–3:00</h3>
+        <ol class="timeline">
+          <li><time>1:30–1:50</time><span>LLM Wiki 기본 폴더와 Obsidian Vault 만들기</span></li>
+          <li><time>1:50–2:20</time><span>개인정보가 없는 샘플 노트 저장과 열기</span></li>
+          <li><time>2:20–2:40</time><span>노트 찾기와 기본 수정 방법 확인</span></li>
+          <li><time>2:40–3:00</time><span>설치부터 기본 실행까지 다시 반복</span></li>
+        </ol>
       </section>
 
-      <section class="audience-section section-shell" aria-labelledby="prep-title">
-        <div class="section-intro"><p class="eyebrow">준비물</p><h2 id="prep-title">개인 노트북으로<br>직접 설치합니다.</h2></div>
-        <div class="audience-grid">
-          <div class="audience-column"><h3>가져올 것</h3><ul class="check-list"><li>개인 노트북과 충전기</li><li>Chrome과 Google 계정</li><li>사용할 AI 계정</li><li>설치 권한 확인</li></ul></div>
-          <div class="audience-column caution-column"><h3>미리 알려주세요</h3><ul class="check-list"><li>회사 보안 노트북만 사용하는 경우</li><li>관리자 권한이 없는 경우</li><li>저장 공간이 부족한 경우</li><li>기본 설치보다 확장 기능이 필요한 경우</li></ul></div>
-        </div>
+      <section class="doc" id="prep" aria-labelledby="prep-title">
+        <h2 id="prep-title">개인 노트북으로 직접 설치합니다.</h2>
+        <h3>가져올 것</h3>
+        <ul>
+          <li>개인 노트북과 충전기</li>
+          <li>Chrome과 Google 계정</li>
+          <li>사용할 AI 계정</li>
+          <li>설치 권한 확인</li>
+        </ul>
+        <h3>미리 알려 주세요</h3>
+        <ul>
+          <li>회사 보안 노트북만 사용하는 경우</li>
+          <li>관리자 권한이 없는 경우</li>
+          <li>저장 공간이 부족한 경우</li>
+          <li>기본 설치보다 확장 기능이 필요한 경우</li>
+        </ul>
       </section>
 
-      <section class="final-cta-section" id="apply" aria-labelledby="apply-title">
-        <div class="section-shell final-cta-inner">
-          <p class="eyebrow">상담</p>
-          <h2 id="apply-title">내 노트북 환경을 알려주시면<br>준비사항부터 확인합니다.</h2>
-          <p>현재 교육은 무료 설치 1차시 + 정규과정 4차시 (각 2시간)로 운영합니다. <a href="/curriculum/">기수 커리큘럼 보기</a></p>
-          <div class="final-actions"><a class="button button-primary" href="https://open.kakao.com/me/aibuilderslab" target="_blank" rel="noopener noreferrer">개인 카카오로 문의</a><a class="button button-light" href="/">전체 교육 과정 보기</a></div>
+      <section class="tile tile-dark" id="apply" aria-labelledby="apply-title">
+        <div>
+          <h2 id="apply-title">노트북 환경부터 확인합니다.</h2>
+          <p class="fine">지금 기수 교육은 무료 설치 1차시 다음의 정규 4차시, 각 2시간입니다. 3기 무료 설치는 12월 2일에 이미 진행했습니다.</p>
+          <p class="link-row">
+            <a class="cta" href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a>
+            <a class="cta" href="/curriculum/cohort3/">3기 안내</a>
+            <a class="cta" href="/">홈</a>
+          </p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="section-shell footer-inner">
-        <div class="footer-brand"><span class="footer-wordmark logo-shimmer"><img src="assets/ai-builders-lab-logo-transparent.png" width="1200" height="400" loading="lazy" decoding="async" alt="AI 빌더스 랩"><span class="logo-shimmer-sweep" aria-hidden="true"></span></span><strong>배우고, 나누고, 성장한다.</strong></div>
-        <p>Hermes + LLM Wiki 3시간 기본 설치</p>
-        <nav class="footer-links" aria-label="보조 링크"><a href="/">메인 홈</a><a href="install/">설치 안내</a><a href="guides/naver-blog/">네이버 블로그 가이드</a><a href="https://open.kakao.com/me/aibuilderslab" target="_blank" rel="noopener noreferrer">교육 문의</a></nav>
+      <div class="footer-grid">
+        <div>
+          <p class="footer-mark">AI 빌더스 랩</p>
+          <p>Hermes + LLM Wiki 3시간 기본 설치</p>
+        </div>
+        <nav aria-label="교육">
+          <a href="/">홈</a>
+          <a href="/curriculum/cohort3/">3기 안내</a>
+          <a href="install/">설치 안내</a>
+          <a href="guides/naver-blog/">네이버 블로그 가이드</a>
+        </nav>
+        <nav aria-label="커뮤니티">
+          <a href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a>
+          <a href="https://open.kakao.com/o/grZIANIi">카카오 단체방</a>
+        </nav>
       </div>
+      <p class="legal">© AI BUILDERS LAB · 배우고, 나누고, 성장한다. 외부 도구 이름은 제휴를 뜻하지 않습니다.</p>
     </footer>
+    <script src="assets/marketing.js?v=20261203" defer></script>
   </body>
 </html>
