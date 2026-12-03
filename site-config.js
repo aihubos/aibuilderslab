@@ -1,6 +1,6 @@
 window.AI_BUILDERS_CONFIG = Object.freeze({
   application: Object.freeze({
-    primaryLabel: "다음 수업 일정 확인·신청",
+    primaryLabel: "카카오 상담",
     kakaoProfile: "https://open.kakao.com/me/aibuilderslab",
     daangn: "https://daangn.com/kr/share/community/ref/invite-group/baRr2nojJVT?utm_campaign=share_qr",
     kakaoGroup: "https://open.kakao.com/o/grZIANIi",

@@ -6,7 +6,7 @@
   <title>사이트맵 | AI 빌더스 랩</title>
   <meta name="description" content="AI 빌더스 랩의 모든 페이지를 한눈에. aibuilderslab.kr 안의 페이지, 기수 커리큘럼, 빌더스 라운지, Report Hub, 함께 운영하는 사이트와 SNS·커뮤니티 주소를 정리했습니다.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0d1b3a">
+  <meta name="theme-color" content="#f5f5f7">
   <link rel="canonical" href="https://aibuilderslab.kr/sitemap/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -17,94 +17,33 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="/assets/marketing.css?v=20261203">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"WebPage","@id":"https://aibuilderslab.kr/sitemap/","url":"https://aibuilderslab.kr/sitemap/","name":"사이트맵 | AI 빌더스 랩","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"AI 빌더스 랩","url":"https://aibuilderslab.kr/"},"publisher":{"@id":"https://aibuilderslab.kr/#organization"}},
     {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://aibuilderslab.kr/"},{"@type":"ListItem","position":2,"name":"사이트맵","item":"https://aibuilderslab.kr/sitemap/"}]}
   ]}
   </script>
-  <style>
-    @font-face { font-family: "Wanted Sans Variable"; src: url("/assets/fonts/WantedSansVariable.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
-    :root {
-      --blue: #2f6bff; --blue-ink: #1f4fd6; --blue-soft: #e7efff;
-      --navy: #0d1b3a; --navy-ink: #c9d7f5; --neon: #c6ff3d;
-      --ink: #12213b; --ink-2: #33405a; --muted: #5a6880; --line: #e1e7f0;
-      --surface: #fff; --soft: #f4f7fc;
-      --green: #0b6e4f; --green-bg: #e3f6ea; --amber: #8a5a00; --amber-bg: #fff3d6;
-      --radius: 18px;
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; font-family: "Wanted Sans Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif; color: var(--ink); background: var(--soft); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
-    a { color: var(--blue-ink); }
-    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
-    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
-    .top { background: var(--navy); color: #fff; }
-    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: -0.01em; }
-    .brand img { width: 34px; height: 34px; }
-    .top-nav { display: flex; gap: 6px; flex-wrap: wrap; }
-    .top-nav a { color: var(--navy-ink); text-decoration: none; font-size: 15px; font-weight: 600; padding: 8px 12px; border-radius: 999px; }
-    .top-nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
-    .hero { padding: 40px 0 56px; }
-    .kicker { margin: 0 0 10px; color: var(--neon); font-weight: 800; font-size: 14px; letter-spacing: .12em; }
-    h1 { margin: 0; font-size: clamp(32px, 6vw, 52px); line-height: 1.15; letter-spacing: -0.03em; }
-    h1 mark { background: var(--neon); color: var(--navy); padding: 0 .12em; border-radius: 6px; }
-    .lead { margin: 16px 0 0; max-width: 680px; color: var(--navy-ink); font-size: 17px; }
-    .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
-    .jump a { display: inline-block; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 14px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; }
-    .jump a:hover { background: rgba(255,255,255,.1); }
-    main { padding: 36px 0 64px; }
-    .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 0 0 24px; color: var(--muted); font-size: 14px; }
-    .group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 18px; margin: 0 0 20px; scroll-margin-top: 16px; }
-    .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
-    .group-head p { margin: 0; color: var(--muted); font-size: 14px; }
-    .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
-    .tree ul { margin-left: 14px; padding-left: 18px; border-left: 2px solid var(--line); }
-    .tree li { position: relative; }
-    .tree ul > li::before { content: ""; position: absolute; left: -18px; top: 26px; width: 14px; border-top: 2px solid var(--line); }
-    .node { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: start; padding: 12px 12px; border-radius: 12px; }
-    .node:hover { background: var(--soft); }
-    .node-title { font-weight: 800; font-size: 17px; text-decoration: none; color: var(--ink); }
-    a.node-title:hover { color: var(--blue-ink); text-decoration: underline; }
-    .node-url { display: block; color: var(--muted); font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .node-desc { grid-column: 1 / -1; margin: 0; color: var(--ink-2); font-size: 15px; }
-    .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-    .live { color: var(--green); background: var(--green-bg); }
-    .soon { color: var(--amber); background: var(--amber-bg); }
-    .ext { font-weight: 600; color: var(--muted); font-size: 13px; }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .note { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
-    footer { background: var(--navy); color: var(--navy-ink); padding: 28px 0; font-size: 14px; }
-    footer a { color: #fff; }
-    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
-    @media (max-width: 640px) {
-      .wrap { width: calc(100% - 28px); }
-      .top-bar { flex-direction: column; align-items: flex-start; }
-      .hero { padding: 24px 0 40px; }
-      .lead { font-size: 16px; }
-      .group { padding: 20px 14px 12px; }
-      .node { grid-template-columns: 1fr; padding: 10px 6px; }
-      .node .badge { justify-self: start; grid-row: 2; }
-      .tree ul { margin-left: 6px; padding-left: 12px; }
-      .tree ul > li::before { left: -12px; width: 9px; }
-    }
-  </style>
 </head>
-<body>
-  <header class="top">
-    <div class="wrap top-bar">
-      <a class="brand" href="/" aria-label="AI 빌더스 랩 홈"><img src="/assets/ai-builders-lab-symbol-transparent.png" width="34" height="34" alt="">AI BUILDERS LAB</a>
-      <nav class="top-nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/lounge/">빌더스 라운지</a><a href="/curriculum/">커리큘럼</a><a href="/reporthub/">Report Hub</a></nav>
+<body class="mkt">
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <header class="site-header" data-header>
+    <div class="nav-bar">
+      <a class="wordmark" href="/">AI 빌더스 랩</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="메뉴 열기" data-menu-toggle><span></span><span></span></button>
+      <nav class="site-nav" id="primary-navigation" aria-label="주요 메뉴" data-site-nav>
+        <a href="/#top">3기</a>
+        <a href="/#courses">과정</a>
+        <a href="/sitemap/" aria-current="page">안내</a>
+        <a class="nav-cta" href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a>
+      </nav>
     </div>
-    <div class="wrap hero">
-      <p class="kicker">SITEMAP</p>
-      <h1>AI 빌더스 랩<br><mark>전체 사이트맵</mark></h1>
-      <p class="lead">aibuilderslab.kr 안의 모든 페이지와 함께 운영하는 사이트, 커뮤니티 주소를 한곳에 모았습니다. 각 항목을 누르면 바로 이동합니다.</p>
-      <ul class="jump" aria-label="바로가기">
+  </header>
+  <div class="page-intro">
+    <h1>전체 안내.</h1>
+    <p>이 사이트의 페이지와, 함께 운영하는 주소입니다. 누르면 바로 이동합니다.</p>
+    <ul class="jump" aria-label="바로가기">
         <li><a href="#main-site">aibuilderslab.kr</a></li>
         <li><a href="#curriculum">기수 커리큘럼</a></li>
         <li><a href="#lounge">빌더스 라운지</a></li>
@@ -113,16 +52,16 @@
         <li><a href="#community">SNS·커뮤니티</a></li>
       </ul>
     </div>
-  </header>
+  </div>
 
-  <main class="wrap">
+  <main class="sitemap-wrap" id="main-content">
     <p class="legend"><span class="badge live">운영 중</span>지금 열리는 페이지 <span class="badge soon">준비 중</span>곧 열리거나 준비 중인 기능 <span class="ext">↗</span>새 창, 다른 사이트</p>
 
     <section class="group" id="main-site" aria-labelledby="h-main">
       <div class="group-head"><h2 id="h-main">aibuilderslab.kr</h2><p>AI 빌더스 랩 공식 홈페이지</p></div>
       <ul class="tree">
         <li>
-          <div class="node"><div><a class="node-title" href="/">홈</a><span class="node-url">aibuilderslab.kr/</span></div><span class="badge live">운영 중</span><p class="node-desc">AI 빌더스 랩 소개, 교육 과정, 공개 일정(Google 캘린더), 수강생 프로젝트.</p></div>
+          <div class="node"><div><a class="node-title" href="/">홈</a><span class="node-url">aibuilderslab.kr/</span></div><span class="badge live">운영 중</span><p class="node-desc">3기 모집, 교육 과정, 공개 일정(Google 캘린더), 직접 만든 작품.</p></div>
           <ul>
             <li><div class="node"><div><a class="node-title" href="/activities/ai-world-2026/">AI WORLD 2026 리포트</a><span class="node-url">/activities/ai-world-2026/</span></div><span class="badge live">운영 중</span><p class="node-desc">AI WORLD 2026 행사 참관 기록과 발표 자료 정리.</p></div></li>
             <li><div class="node"><div><a class="node-title" href="/reporthub/">Report Hub · AI 리포트 모음</a><span class="node-url">/reporthub/</span></div><span class="badge live">운영 중</span><p class="node-desc">AI로 만든 웹 리포트를 모아 보는 아카이브. GitHub Pages에서 이사 왔습니다.</p></div></li>
@@ -141,9 +80,9 @@
             <li><div class="node"><div><a class="node-title" href="/curriculum/cohort1.html">1기 회차별 안내</a><span class="node-url">/curriculum/cohort1.html</span></div><span class="badge live">운영 중</span><p class="node-desc">회차마다 120분 진행표, 준비물, 참고 자료.</p></div></li>
           </ul>
         </li>
-        <li><div class="node"><div><a class="node-title" href="/curriculum/cohort2/">2기 모집·커리큘럼</a><span class="node-url">/curriculum/cohort2/</span></div><span class="badge live">운영 중</span><p class="node-desc">2기 무료 설치반과 4주 4회 정규 과정, 반별 일정과 빌더스 데이 다과회 안내.</p></div></li>
+        <li><div class="node"><div><a class="node-title" href="/curriculum/cohort2/">2기 모집·커리큘럼</a><span class="node-url">/curriculum/cohort2/</span></div><span class="badge live">운영 중</span><p class="node-desc">2기 무료 설치반과 4주 4회 정규 과정, 시간대별 일정과 빌더스 데이 다과회 안내.</p></div></li>
         <li><div class="node"><div><span class="node-title">2기 회차별 안내</span><span class="node-url">/curriculum/cohort2/ 회차별 페이지</span></div><span class="badge soon">준비 중</span><p class="node-desc">2기 회차별 120분 진행표는 준비되는 대로 이곳에 연결합니다.</p></div></li>
-        <li><div class="node"><div><a class="node-title" href="/curriculum/cohort3/">3기 모집·커리큘럼</a><span class="node-url">/curriculum/cohort3/</span></div><span class="badge live">모집 중</span><p class="node-desc">3기 4주 4회 정규 과정. 수 오전반 10시, 새로 열리는 수 저녁반 19시, 토 오전반 10시 (2027년 1월 6일 시작).</p></div></li>
+        <li><div class="node"><div><a class="node-title" href="/curriculum/cohort3/">3기 모집·커리큘럼</a><span class="node-url">/curriculum/cohort3/</span></div><span class="badge live">모집 중</span><p class="node-desc">2026년 12월 9일부터 정규 수업. 수 오전반 10시, 수 저녁반 19시, 토 오전반 10시. 무료 설치는 12월 2일에 진행했습니다.</p></div></li>
       </ul>
     </section>
 
@@ -153,7 +92,7 @@
         <li>
           <div class="node"><div><a class="node-title" href="/lounge/">빌더스 라운지 홈</a><span class="node-url">/lounge/</span></div><span class="badge live">운영 중</span><p class="node-desc">기수별 커리큘럼 바로가기, 모집 상태, 샘플 영상, 빌더 결과물.</p></div>
           <ul>
-            <li><div class="node"><div><a class="node-title" href="/lounge/apply/">기수 신청</a><span class="node-url">/lounge/apply/</span></div><span class="badge live">운영 중</span><p class="node-desc">기수별 일정·교육비·정원 안내와 카카오톡 신청.</p></div></li>
+            <li><div class="node"><div><a class="node-title" href="/lounge/apply/">기수 신청</a><span class="node-url">/lounge/apply/</span></div><span class="badge live">운영 중</span><p class="node-desc">기수별 일정·교육비 안내와 카카오톡 신청.</p></div></li>
             <li><div class="node"><div><a class="node-title" href="/lounge/showcase/">빌더 결과물</a><span class="node-url">/lounge/showcase/</span></div><span class="badge live">운영 중</span><p class="node-desc">1기·2기 수강생이 만든 결과물 모음. 기수별로 걸러 볼 수 있습니다.</p></div></li>
             <li><div class="node"><div><a class="node-title" href="/lounge/samples/">샘플 영상</a><span class="node-url">/lounge/samples/</span></div><span class="badge live">운영 중</span><p class="node-desc">수업에서 만드는 결과물 예시 영상.</p></div></li>
             <li><div class="node"><div><a class="node-title" href="/lounge/upload/">결과물 올리기</a><span class="node-url">/lounge/upload/</span></div><span class="badge live">운영 중</span><p class="node-desc">로그인 없이 내 결과물을 등록하는 페이지.</p></div></li>
@@ -204,8 +143,13 @@
     </section>
   </main>
 
-  <footer>
-    <div class="wrap"><span>© AI BUILDERS LAB · 배우고, 나누고, 성장한다.</span><span><a href="/">홈으로</a> · <a href="/sitemap.xml">sitemap.xml</a></span></div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><p class="footer-mark">AI 빌더스 랩</p><p>배우고, 나누고, 성장한다.</p></div>
+      <nav aria-label="교육"><a href="/">홈</a><a href="/curriculum/cohort3/">3기 안내</a><a href="/sitemap.xml">sitemap.xml</a></nav>
+      <nav aria-label="커뮤니티"><a href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a><a href="https://open.kakao.com/o/grZIANIi">카카오 단체방</a></nav>
+    </div>
   </footer>
+  <script src="/assets/marketing.js?v=20261203" defer></script>
 </body>
 </html>

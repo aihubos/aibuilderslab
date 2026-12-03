@@ -30,39 +30,37 @@
       fetchpriority="high"
     />
     <link rel="stylesheet" href="install.css?v=20260821-install" />
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="../assets/marketing.css?v=20261203" />
     <title>AI 작업 공간 설치 | AI 빌더스 랩</title>
   </head>
-  <body class="install-page">
+  <body class="install-page mkt">
     <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
-    <header class="site-header install-site-header">
-      <div class="nav-shell install-nav-shell">
-        <a class="brand" href="../" aria-label="AI 빌더스 랩 홈">
-          <picture>
-            <source
-              srcset="../assets/ai-builders-lab-logo-transparent-384.webp 384w, ../assets/ai-builders-lab-logo-transparent-576.webp 576w"
-              sizes="(min-width: 768px) 192px, 136px"
-              type="image/webp"
-            />
-            <img
-              src="../assets/ai-builders-lab-logo-transparent.png"
-              width="1200"
-              height="400"
-              alt="AI 빌더스 랩"
-            />
-          </picture>
-        </a>
-        <nav class="install-nav" aria-label="설치 페이지 메뉴">
-          <a href="#process">설치 과정</a>
-          <a href="#platform">운영체제</a>
-          <a
-            href="https://github.com/jeremylee0213/builderslab-starter"
-            target="_blank"
-            rel="noopener noreferrer"
-          >공개 원본</a>
+    <header class="site-header" data-header>
+      <div class="nav-bar">
+        <a class="wordmark" href="../">AI 빌더스 랩</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="메뉴 열기" data-menu-toggle><span></span><span></span></button>
+        <nav class="site-nav" id="primary-navigation" aria-label="주요 메뉴" data-site-nav>
+          <a href="../#top">3기</a>
+          <a href="../#courses">과정</a>
+          <a href="./" aria-current="page">설치</a>
+          <a href="../sitemap/">안내</a>
+          <a class="nav-cta" href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a>
         </nav>
       </div>
     </header>
+    <div class="subnav">
+      <div class="subnav-inner">
+        <strong>설치</strong>
+        <nav aria-label="설치 페이지">
+          <a href="#process">과정</a>
+          <a href="#platform">운영체제</a>
+          <a href="https://github.com/jeremylee0213/builderslab-starter" target="_blank" rel="noopener noreferrer">공개 원본</a>
+          <a href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a>
+        </nav>
+      </div>
+    </div>
 
     <main id="main-content">
       <section class="install-hero" aria-labelledby="install-title">
@@ -378,6 +376,9 @@
         </ul>
         <p class="install-footer-links">
           <a href="../">AI 빌더스 랩 홈</a>
+          <a href="../curriculum/cohort3/">3기 안내</a>
+          <a href="https://open.kakao.com/me/aibuilderslab">카카오 상담</a>
+          <a href="https://open.kakao.com/o/grZIANIi">카카오 단체방</a>
           <a
             href="https://hermes-agent.nousresearch.com/docs/"
             target="_blank"
@@ -393,5 +394,6 @@
     </footer>
 
     <script src="install.js?v=20260821-install" defer></script>
+    <script src="../assets/marketing.js?v=20261203" defer></script>
   </body>
 </html>
