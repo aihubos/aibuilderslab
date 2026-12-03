@@ -153,11 +153,11 @@ node src/dev-server.js
 
 ## 기수 커리큘럼 (/curriculum/) — 2026-11-29 GitHub Pages에서 이전
 
-- 원본: 공개 저장소 `aihubos/builderslab-batch1`(1기) · `aihubos/builderslab-batch2`(2기) · `aihubos/builderslab-batch3`(3기, GitHub Pages 없음). 저장소는 그대로 두고 VPS가 읽기만 합니다.
+- 원본: 공개 저장소 `aihubos/builderslab-batch1`(1기) · `aihubos/builderslab-batch2`(2기) · `aihubos/builderslab-batch3`(3기, GitHub Pages 없음) · `aihubos/builderslab-batch4`(4기, GitHub Pages 없음). 저장소는 그대로 두고 VPS가 읽기만 합니다.
 - VPS: `/opt/curriculum/curriculum-sync.sh`(이 폴더의 `curriculum-sync.sh`와 같은 파일)가 cron `2-59/5 * * * *`로 5분마다 동기화해
-  `/opt/curriculum/www/batch1`, `/opt/curriculum/www/batch2`, `/opt/curriculum/www/batch3`에 복사합니다. 복사본에서만 GitHub Pages 주소를 `https://aibuilderslab.kr/curriculum/…`로,
+  `/opt/curriculum/www/batch1`, `/opt/curriculum/www/batch2`, `/opt/curriculum/www/batch3`, `/opt/curriculum/www/batch4`에 복사합니다. 복사본에서만 GitHub Pages 주소를 `https://aibuilderslab.kr/curriculum/…`로,
   "빌더스 라운지" 메뉴 링크를 `/lounge/`로 바꿉니다.
-- `aibuilderslab-web` 컨테이너에 `/opt/curriculum/www:/srv/curriculum:ro`로 연결하고, nginx `location ^~ /curriculum/cohort3/`(batch3), `location ^~ /curriculum/cohort2/`(batch2)와 `location ^~ /curriculum/`(batch1)로 서비스합니다.
+- `aibuilderslab-web` 컨테이너에 `/opt/curriculum/www:/srv/curriculum:ro`로 연결하고, nginx `location ^~ /curriculum/cohort4/`(batch4), `location ^~ /curriculum/cohort3/`(batch3), `location ^~ /curriculum/cohort2/`(batch2)와 `location ^~ /curriculum/`(batch1)로 서비스합니다.
 - 수동 동기화: `/opt/curriculum/curriculum-sync.sh --full`
 
 ## 키라쨩 카드뉴스 (/kirachan/) — GitHub Pages에서 이전
