@@ -5,98 +5,107 @@ const $$ = selector => Array.from(document.querySelectorAll(selector));
 const dialog = $('#enroll');
 const cards = $$('.cards article');
 const year = 2027;
-// Only published starting dates are selectable. The Google feed includes later sessions.
+const month = 1;
+const publishedMonth = year + '-' + String(month).padStart(2, '0');
+const lastDay = new Date(year, month, 0).getDate();
+// Only January is published. Each successful response replaces the entire schedule.
 const courses = {
-  free: {
-    title: '무료 설치 체험반', detail: '수강료 0원 · 1회 2시간',
-    times: [
-      ['01-03', '15:30', '17:30'], ['01-14', '19:30', '21:30'],
-      ['02-04', '19:30', '21:30'], ['02-14', '15:30', '17:30']
-    ]
-  },
-  regular: {
-    title: '4주 정규 입문반', detail: '총 120,000원 · 주 1회 2시간씩 4회',
-    times: [
-      ['01-05', '10:00', '12:00', '4기 오전반'], ['01-05', '19:30', '21:30', '4기 저녁반'],
-      ['01-09', '15:30', '17:30', '4기 주말반'],
-      ['02-16', '10:00', '12:00', '5기 오전반'], ['02-16', '19:30', '21:30', '5기 저녁반'],
-      ['02-20', '15:30', '17:30', '5기 주말반']
-    ]
-  },
-  oneday: {
-    title: '하루 완성 원데이', detail: '150,000원 · 얼리버드 120,000원 · 점심 12:00~13:30',
-    times: ['01-20', '01-24', '02-17', '02-21'].map(date => [date, '09:00', '16:30'])
-  },
-  online: {
-    title: '격주 온라인 미팅', detail: '무료 · 온라인 AI 활용 사례 나눔',
-    times: ['01-07', '01-21', '02-11', '02-25'].map(date => [date, '20:00', '22:00'])
-  },
-  coaching: {
-    title: '1:1 맞춤 코칭', detail: '30분 20,000원 · 1시간 40,000원',
-    inquiry: '월요일이나 수요일 낮에 예약 가능한 시간을 알려 주세요.'
-  },
+  free: {title:'무료 설치 체험반', detail:'수강료 0원 · 1회 2시간'},
+  regular: {title:'4주 정규 입문반', detail:'총 120,000원 · 주 1회 2시간씩 4회'},
+  oneday: {title:'하루 완성 원데이', detail:'하루 150,000원 · 1/3(일) 23:59까지 120,000원'},
+  online: {title:'격주 온라인 미팅', detail:'무료 · 온라인 AI 활용 사례 나눔'},
   mogakco: {
-    title: '모각코', detail: '5,000원 · 매주 목요일',
-    inquiry: '목요일 오전 또는 오후에 참여할 수 있는 일정을 알려 주세요.'
+    title:'모각코', detail:'5,000원 · 정기 모임',
+    inquiry:'참여할 수 있는 일정을 알려 주세요.'
   },
   influencer: {
-    title: '인플루언서반', detail: '4주 · 정원 4명 이내 · 사전 문의',
-    inquiry: '개강 일정과 수강료를 안내해 주세요.'
+    title:'인플루언서반', detail:'4주 · 정원 4명 이내 · 사전 문의',
+    inquiry:'개강 일정과 수강료를 안내해 주세요.'
   }
 };
-
-function makeSession(course, date, from, to, group = '') {
-  const start = Date.parse(year + '-' + date + 'T' + from + ':00+09:00');
-  const [month, day] = date.split('-').map(Number);
-  const weekday = '일월화수목금토'[new Date(year, month - 1, day).getDay()];
-  const label = month + '/' + day + '(' + weekday + ')';
-  return {start, course, date, label, time: from + ' – ' + to, month, day, group};
-}
-
-const byStart = (a, b) => a.start - b.start;
-const sessions = Object.entries(courses).flatMap(([course, info]) =>
-  (info.times || []).map(args => makeSession(course, ...args))
-).sort(byStart);
-
-// These published dates also work when the live feed is unavailable or incomplete.
-// Only the original enrollment sessions above accept applications.
-const extras = [];
-function addMeeting(course, date, from, to, title) {
-  const item = makeSession(course, date, from, to);
-  item.title = title;
-  item.inquiry = course === 'coaching' || course === 'mogakco';
-  extras.push(item);
-}
-addMeeting('regular', '01-06', '10:00', '12:00', '3기 오전반 4차시');
-addMeeting('regular', '01-06', '19:00', '21:00', '3기 저녁반 4차시');
-addMeeting('regular', '01-09', '10:00', '12:00', '3기 주말반 4차시');
-for (const [tue, sat, group] of [
-  ['01-12', '01-16', '4기 2차시'], ['01-19', '01-23', '4기 3차시'],
-  ['01-26', '01-30', '4기 4차시'], ['02-23', '02-27', '5기 2차시']
-]) {
-  addMeeting('regular', tue, '10:00', '12:00', group + ' 오전반');
-  addMeeting('regular', tue, '19:30', '21:30', group + ' 저녁반');
-  addMeeting('regular', sat, '15:30', '17:30', group + ' 주말반');
-}
-for (const date of ['01-07','01-14','01-21','01-28','02-04','02-11','02-18','02-25']) {
-  addMeeting('mogakco', date, '09:00', '13:00', '모각코 오전 · 정기 모임');
-  addMeeting('mogakco', date, '14:00', '18:00', '모각코 오후 · 정기 모임');
-}
-// Published inquiry windows, excluding holidays, group classes and other unavailable days.
-for (const date of ['01-11','01-13','01-18','01-25','01-27','02-01','02-03','02-10','02-15','02-22','02-24']) {
-  addMeeting('coaching', date, '10:00', '16:00', '1:1 코칭 · 예약 문의');
-}
-
 const categories = {
-  free: ['무료 체험', '무료'], regular: ['정규반', '정규'], oneday: ['원데이', '원데이'],
-  online: ['온라인', '온라인'], mogakco: ['모각코', '모각코'], coaching: ['1:1 코칭', '코칭']
+  free:['무료 체험', '무료'], regular:['정규반', '정규'], oneday:['원데이', '원데이'],
+  online:['온라인', '온라인'], mogakco:['모각코', '모각코']
 };
-let liveExtras = [];
+let sessions = [];
+let syncState = 'loading';
 let filter = 'all';
 let pickedDay = null;
-let month = sessions.find(s => s.start > Date.now())?.month || 2;
 let selected;
 let active;
+
+function parseCalendar(events) {
+  const unique = new Map();
+  for (const e of events) {
+    if (!e || !Object.hasOwn(categories, e.cat) || typeof e.date !== 'string' ||
+        !e.date.startsWith(publishedMonth + '-') || !/^\d{4}-\d\d-\d\d$/.test(e.date)) continue;
+    const day = Number(e.date.slice(-2));
+    const match = String(e.time).match(/^([01]?\d|2[0-3]):([0-5]\d)\s*[~–—-]\s*([01]?\d|2[0-3]):([0-5]\d)$/);
+    if (!match || day < 1 || day > lastDay) continue;
+    const from = match[1].padStart(2,'0') + ':' + match[2];
+    const to = match[3].padStart(2,'0') + ':' + match[4];
+    const name = String(e.title || e.short || '');
+    if (to <= from || /취소|휴강|코칭|1\s*[:대]\s*1/.test(name)) continue;
+    const course = e.cat;
+    const start = Date.parse(e.date + 'T' + from + ':00+09:00');
+    const label = month + '/' + day + '(' + '일월화수목금토'[new Date(year, month - 1, day).getDay()] + ')';
+    const slot = {course, day, start, label, time: from + ' – ' + to, group:'', closed:/마감|모집\s*종료/.test(name)};
+    if (course === 'regular') {
+      const cohort = name.match(/\d+\s*기/)?.[0];
+      const group = name.match(/(주말|오전|오후|저녁|평일|야간)\s*반/)?.[0];
+      const lesson = name.match(/(\d+)\s*(?:차시|회차|주차)/)?.[1];
+      slot.group = [cohort, group].filter(Boolean).join(' ') || '정규반';
+      if (lesson ? Number(lesson) !== 1 : !/개강|첫\s*수업/.test(name)) {
+        slot.title = slot.group + (lesson ? ' ' + lesson + '차시' : ' 수업');
+        slot.inquiry = true;
+      }
+    }
+    if (course === 'mogakco') {
+      slot.inquiry = true;
+      slot.title = '모각코 ' + (from < '12:00' ? '오전' : '오후') + ' · 정기 모임';
+    }
+    if (course === 'oneday') slot.part = /오전|오후/.test(name);
+    unique.set([course, start, slot.group].join('/'), slot);
+  }
+
+  // The two practice blocks are one registration. Keep their actual times in the message.
+  const days = new Map();
+  const result = [];
+  for (const slot of [...unique.values()].sort((a, b) => a.start - b.start)) {
+    if (slot.course !== 'oneday') {
+      result.push(slot);
+      continue;
+    }
+    const existing = days.get(slot.day);
+    if (existing) {
+      existing.time += ' / ' + slot.time;
+      existing.closed ||= slot.closed;
+      existing.part = false;
+    } else {
+      days.set(slot.day, slot);
+      result.push(slot);
+    }
+  }
+  return result;
+}
+
+function sessionHours(slot, tag = 'time') {
+  const hours = node(tag, slot.time);
+  const ranges = slot.time.split(' / ');
+  if (ranges.length > 1) {
+    hours.className = 'split-hours';
+    hours.replaceChildren(...ranges.map(range => node('span', range)));
+  }
+  return hours;
+}
+
+function canApply(slot) {
+  return syncState === 'ready' && !slot.title && !slot.closed && !slot.part && slot.start > Date.now();
+}
+
+function eventsForMonth() {
+  return sessions.filter(s => filter === 'all' || filter === s.course);
+}
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -105,29 +114,17 @@ function node(tag, text, className) {
   return element;
 }
 
-function eventsForMonth() {
-  // One entry per course and starting time. Preserve the original slot identity
-  // so the correct class is preselected in the existing enrollment dialog.
-  const unique = new Map();
-  for (const s of [...extras, ...liveExtras, ...sessions]) {
-    if (s.month !== month || (filter !== 'all' && filter !== s.course)) continue;
-    // The feed splits a one-day course at lunch. Show one application for the day.
-    const singleDay = s.course === 'oneday' && sessions.some(t => t.course === 'oneday' && t.date === s.date);
-    unique.set(s.course + '/' + (singleDay ? s.date : s.start), s);
-  }
-  return [...unique.values()].sort(byStart);
-}
-
 function eventTitle(s) {
   return s.title || (s.group ? '정규반 · ' + s.group + ' 개강' : courses[s.course].title);
 }
 
 function makeAction(s) {
-  if (s.start <= Date.now()) return node('span', '마감', 'expired');
-  if (s.title && !s.inquiry) return node('span', '수강생용', 'expired');
-  const action = node('button', s.inquiry ? '문의' : '신청', 'row-apply');
+  if (s.closed || s.start <= Date.now()) return node('span', '마감', 'expired');
+  if (s.part) return node('span', '시간 확인 중', 'expired');
+  const inquiry = s.inquiry || syncState !== 'ready';
+  const action = node('button', inquiry ? (s.inquiry ? '참여 문의' : '문의') : '신청', 'row-apply');
   action.setAttribute('aria-label', eventTitle(s) + ' ' + s.label + ' ' + s.time + ' ' + action.textContent);
-  action.addEventListener('click', () => openForm(s.course, s));
+  action.addEventListener('click', () => openForm(s.course, syncState === 'ready' ? s : null));
   return action;
 }
 
@@ -150,12 +147,13 @@ function showDay(day, reveal = false) {
   for (const s of entries) {
     const row = node('div', '', 'day-item');
     row.dataset.kind = s.course;
-    const hours = node('time', s.time);
-    if (s.course === 'oneday' && !s.title) {
-      hours.classList.add('split-hours');
-      hours.replaceChildren(node('span', '09:00 – 12:00'), node('span', '13:30 – 16:30'));
+    let action = makeAction(s);
+    if (s.course === 'regular' && canApply(s)) {
+      const pair = node('div', '', 'day-actions');
+      pair.append(makeAction({...s, title:s.group + ' 1차시', inquiry:true}), action);
+      action = pair;
     }
-    row.append(hours, node('strong', eventTitle(s)), makeAction(s));
+    row.append(sessionHours(s), node('strong', eventTitle(s)), action);
     list.append(row);
   }
   if (reveal) {
@@ -175,7 +173,6 @@ function gridLabel(s) {
     const part = s.title ? (s.title.match(/\d+차시/)?.[0] || '수업') : '개강';
     return cohort + ' ' + part;
   }
-  if (s.course === 'coaching') return '코칭 문의';
   return categories[s.course][0];
 }
 
@@ -184,7 +181,7 @@ function renderMonth(events) {
   // Keep each date button mounted while network results arrive or filters change.
   const reuse = grid.dataset.view === String(month);
   const offset = new Date(year, month - 1, 1).getDay();
-  const days = new Date(year, month, 0).getDate();
+  const days = lastDay;
   const count = Math.ceil((offset + days) / 7) * 7;
   const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   const cells = document.createDocumentFragment();
@@ -251,23 +248,27 @@ function renderSchedule() {
   renderMonth(events);
   const calendar = $('#calendar');
   calendar.replaceChildren();
-  const inquiryOnly = filter === 'coaching' || filter === 'mogakco';
   $('#list-title').textContent = filter === 'all' ? '수강 신청 일정' :
-    categories[filter][0] + (inquiryOnly ? ' 문의 일정' : ' 신청 일정');
+    filter === 'regular' ? '정규반 신청·참여 문의' :
+    categories[filter][0] + (filter === 'mogakco' ? ' 문의 일정' : ' 신청 일정');
   $('.schedule-list-title span').textContent = '한국 시간 기준' +
-    (filter === 'all' || filter === 'regular' ? ' · 정규반은 개강일 표시' : '');
+    (filter === 'all' ? ' · 정규반은 개강일 표시' : filter === 'regular' ? ' · 모든 차시 참여 문의 가능' : '');
   for (const s of events) {
-    // Preserve the registration list. Continuing sessions only appear in the calendar.
-    if (s.title && !(s.inquiry && inquiryOnly)) continue;
+    // The combined list stays compact. Filtering shows individual meetings as well.
+    if (s.inquiry && filter === 'all') continue;
     const row = node('div', '', 'date-row');
     row.dataset.kind = s.course;
     const name = node('div', '', 'row-title');
     name.append(node('strong', s.title || courses[s.course].title));
-    if (s.group) name.append(node('span', s.group + ' 개강'));
-    row.append(node('b', s.label), name, node('time', s.time), makeAction(s));
+    if (s.group && !s.inquiry) name.append(node('span', s.group + ' 개강'));
+    row.append(node('b', s.label), name, sessionHours(s), makeAction(s));
     calendar.append(row);
   }
-  if (!calendar.children.length) calendar.append(node('p', '이번 달에는 해당 신청 일정이 없습니다.', 'empty-day'));
+  if (!calendar.children.length) {
+    const empty = syncState === 'loading' ? '일정을 확인하고 있습니다.' : syncState === 'error'
+      ? '최신 일정은 카카오톡으로 확인해 주세요.' : '이번 달에는 해당 신청 일정이 없습니다.';
+    calendar.append(node('p', empty, 'empty-day'));
+  }
 }
 
 for (const key of ['all', ...Object.keys(categories)]) {
@@ -282,34 +283,62 @@ for (const key of ['all', ...Object.keys(categories)]) {
   $('#month-key').append(button);
 }
 
-function renderDates() {
-  const now = Date.now();
-  const list = sessions.filter(s => s.month === month);
-  $$('[data-month]').forEach(button => {
-    button.setAttribute('aria-pressed', Number(button.dataset.month) === month);
+function renderLessonTimes() {
+  // Show the shared timetable only while all the one-day dates agree.
+  const times = [...new Set(sessions.filter(s => s.course === 'oneday' && canApply(s)).map(s => s.time))];
+  const blocks = times.length === 1 ? times[0].split(' / ') : [];
+  const lessonTimes = blocks.length === 2 ? [
+    blocks[0], blocks[0].slice(-5) + ' – ' + blocks[1].slice(0, 5), blocks[1]
+  ] : [];
+  $$('#tab-oneday .lessons h3').forEach((heading, index) => {
+    heading.dataset.topic ||= heading.textContent;
+    heading.textContent = (lessonTimes[index] ? lessonTimes[index] + ' · ' : '') + heading.dataset.topic;
   });
-  for (const card of cards) {
-    const course = card.dataset.course;
-    const dates = [...new Set(list.filter(s => s.course === course && s.start > now).map(s => s.label))];
-    card.querySelector('.dates span').textContent = dates.length
-      ? dates.join('  ·  ') + (course === 'regular' ? ' 개강' : '')
-      : month + '월 일정 종료';
-    card.querySelector('.short-label').textContent = dates.length ? '신청' : '문의';
-    card.querySelector('.pick span').textContent = dates.length ? '일정 선택하고 신청' : '다른 일정 문의';
-  }
-  pickedDay = null;
-  renderSchedule();
-  $('#month-status').textContent = year + '년 ' + month + '월 개강 일정입니다.';
-  const current = sessions.some(s => s.start > now && s.course !== 'online');
-  $('#course-title').textContent = current ? '모집 중인 수업' : '수업 안내';
-  if (!current) $('.opening').lastChild.textContent = '동탄 AI 실습 클래스';
 }
 
-$$('[data-month]').forEach(button => button.addEventListener('click', () => {
-  month = Number(button.dataset.month);
-  renderDates();
-}));
-renderDates();
+function renderDates() {
+  const loading = syncState === 'loading';
+  const offline = syncState === 'error';
+  for (const card of cards) {
+    const course = card.dataset.course;
+    const dates = [...new Set(sessions.filter(s => s.course === course && canApply(s)).map(s => s.label))];
+    const text = dates.length ? dates.join('  ·  ') + (course === 'regular' ? ' 개강' : '')
+      : loading ? '일정 확인 중' : offline ? '카카오톡으로 일정 문의' : '다음 일정 문의';
+    card.querySelector('.dates span').textContent = text;
+    card.querySelector('.short-label').textContent = dates.length ? '신청' : loading ? '확인 중' : '문의';
+    const action = dates.length ? '일정 선택하고 신청' : loading ? '일정 확인 중' : '일정 문의';
+    card.querySelector('.pick span').textContent = action;
+    card.querySelector('.pick').setAttribute('aria-label', courses[course].title + ' ' + action);
+  }
+  for (const button of $$('[data-apply]')) {
+    const course = button.dataset.apply;
+    button.disabled = loading && course in categories;
+    if (button.matches('.pick')) continue;
+    const title = {free:'무료 체험', regular:'4주 정규반', oneday:'원데이', online:'온라인 미팅'}[course];
+    if (title) button.firstChild.textContent = title + (sessions.some(s => s.course === course && canApply(s)) ? ' 신청' : ' 문의');
+  }
+  const current = sessions.some(s => s.course !== 'online' && canApply(s));
+  $('#course-title').textContent = current ? '모집 중인 수업' : '수업 안내';
+  $('.opening').lastChild.textContent = current ? year + '년 ' + month + '월 수강생 모집' : '동탄 AI 실습 클래스';
+  const state = $('#sync-state');
+  state.dataset.state = syncState;
+  state.textContent = loading ? '일정 확인 중' : offline ? '연결 재시도 중' : '구글 캘린더 연동 중';
+  $('#sync-warning').hidden = !offline;
+  $('#sync-warning').textContent = offline ? (lastSuccess ?
+    koreaTime(lastSuccess).slice(5, 16).replace('-', '/') + '에 확인한 참고용 일정입니다. ' : '') +
+    '최신 일정은 카카오톡으로 문의해 주세요.' : '';
+  $('#schedule-note').hidden = offline;
+  $('#month-status').textContent = offline ? '캘린더 연결이 끊겼습니다.' : state.textContent;
+  renderLessonTimes();
+  renderSchedule();
+  const list = $('#live-list');
+  list.replaceChildren();
+  for (const s of sessions) {
+    const row = node('div', '', 'live-row');
+    row.append(node('b', s.label.split('(')[0]), node('span', eventTitle(s) + (s.closed ? ' · 마감' : '')), sessionHours(s, 'span'));
+    list.append(row);
+  }
+}
 
 function chooseProgram(key) {
   $$('[data-program]').forEach(button => {
@@ -326,15 +355,15 @@ function setMessage(slot) {
   const text = ['안녕하세요, 제레미님!'];
   if (slot?.inquiry) {
     const date = slot.label.replace('/', '월 ').replace('(', '일(');
-    text.push(course.title + ' 문의드립니다.', year + '년 ' + date + ' ' + slot.time);
-    text.push(active === 'coaching' ? '이 시간대에 예약 가능한 시간이 있을까요?' : '이 모임에 참여할 수 있을까요?');
+    text.push(slot.title + ' 참여 문의드립니다.', year + '년 ' + date + ' ' + slot.time);
+    text.push(active === 'regular' ? '이 차시에 참여할 수 있을까요?' : '이 모임에 참여할 수 있을까요?');
   } else if (slot) {
     const name = [course.title, slot.group].filter(Boolean).join(' ');
     const date = slot.label.replace('/', '월 ').replace('(', '일(');
-    text.push(name + ' 신청합니다.', year + '년 ' + date + ' ' + slot.time);
+    text.push(name + ' 신청합니다.', year + '년 ' + date + (active === 'oneday' ? '\n' : ' ') + slot.time);
     text.push(active === 'oneday' ? '잔여석과 얼리버드 적용 여부가 궁금해요.' : '남은 자리가 있을까요?');
   } else {
-    text.push('AI빌더스랩 ' + course.title + ' 문의드립니다.', course.inquiry || '다음 모집 일정을 알려 주세요.');
+    text.push('AI빌더스랩 ' + course.title + ' 문의드립니다.', course.inquiry || '신청 가능한 일정을 알려 주세요.');
   }
   const field = $('#message');
   field.value = text.join('\n');
@@ -350,38 +379,45 @@ function fitMessage() {
   field.style.height = field.scrollHeight + 'px';
 }
 
-function openForm(key, requested) {
+function openForm(key, requested, refresh = false) {
+  if (!refresh && key in categories && Date.now() - lastSuccess > 2000) syncCalendar();
   active = key;
   const course = courses[key];
   const choices = $('#choices');
-  const available = sessions.filter(s => s.course === key && s.start > Date.now());
-  const first = (requested?.inquiry || available.includes(requested)) ? requested :
-    available.find(s => s.month === month) || available[0];
-  // Keep the month the visitor picked first in the sheet, including on short screens.
-  available.sort((a, b) => Number(b.month === month) - Number(a.month === month));
-  $('#apply-title').textContent = course.title;
-  $('label[for="message"]').textContent = course.inquiry ? '문의 문구' : '신청 문구';
+  const available = requested?.inquiry ? [] : sessions.filter(s => s.course === key && canApply(s));
+  const first = requested || (refresh ? null : available[0]);
+  const invalid = refresh && !first && available.length > 0;
+  $('#apply-title').textContent = first?.inquiry ? first.title : course.title;
+  $('label[for="message"]').textContent = available.length ? '신청 문구' : '문의 문구';
   $('#apply-detail').textContent = course.detail;
   $('#options').hidden = !available.length;
+  $('#choice-title').textContent = key === 'oneday' ? '희망 날짜 선택' : '희망 일정 선택';
   $('#no-dates').hidden = !!available.length;
-  $('#no-dates').textContent = first?.inquiry ? first.label + ' ' + first.time + ' · ' +
-    (key === 'coaching' ? '예약 시간 협의' : '정기 모임') : course.inquiry ? '카카오톡으로 일정을 상담해 주세요.' : '예정된 수업이 없습니다. 다음 일정을 문의해 주세요.';
+  $('#no-dates').textContent = first?.inquiry ? first.label + ' ' + first.time + ' · 참여 문의'
+    : syncState === 'error' ? '최신 일정은 카카오톡으로 확인해 주세요.'
+    : course.inquiry ? '카카오톡으로 일정을 상담해 주세요.' : '현재 신청 가능한 수업이 없습니다. 다음 일정을 문의해 주세요.';
   choices.replaceChildren();
   for (const s of available) {
-    const label = node('label', '', 'option');
+    const label = node('label', '', key === 'oneday' ? 'option oneday' : 'option');
     const control = node('input');
     control.type = 'radio';
     control.name = 'session';
     control.value = s.start;
     control.checked = s === first;
     control.addEventListener('change', () => setMessage(s));
-    label.append(control, node('b', s.label), node('span', s.time), node('small', s.group));
+    label.append(control, node('b', s.label), sessionHours(s, 'span'));
+    if (key !== 'oneday') label.append(node('small', s.group));
     choices.append(label);
   }
   setMessage(first);
+  if (invalid) {
+    $('#message').value = '희망 일정을 선택해 주세요.';
+    $('#send').hidden = true;
+  }
+  if (refresh) $('#copy-status').textContent = invalid ? '일정이 바뀌었습니다. 날짜를 다시 골라 주세요.' : '최신 일정을 확인해 주세요.';
   if (!dialog.open) dialog.showModal();
   fitMessage();
-  $('.sheet-body').scrollTop = 0;
+  if (!refresh || invalid) $('.sheet-body').scrollTop = 0;
   document.body.classList.add('dialog-open');
 }
 
@@ -398,8 +434,13 @@ dialog.addEventListener('click', event => {
 // A rejected clipboard request always leaves a selectable message and a direct link.
 $('#send').addEventListener('click', async () => {
   if (selected && selected.start <= Date.now()) {
-    openForm(active);
+    openForm(active, null, true);
     $('#copy-status').textContent = '이미 시작한 수업입니다. 일정을 다시 확인해 주세요.';
+    return;
+  }
+  if (selected && Date.now() - lastSuccess > pollMs) {
+    syncCalendar();
+    $('#copy-status').textContent = '일정을 확인하고 있습니다. 잠시 후 한 번 더 눌러 주세요.';
     return;
   }
   const action = $('#send');
@@ -467,55 +508,93 @@ window.addEventListener('resize', () => {
 });
 stickyAction();
 
-// Supplement the monthly overview without turning continuing classes into application slots.
+// One source for cards, the month, the list and all open enrollment forms.
+const pollMs = 15000;
+const cacheKey = 'aibl-public-classes-v1-' + publishedMonth;
 let fetching = false;
+let lastSuccess = 0;
+let lastView = '';
+
+function koreaTime(ms) {
+  return new Date(ms + 9 * 3600000).toISOString().replace('T', ' ');
+}
+
+// Store only the public lesson rows. Never cache raw calendar entries or enable
+// registration from a previous response after a failed request.
+function restoreLastSchedule() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(cacheKey));
+    if (!cached || !Number.isFinite(cached.at) || !Array.isArray(cached.rows)) return;
+    const rows = cached.rows.filter(s => s && Object.hasOwn(categories, s.course) &&
+      Number.isFinite(s.start) && koreaTime(s.start).startsWith(publishedMonth + '-') &&
+      typeof s.label === 'string' && typeof s.time === 'string' && typeof s.group === 'string');
+    lastSuccess = cached.at;
+    sessions = rows;
+  } catch { /* Private browsing can block local storage. */ }
+}
+
+function updateView(next, state) {
+  // Skip DOM updates on unchanged polls, but expire classes when they start.
+  const now = Date.now();
+  const view = JSON.stringify([state, next, next.filter(s => s.start <= now).length]);
+  if (view === lastView) return;
+  const before = sessions;
+  const oldState = syncState;
+  lastView = view;
+  syncState = state;
+  sessions = next;
+  renderDates();
+  if (!dialog.open || !(active in categories)) return;
+  const matching = next.find(s => selected && s.course === active && s.start === selected.start &&
+    s.time === selected.time && s.group === selected.group && !s.closed && s.start > now &&
+    state === 'ready' && (s.inquiry ? s.title === selected.title : canApply(s)));
+  const current = matching && selected.inquiry ? selected : matching;
+  const forCourse = items => JSON.stringify(items.filter(s => s.course === active));
+  if (oldState !== state || (selected && !current) || forCourse(before) !== forCourse(next)
+      || (!current?.inquiry && $('#choices').childElementCount !== next.filter(s => s.course === active && canApply(s)).length)) {
+    openForm(active, current, true);
+  }
+}
+
 async function syncCalendar() {
-  if (fetching) return;
+  if (fetching || document.hidden) return;
   fetching = true;
-  const status = $('#cal-status');
-  const list = $('#live-list');
-  list.replaceChildren();
-  status.textContent = '구글 캘린더에서 1·2월 일정을 불러오는 중입니다.';
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
+  let next;
   try {
-    const url = 'https://aibl-calendar-sync.report-request-board.workers.dev/?start=2027-01-01&end=2027-02-28&_=' + Date.now();
+    const url = new URL('https://aibl-calendar-sync.report-request-board.workers.dev/');
+    url.searchParams.set('start', publishedMonth + '-01');
+    url.searchParams.set('end', publishedMonth + '-' + lastDay);
+    url.searchParams.set('_', Date.now());
     const response = await fetch(url, {cache:'no-store', signal:controller.signal});
     if (!response.ok) throw Error();
     const data = await response.json();
     if (!data.ok || !Array.isArray(data.events)) throw Error();
-    const events = data.events.filter(e => ['free','regular','oneday','mogakco','online','coaching'].includes(e.cat)
-      && /^2027-0[12]-\d{2}$/.test(e.date) && e.short && e.time);
-    const additions = [];
-    for (const e of events) {
-      const match = e.time.match(/^(\d{1,2}:\d{2})\s*[~–—-]\s*(\d{1,2}:\d{2})/);
-      if (!match) continue;
-      const event = makeSession(e.cat, e.date.slice(5), match[1].padStart(5, '0'), match[2].padStart(5, '0'));
-      if (!Number.isFinite(event.start)) continue;
-      event.title = e.short;
-      event.inquiry = ['mogakco', 'coaching'].includes(e.cat);
-      const published = [...sessions, ...extras].some(s =>
-        s.course === event.course && s.start === event.start && s.time === event.time);
-      if (!published) additions.push(event);
-    }
-    if (liveExtras.length || additions.length) {
-      liveExtras = additions;
-      renderMonth(eventsForMonth());
-    }
-    status.textContent = '1·2월 공개 일정 ' + events.length + '건 · 달력에 아직 등록되지 않은 수업도 있습니다.';
-    for (const e of events) {
-      const row = node('div', '', 'live-row');
-      row.append(node('b', e.date.slice(5).replace('-', '/')), node('span', e.short), node('span', e.time));
-      list.append(row);
-    }
+    next = parseCalendar(data.events);
   } catch {
-    status.textContent = '캘린더를 불러오지 못했습니다. 위 개강 일정이나 아래 월별 달력을 확인해 주세요.';
+    if (!lastSuccess) restoreLastSchedule();
+    updateView(sessions, 'error');
+    $('#cal-status').textContent = lastSuccess ? '연결이 끊겨 마지막으로 확인한 일정을 보여드립니다.' : '구글 캘린더에 다시 연결하고 있습니다.';
+    return;
   } finally {
     clearTimeout(timeout);
     fetching = false;
   }
+  lastSuccess = Date.now();
+  try {
+    localStorage.setItem(cacheKey, JSON.stringify({at:lastSuccess, rows:next}));
+  } catch { /* Still keep the latest response in memory. */ }
+  updateView(next, 'ready');
+  const clock = koreaTime(lastSuccess).slice(11, 19);
+  $('#cal-status').textContent = month + '월 수업·모임 ' + sessions.length + '건 · ' + clock + ' 확인 (한국 시간)';
 }
-$('#live').addEventListener('toggle', () => {
-  if ($('#live').open) syncCalendar();
-});
+
+$('#live').addEventListener('toggle', () => { if ($('#live').open) syncCalendar(); });
+document.addEventListener('visibilitychange', syncCalendar);
+window.addEventListener('pageshow', event => { if (event.persisted) syncCalendar(); });
+window.addEventListener('online', syncCalendar);
+window.addEventListener('focus', () => { if (Date.now() - lastSuccess > 1000) syncCalendar(); });
+setInterval(syncCalendar, pollMs);
+updateView([], 'loading');
 syncCalendar();
