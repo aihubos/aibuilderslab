@@ -17,6 +17,8 @@ from urllib.parse import unquote
 BASE = "/lounge/reports/"
 PUBLIC = "https://aibuilderslab.kr" + BASE
 BOARD = "/lounge/community/?category=report_opinion#board"
+LOGO_LABEL = "AI 빌더스랩 메인으로 이동"
+LOGO_VERSION = "20261221-lab-home"
 API = "https://aibuilderslab.kr/lounge/services"
 OLD_API = "https://reportmode-request-board.report-request-board.workers.dev"
 OLD_ROOTS = ("https://aireport.ai-hub-os.com/", "https://aihubos.github.io/reportmode/",
@@ -50,6 +52,11 @@ def capture(pattern, text):
     return html.unescape(match.group(1)).strip() if match else ""
 
 
+def logo_home(match):
+    anchor = re.sub(r'''\s+(?:href|target|rel|aria-label)=(?:"[^"]*"|'[^']*')''', "", match[0])
+    return anchor[:-1] + f' href="/" aria-label="{LOGO_LABEL}">'
+
+
 def rewrite(text):
     text = text.replace(OLD_API, API)
     for origin in OLD_ROOTS:
@@ -65,6 +72,11 @@ def rewrite(text):
     text = re.sub(r'(?:\.\./)+archive/(?:index\.html)?', BASE, text)
     text = re.sub(r'(?:\.\./)+reports/', BASE + "read/", text)
     text = re.sub(r'https://builderslab\.ai-hub-os\.com/?(?=["\'])', "/lounge/", text)
+    text = re.sub(r'<a\b(?=[^>]*\sclass="(?:[^"]* )?(?:archive-brand|archive-builders-card|report-home-button)(?: [^"]*)?")[^>]*>',
+                  logo_home, text)
+    # The layout script can load the brand script before its HTML tag is parsed.
+    text = re.sub(r'''((?:report-hub-brand|report-page-layout)\.js)(?:\?v=[\w.-]+)?(?=["'](?:\s|>|,|;))''',
+                  rf'\1?v={LOGO_VERSION}', text)
     return text
 
 
@@ -195,6 +207,9 @@ def import_reports(root, destination, hidden):
         if transcript in body and not (page.parent / transcript).exists():
             body = body.replace('href="' + transcript + '"', 'aria-disabled="true" title="원본 전사 파일 미제공"')
         body = rewrite(body).replace('data-has-previous="true"', 'data-has-previous="false"')
+        body = re.sub(r'<a class="brand" [^>]*>', logo_home, body)
+        body = body.replace('<div class="brand"><a href="/lounge/reports/">REPORT HUB</a>',
+                            '<div class="brand"><a href="/" aria-label="AI 빌더스랩 홈">REPORT HUB</a>')
         local_url = PUBLIC + "read/" + link.removeprefix("reports/").removesuffix("index.html")
         body = re.sub(r'<link rel="canonical" href="[^"]*"', f'<link rel="canonical" href="{local_url}"', body)
         if "260817-ai-builders-lab-first-cohort-textbook" in link:
@@ -221,6 +236,12 @@ def import_reports(root, destination, hidden):
             code = rewrite(source.read_text(encoding="utf-8"))
             if source.name == "report-hub-brand.js":
                 code = code.replace('var HOME = "' + PUBLIC + '";', 'var HOME = new URL("/lounge/reports/", location.origin).href;')
+                # Only the logo renderer changes destination. Text links still use HOME.
+                code = re.sub(r'(function setLink\(link\) \{[^{}]*?)link\.href = HOME;\s*'
+                              r'link\.setAttribute\("aria-label", "[^"]*"\);',
+                              rf'\1link.setAttribute("href", "/");' + '\n'
+                              '    link.removeAttribute("target");\n'
+                              f'    link.setAttribute("aria-label", "{LOGO_LABEL}");', code)
             if source.name == "archive-comment-explorer.js":
                 code = code.replace("var reports = reportMap();",
                                     "var reports = reportMap();\n"

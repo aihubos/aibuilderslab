@@ -69,6 +69,16 @@ export function mountNamecard(main,profile,onLobby) {
 """
     if not name.endswith(".html"):
         return text
+    # Only site-level wordmarks link home. Leave in-lesson branding alone.
+    def link_logo(section):
+        return re.sub(
+            r'<a class="(brand(?: pixel-brand)?)" href="[^"]*"(?: aria-label="[^"]*")?>'
+            r'(?=<img [^>]*builders(?:-lab)?-logo\.png"|AI BUILDERS LAB<)',
+            r'<a class="\1" href="/" aria-label="AI 빌더스랩 홈">',
+            section.group(),
+        )
+
+    text = re.sub(r'<(header|footer)\b[^>]*>.*?</\1>', link_logo, text, flags=re.S)
     # Keep the classroom page layout and use the existing desktop and mobile menus.
     for menu in ("주요 메뉴", "모바일 메뉴", "게임 메뉴"):
         nav = f'<nav aria-label="{menu}">'

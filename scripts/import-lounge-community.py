@@ -29,8 +29,9 @@ for file in args.output.iterdir():
     s = s.replace('"/curriculum/', '"/lounge/cohorts/1/').replace('레포트 허브','리포트')
     if file.name == "index.html":
         s = re.sub(r' +<link rel="preconnect".*?\n', '', s)
-        s = s.replace('href="#home" aria-label="Builders Lounge 홈"', 'href="/lounge/" aria-label="빌더스 라운지 홈"')
+        s = s.replace('href="#home" aria-label="Builders Lounge 홈"', 'href="/" aria-label="AI 빌더스랩 홈"')
         s = s.replace('src="assets/builders-lounge-logo.webp"', 'src="/assets/ai-builders-lab-logo-transparent-576.webp"')
+        s = s.replace('alt="Builders Lounge"', 'alt="AI Builders Lab"')
         s = s.replace('</head>', '<link rel="stylesheet" href="/lounge/community-violet.css?v=20261221-1">\n  </head>')
     if file.name == "app.js":
         s = re.sub(r'const API = window.location.port[^;]+;', 'const API = "/lounge/services";', s)
@@ -43,3 +44,7 @@ for file in args.output.iterdir():
         s = s.replace('<a href="/class/" data-nav="classes"><span>수강 신청</span></a>', '<a href="/lounge/reports/"><span>리포트</span></a><a href="/lounge/#showcase"><span>작품</span></a>')
         s = s.replace('<a href="/lounge/reports/" target="_blank" rel="noopener noreferrer"><span>리포트</span></a>', '<a href="/class/"><span>수강 신청</span></a>')
     file.write_text(s)
+
+for guide in (args.output / "assets/prompts").glob("*/index.html"):
+    guide.write_text(guide.read_text().replace(
+        '<a class="brand" href="#top">', '<a class="brand" href="/" aria-label="AI 빌더스랩 홈">'))

@@ -115,6 +115,17 @@ def stage(source, dest, slug):
             for key, repo in REPOSITORIES.items():
                 text = text.replace(f"https://aihubos.github.io/{repo}/",
                                     f"https://aibuilderslab.kr/lounge/lessons/{key}/")
+            if slug == "dashboard" and rel == "js/core.js":
+                text = re.sub(r'<a class="brand" href="#/home" aria-label="[^"]*">',
+                              '<a class="brand" href="/" aria-label="AI 빌더스랩 홈">', text)
+            if slug == "dashboard" and rel == "index.html":
+                text = text.replace('src="js/core.js"', 'src="js/core.js?v=20261221-home"')
+            if slug == "store" and rel == "index.html":
+                text = text.replace('<a class="logo" href="#top"', '<a class="logo" href="/"')
+            if slug == "terms" and rel == "index.html":
+                home = '<a href="/" aria-label="AI 빌더스랩 홈" style="color:inherit;text-decoration:none">AI빌더스랩</a>'
+                text = text.replace('<p class="pill">AI빌더스랩 ·', '<p class="pill">' + home + ' ·')
+                text = text.replace('<div class="brand">AI빌더스랩</div>', '<div class="brand">' + home + '</div>')
             if path.suffix == ".html":
                 text = with_navigation(text)
                 if slug == "storyboard":
