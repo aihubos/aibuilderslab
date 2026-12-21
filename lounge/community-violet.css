@@ -1,0 +1,7 @@
+:root{--blue:#6331c8;--blue-bright:#7139e6;--soft:#f8f6ff;--line:#e9e5f2;--text:#211d30}
+body .center-top .logo img{max-width:176px;height:auto}
+.center-header .global-search{background:#f7f5fc}
+body .reference-menu a[aria-current="page"],body .tabs a[aria-current="true"]{color:var(--blue);border-color:var(--blue);background:#f5f1ff}
+body .btn:hover{background:#5927c7;border-color:#5927c7}
+body .hub-navigation a:hover,body .btn-line:hover{color:#6431d1;background:#f4efff}
+@media(max-width:760px){body .center-top .logo img{max-width:132px}.hub-navigation{overflow:auto;scrollbar-width:thin}.hub-navigation a{white-space:nowrap}}

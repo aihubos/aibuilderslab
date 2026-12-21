@@ -5,18 +5,26 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex,nofollow">
+  <script>
+    // Keep bookmarked discussions, prompts and account routes from the old lounge.
+    if (/^#(board|write|prompt-board|lookbook|calendar|account|account-recovery|signup|admin|terms|privacy|guidelines|library|prompts|materials|lectures|videos|newsletter|motion|classes)(\/|$)/.test(location.hash)
+        || (!location.hash && /[?&](post|category)=/.test(location.search))) {
+      location.replace('/lounge/community/' + location.search + location.hash);
+    }
+  </script>
   <title>빌더스 라운지 | AI 빌더스랩</title>
   <meta name="description" content="AI 빌더스랩 수강생 작품과 프롬프트를 둘러보세요. 커뮤니티 게시판, 바이브 코딩 용어집, 리포트 아카이브와 기수별 수업 자료를 한곳에서 만날 수 있어요.">
   <link rel="icon" href="/class/assets/symbol.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="portal.css?v=20261221-1">
+  <link rel="stylesheet" href="portal.css?v=20261221-6">
   <script defer src="/site-config.js?v=20261203"></script>
   <script type="module" src="lounge.js"></script>
   <script defer src="/class/motion.js?v=20261221-2"></script>
   <script defer src="/class/rain.js?v=20261221-2"></script>
-  <script defer src="portal.js?v=20261221-2"></script>
+  <script defer src="portal.js?v=20261221-6"></script>
+  <link rel="stylesheet" href="/assets/home/event-film.css?v=20261221-1">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -48,12 +56,12 @@
     <div class="wrap bar">
       <a class="brand" href="/" aria-label="AI 빌더스랩 메인"><img src="/assets/ai-builders-lab-logo-transparent-576.webp" width="576" height="192" alt="AI Builders Lab"></a>
       <nav id="nav" aria-label="라운지 메뉴">
-        <a href="#showcase">수강생 작품</a>
-        <a href="#prompt-board">프롬프트</a>
-        <a href="#board">게시판</a>
         <a href="#resources">수업 자료</a>
-        <a href="#samples">샘플 영상</a>
-        <a href="#curriculum">커리큘럼</a>
+        <a href="#guides">프롬프트</a>
+        <a href="#reports">리포트</a>
+        <a href="#showcase">작품</a>
+        <a href="/lounge/community/#board">게시판</a>
+        <a href="/lounge/community/#account">내 계정</a>
       </nav>
       <div class="tools">
         <button id="motion-control" type="button" hidden aria-label="움직임 일시정지">
@@ -70,8 +78,8 @@
       <canvas id="rain" aria-hidden="true"></canvas>
       <div class="wrap intro">
         <div class="headline">
-          <p class="eyebrow"><i></i>AI 빌더스랩 커뮤니티</p>
-          <h1 id="hero-title">함께 만드는<br><em>빌더스 라운지</em></h1>
+          <p class="eyebrow"><i></i>AI BUILDERS LAB</p>
+          <h1 id="hero-title">빌더스 <em>라운지</em></h1>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="robot">
@@ -81,18 +89,69 @@
           <svg class="spark s1"><use href="#star"/></svg><svg class="spark s2"><use href="#star"/></svg><svg class="spark s3"><use href="#star"/></svg>
         </div>
         <div class="description">
-          <p>직접 만든 작품과 프롬프트를 공유하고<br>궁금한 점은 다른 빌더에게 물어보세요.</p>
-          <div class="actions">
-            <a class="btn primary" href="/lounge/upload/"><svg><use href="#plus"/></svg>내 작품 올리기</a>
-            <a class="btn light" href="/builderbus">빌더버스 입장 <svg><use href="#out"/></svg></a>
-          </div>
+          <p>수업에서 쓴 자료를 찾고, 직접 만든 작품을 나눠요.</p>
+          <form id="finder" role="search">
+            <input id="query" type="search" placeholder="교재, 프롬프트, 브랜드, 리포트 검색" aria-label="라운지 자료 검색" maxlength="100" autocomplete="off" aria-controls="matches">
+            <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          </form>
         </div>
       </div>
     </section>
+    <section class="wrap" id="matches" hidden aria-labelledby="result-count">
+      <div class="heading"><h2 id="result-count" aria-live="polite">검색 결과</h2><button class="more" id="reset-query">검색 닫기 ×</button></div>
+      <div class="match-list"></div>
+      <button class="more" id="load-more" hidden>결과 더 보기 ＋</button>
+    </section>
 
     <nav class="wrap shortcuts" aria-label="라운지 바로가기">
-      <a href="/lounge/showcase/">
-        <div><strong>수강생 작품 <svg><use href="#next"/></svg></strong><span>직접 만든 프로젝트</span></div>
+      <a href="#resources">
+        <div><strong>수업 자료</strong><span>교재와 실습 예제</span></div>
+        <svg class="art" viewBox="0 0 110 110" aria-hidden="true">
+          <ellipse cx="53" cy="96" rx="49" ry="9" fill="url(#floor)"/>
+          <g transform="rotate(-10 55 55)">
+            <rect x="18" y="14" width="73" height="79" rx="9" fill="#5328ae"/>
+            <rect x="23" y="17" width="66" height="71" rx="6" fill="url(#porcelain)"/>
+            <rect x="18" y="9" width="70" height="72" rx="8" fill="url(#violet)"/>
+            <path d="M32 10v70" stroke="#5b27b3" stroke-width="3" opacity=".55"/>
+            <path d="M46 29h28m-28 9h18" stroke="white" stroke-width="5" stroke-linecap="round"/>
+            <path d="M59 66h15v24l-7-6-8 6" fill="#ffca50"/></g>
+          <use href="#shine" x="79" y="2" width="23" height="23" fill="#9964f4"/>
+        </svg>
+      </a>
+      <a href="#guides">
+        <div><strong>프롬프트 <svg><use href="#out"/></svg></strong><span>가이드와 룩북</span></div>
+        <svg class="art" viewBox="0 0 110 110" aria-hidden="true">
+          <ellipse cx="53" cy="96" rx="49" ry="9" fill="url(#floor)"/>
+          <g transform="rotate(-9 48 55)">
+            <rect x="10" y="20" width="80" height="68" rx="15" fill="#211833"/>
+            <rect x="10" y="16" width="80" height="68" rx="15" fill="url(#metal)"/>
+            <rect x="16" y="22" width="68" height="56" rx="10" fill="#282339"/>
+            <circle cx="24" cy="30" r="2.4" fill="#b39aff"/><circle cx="33" cy="30" r="2.4" fill="#aa91fb"/><circle cx="42" cy="30" r="2.4" fill="#8164de"/>
+            <path d="m29 44 11 10-11 10m19-1h13" stroke="white" stroke-width="5.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="rotate(35 77 65)">
+            <path d="M67 44h20v43L77 102 67 87Z" fill="#c4b3fa"/>
+            <path d="M67 44q0-10 10-10t10 10v40H67Z" fill="url(#violet)"/>
+            <rect x="67" y="47" width="20" height="6" fill="url(#porcelain)"/>
+            <path d="m72 94 5 8 5-8Z" fill="#393149"/>
+          </g>
+          <use href="#shine" x="80" y="6" width="25" height="25" fill="url(#violet)"/>
+        </svg>
+      </a>
+      <a href="/lounge/reports/">
+        <div><strong>리포트</strong><span>공개 리포트 148편</span></div>
+        <svg class="art" viewBox="0 0 110 110" aria-hidden="true">
+          <ellipse cx="53" cy="96" rx="49" ry="9" fill="url(#floor)"/>
+          <g transform="rotate(11 55 55)">
+            <rect x="22" y="12" width="67" height="82" rx="10" fill="url(#violet)"/>
+            <rect x="15" y="9" width="67" height="81" rx="10" fill="url(#porcelain)" stroke="#dac9f9" stroke-width="2"/>
+            <path d="M29 25h38m-38 10h22" stroke="#8e67d8" stroke-width="5" stroke-linecap="round"/>
+            <path d="M32 74V62m16 12V46m16 28V56" stroke="#7740e8" stroke-width="9" stroke-linecap="round"/></g>
+          <circle cx="82" cy="70" r="16" fill="url(#metal)"/><path d="m75 71 5 5 10-11" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <a href="#showcase">
+        <div><strong>작품 <svg><use href="#next"/></svg></strong><span>수강생 프로젝트</span></div>
         <svg class="art" viewBox="0 0 110 110" aria-hidden="true">
           <ellipse cx="53" cy="96" rx="49" ry="9" fill="url(#floor)"/>
           <g transform="rotate(9 63 50)">
@@ -112,27 +171,7 @@
           <use href="#shine" x="8" y="5" width="18" height="18" fill="#8e5af5"/>
         </svg>
       </a>
-      <a href="https://aihubos.github.io/builders-lounge/#prompt-board">
-        <div><strong>프롬프트 <svg><use href="#out"/></svg></strong><span>분야별 프롬프트 모음</span></div>
-        <svg class="art" viewBox="0 0 110 110" aria-hidden="true">
-          <ellipse cx="53" cy="96" rx="49" ry="9" fill="url(#floor)"/>
-          <g transform="rotate(-9 48 55)">
-            <rect x="10" y="20" width="80" height="68" rx="15" fill="#211833"/>
-            <rect x="10" y="16" width="80" height="68" rx="15" fill="url(#metal)"/>
-            <rect x="16" y="22" width="68" height="56" rx="10" fill="#282339"/>
-            <circle cx="24" cy="30" r="2.4" fill="#b39aff"/><circle cx="33" cy="30" r="2.4" fill="#aa91fb"/><circle cx="42" cy="30" r="2.4" fill="#8164de"/>
-            <path d="m29 44 11 10-11 10m19-1h13" stroke="white" stroke-width="5.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <g transform="rotate(35 77 65)">
-            <path d="M67 44h20v43L77 102 67 87Z" fill="#c4b3fa"/>
-            <path d="M67 44q0-10 10-10t10 10v40H67Z" fill="url(#violet)"/>
-            <rect x="67" y="47" width="20" height="6" fill="url(#porcelain)"/>
-            <path d="m72 94 5 8 5-8Z" fill="#393149"/>
-          </g>
-          <use href="#shine" x="80" y="6" width="25" height="25" fill="url(#violet)"/>
-        </svg>
-      </a>
-      <a href="https://aihubos.github.io/builders-lounge/#board">
+      <a href="/lounge/community/#board">
         <div><strong>게시판 <svg><use href="#out"/></svg></strong><span>질문과 정보 공유</span></div>
         <svg class="art" viewBox="0 0 110 110" aria-hidden="true">
           <ellipse cx="53" cy="96" rx="49" ry="9" fill="url(#floor)"/>
@@ -151,80 +190,146 @@
       </a>
     </nav>
 
-    <div class="wrap resources">
-      <section id="prompt-board" aria-labelledby="prompts-title">
-        <div class="heading">
-          <h2 id="prompts-title">프롬프트 자료실</h2>
-          <a class="more" href="https://aihubos.github.io/builders-lounge/#prompt-board">전체 보기 <svg><use href="#out"/></svg></a>
-        </div>
-        <div class="links">
-          <a href="https://aihubos.github.io/vibe-coding-terms/"><i><svg><use href="#book"/></svg></i><div><strong>바이브 코딩 용어집</strong><span>그림과 예문으로 보는 UI·UX 용어</span></div><svg><use href="#out"/></svg></a>
-          <a href="https://aihubos.github.io/builders-lounge/#lookbook"><i><svg><use href="#layout"/></svg></i><div><strong>브랜드 룩북</strong><span>색상과 디자인 참고 자료</span></div><svg><use href="#out"/></svg></a>
-          <a href="https://aihubos.github.io/builders-lounge/#prompt-board/new"><i><svg><use href="#plus"/></svg></i><div><strong>프롬프트 올리기</strong><span>이미지와 함께 내 프롬프트 공유하기</span></div><svg><use href="#out"/></svg></a>
-        </div>
-      </section>
-      <section id="board" aria-labelledby="board-title">
-        <div class="heading">
-          <h2 id="board-title">커뮤니티 게시판</h2>
-          <a class="more" href="https://aihubos.github.io/builders-lounge/#board">전체 보기 <svg><use href="#out"/></svg></a>
-        </div>
-        <div class="links">
-          <a href="https://aihubos.github.io/reportmode/archive/"><i><svg><use href="#chart"/></svg></i><div><strong>리포트 아카이브</strong><span>지난 리포트 모아보기</span></div><svg><use href="#out"/></svg></a>
-          <a href="https://aihubos.github.io/builders-lounge/?category=ai_question#board"><i><svg><use href="#question"/></svg></i><div><strong>AI 질문</strong><span>실습하다 막힌 부분 물어보기</span></div><svg><use href="#out"/></svg></a>
-          <a href="https://aihubos.github.io/builders-lounge/?category=knowledge_share#board"><i><svg><use href="#speech"/></svg></i><div><strong>정보 공유</strong><span>다른 빌더가 발견한 도구와 활용법</span></div><svg><use href="#out"/></svg></a>
-        </div>
-      </section>
-    </div>
-
     <section class="wrap" id="resources" aria-labelledby="resources-title">
       <div class="heading">
         <h2 id="resources-title">수업 자료</h2>
         <a class="more" href="#curriculum">커리큘럼 <svg><use href="#next"/></svg></a>
       </div>
-      <div class="lesson-grid">
+      <div class="filters" aria-label="수업 자료 분류">
+        <button aria-pressed="true" aria-controls="courses">단계별 수업</button>
+        <button aria-pressed="false" aria-controls="examples">실습 예제</button>
+        <button aria-pressed="false" aria-controls="files">교재·다운로드</button>
+      </div>
+      <div class="lesson-grid" id="courses">
+        <div>
+          <h3><svg aria-hidden="true"><use href="#book"/></svg>처음 시작하기</h3>
+          <a href="/lounge/learn/course/"><div><strong>AI 빌더스랩 배움터</strong><span>단계별 수업과 실습 미션</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/textbooks/"><div><strong>교육 자료실</strong><span>교재와 수강생용 파일 모음</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/textbooks/games/builders-league/"><div><strong>빌더스 리그</strong><span>7단계 퀴즈 게임 · 220문제</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#star"/></svg>AI 활용 기초</h3>
+          <a href="/lounge/learn/course/start.html"><div><strong>Codex 첫걸음과 첫 자동화</strong><span>메모를 정해진 형식으로 정리하는 작업</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/course/workflow.html"><div><strong>Codex로 문서·자료·반복 업무 다루기</strong><span>재사용하는 요청문과 업무 템플릿</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/course/wiki.html"><div><strong>LLM Wiki로 나의 자료 정리하기</strong><span>원문·요약·출처를 연결한 작은 지식 모음</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#layout"/></svg>나만의 도구 만들기</h3>
+          <a href="/lounge/learn/course/hermes.html"><div><strong>Hermes로 나만의 AI 비서 시작하기</strong><span>한 가지 작업을 수행하는 비서</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/course/web.html"><div><strong>Codex로 나만의 홈페이지 만들기</strong><span>모바일에서도 읽히는 소개 페이지</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/course/app.html"><div><strong>Codex로 작은 앱 만들기</strong><span>입력·처리·결과가 있는 할 일 관리 앱</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+        </div>
+      </div>
+      <div class="lesson-grid" id="files">
+        <div>
+          <h3><svg aria-hidden="true"><use href="#book"/></svg>나의 첫 홈페이지</h3>
+          <a href="/lounge/learn/textbooks/courses/homepage/"><div><strong>온라인 교재</strong><span>기획부터 홈페이지 완성까지</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/textbooks/courses/homepage/practice.html"><div><strong>실습 기록지</strong><span>실습용 시작 파일과 작성 예시</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/textbooks/exports/homepage-student-kit.zip"><div><strong>학생용 전체 묶음</strong><span>교재, 슬라이드, 실습 파일 · ZIP</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/textbooks/exports/homepage-handbook-a4.pdf"><div><strong>수강생 교재</strong><span>A4 · PDF</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/textbooks/exports/homepage-slides-16x9.pdf"><div><strong>발표 슬라이드</strong><span>16:9 · PDF</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/textbooks/exports/homepage-editable.pptx"><div><strong>수정용 슬라이드</strong><span>PPTX</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#layout"/></svg>강의 자료</h3>
+          <a href="/lounge/learn/assets/materials/codex-homepage-3hour-v1.pptx"><div><strong>Codex로 홈페이지 만들기</strong><span>PPTX</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/assets/materials/codex-dashboard-3hour-v1.pptx"><div><strong>Codex로 대시보드 만들기</strong><span>PPTX</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/assets/materials/codex-game-3hour-v1.pptx"><div><strong>Codex로 게임 만들기</strong><span>PPTX</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/assets/materials/ai-report-3hour-v1.pptx"><div><strong>AI로 리포트 만들기</strong><span>PPTX</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/assets/materials/ai-agent-self-install-guide-v1.pptx"><div><strong>AI 에이전트 설치와 활용</strong><span>PPTX</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/textbooks/curriculum/"><div><strong>교육 과정 설계</strong><span>전체 과정 00~04</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#star"/></svg>빌더스 리그</h3>
+          <a href="/lounge/learn/textbooks/games/builders-league/briefing.html"><div><strong>개념 교재</strong><span>실습 전 개념과 예제 보기</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/textbooks/exports/builders-league-handbook-a4.pdf"><div><strong>인쇄용 교재</strong><span>A4 · PDF</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/textbooks/exports/builders-league-slides-16x9.pdf"><div><strong>수업 슬라이드</strong><span>16:9 · PDF</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/textbooks/exports/builders-league-editable.pptx"><div><strong>수정용 슬라이드</strong><span>PPTX</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/course/handouts.html"><div><strong>과정별 활동지</strong><span>강의별 실습 자료</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/lounge/learn/course/missions.html"><div><strong>수업 미션</strong><span>단계별 도전 과제</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
+        </div>
+      </div>
+      <div class="lesson-grid" id="examples">
         <div>
           <h3><svg aria-hidden="true"><use href="#layout"/></svg>웹 디자인</h3>
-          <a href="https://fintech-dummy-demo.pages.dev/" target="_blank" rel="noopener noreferrer">
+          <a href="/lounge/fintech/">
             <div><strong>핀테크 페이지 예제</strong><span>가상 금융 서비스 ‘담다’의 화면 구성</span></div><svg aria-hidden="true"><use href="#out"/></svg>
           </a>
-          <a href="https://aihubos.github.io/aibl-11st-demo/" target="_blank" rel="noopener noreferrer">
+          <a href="/lounge/lessons/store/">
             <div><strong>온라인 강의몰 예제</strong><span>검색부터 장바구니까지 살펴보기</span></div><svg aria-hidden="true"><use href="#out"/></svg>
           </a>
           <a href="https://www.nemodi.com/" target="_blank" rel="noopener noreferrer">
-            <div><strong>네모디</strong><span>로고와 인쇄물 디자인 도구</span></div><svg aria-hidden="true"><use href="#out"/></svg>
+            <div><strong>네모디</strong><span>외부 도구 · 로고와 인쇄물 디자인</span></div><svg aria-hidden="true"><use href="#out"/></svg>
           </a>
         </div>
         <div>
           <h3><svg aria-hidden="true"><use href="#star"/></svg>영상 제작</h3>
-          <a href="https://aihubos.github.io/zombie-in-dongtan-storyboard/" target="_blank" rel="noopener noreferrer">
+          <a href="/lounge/lessons/storyboard/">
             <div><strong>좀비 인 동탄 스토리보드</strong><span>22개 장면과 캐릭터 시트</span></div><svg aria-hidden="true"><use href="#out"/></svg>
           </a>
-          <a href="https://lounge.ai-hub-os.com/assets/prompts/short-drama-factory/index.html" target="_blank" rel="noopener noreferrer">
+          <a href="/lounge/community/assets/prompts/short-drama-factory/index.html">
             <div><strong>10초씩 이어 만드는 숏드라마</strong><span>장면을 연결하는 프롬프트와 제작 과정</span></div><svg aria-hidden="true"><use href="#out"/></svg>
           </a>
-          <a href="https://lounge.ai-hub-os.com/#prompt-board/prompt-encoder-frame" target="_blank" rel="noopener noreferrer">
+          <a href="/lounge/community/#prompt-board/prompt-encoder-frame">
             <div><strong>첫 프레임 고정하기</strong><span>한 장의 이미지로 만드는 15초 영상</span></div><svg aria-hidden="true"><use href="#out"/></svg>
           </a>
         </div>
         <div>
           <h3><svg aria-hidden="true"><use href="#chart"/></svg>AI 활용</h3>
-          <a href="https://aihubos.github.io/dashboard-reference/" target="_blank" rel="noopener noreferrer">
+          <a href="/lounge/lessons/dashboard/">
             <div><strong>나만의 대시보드</strong><span>루틴·날씨·뉴스를 모아 보는 화면 예제</span></div><svg aria-hidden="true"><use href="#out"/></svg>
           </a>
-          <a href="https://lounge.ai-hub-os.com/#prompt-board/prompt-brand-lookbook" target="_blank" rel="noopener noreferrer">
+          <a href="/lounge/community/#prompt-board/prompt-brand-lookbook">
             <div><strong>브랜드 디자인 참고서</strong><span>브랜드별 색상과 글꼴을 활용하는 법</span></div><svg aria-hidden="true"><use href="#out"/></svg>
           </a>
-          <a href="https://aihubos.github.io/reportmode/reports/260809-21-soul-md-ai-clone-agent-v1-0-0/" target="_blank" rel="noopener noreferrer">
+          <a href="/lounge/reports/read/260809-21-soul-md-ai-clone-agent-v1-0-0/">
             <div><strong>나의 Soul.md 만들기</strong><span>100문 100답으로 AI 비서 설정하기</span></div><svg aria-hidden="true"><use href="#out"/></svg>
           </a>
         </div>
       </div>
     </section>
 
+    <div class="wrap resources">
+      <section id="guides" aria-labelledby="prompts-title">
+        <div class="heading">
+          <h2 id="prompts-title">프롬프트 자료실</h2>
+          <a class="more" href="/lounge/community/#prompt-board">전체 보기 <svg><use href="#out"/></svg></a>
+        </div>
+        <div class="links">
+          <a href="/lounge/lessons/terms/"><i><svg><use href="#book"/></svg></i><div><strong>바이브 코딩 용어집</strong><span>그림과 예문으로 보는 UI·UX 용어</span></div><svg><use href="#out"/></svg></a>
+          <a href="/lounge/community/#lookbook"><i><svg><use href="#layout"/></svg></i><div><strong>브랜드 룩북 284개</strong><span>색상과 디자인 참고 자료</span></div><svg><use href="#out"/></svg></a>
+          <a href="/lounge/community/#prompt-board/new"><i><svg><use href="#plus"/></svg></i><div><strong>프롬프트 올리기</strong><span>이미지와 함께 내 프롬프트 공유하기</span></div><svg><use href="#out"/></svg></a>
+        </div>
+      </section>
+      <section id="discussion" aria-labelledby="board-title">
+        <div class="heading">
+          <h2 id="board-title">커뮤니티 게시판</h2>
+          <a class="more" href="/lounge/community/#board">전체 보기 <svg><use href="#out"/></svg></a>
+        </div>
+        <div class="links">
+          <a href="/lounge/community/#write"><i><svg><use href="#plus"/></svg></i><div><strong>새 글 쓰기</strong><span>로그인하고 질문이나 경험 남기기</span></div><svg><use href="#out"/></svg></a>
+          <a href="/lounge/community/?category=ai_question#board"><i><svg><use href="#question"/></svg></i><div><strong>AI 질문</strong><span>실습하다 막힌 부분 물어보기</span></div><svg><use href="#out"/></svg></a>
+          <a href="/lounge/community/?category=knowledge_share#board"><i><svg><use href="#speech"/></svg></i><div><strong>정보 공유</strong><span>다른 빌더가 발견한 도구와 활용법</span></div><svg><use href="#out"/></svg></a>
+        </div>
+      </section>
+    </div>
+
+    <section class="wrap" id="reports" aria-labelledby="reports-title">
+      <div class="heading">
+        <h2 id="reports-title">새로 나온 리포트</h2>
+        <a class="more" href="/lounge/reports/">전체 148편 <svg><use href="#next"/></svg></a>
+      </div>
+      <div class="readings">
+        <a href="/lounge/reports/read/261221-ai-second-brain-15-tips-guide/"><img loading="lazy" src="/lounge/reports/read/261221-ai-second-brain-15-tips-guide/assets/youtube-thumbnail.jpg" width="400" height="225" alt=""><span>AI 실습 · 교육 · 2026.12.21</span><strong>1천시간 삽질하고 깨달은 AI 세컨브레인 구축 노하우 15가지: 로컬 폴더·AGENTS.md·메타데이터·팀 확장 총정리</strong></a>
+        <a href="/lounge/reports/read/261220-toss-terminal-features-reviews-aibuilderslab-guide/"><img loading="lazy" src="/lounge/reports/read/261220-toss-terminal-features-reviews-aibuilderslab-guide/assets/infographic.webp" width="400" height="225" alt=""><span>비즈니스 · 2026.12.20</span><strong>토스 단말기로 할 수 있는 것들: 실제 기능·사용자 후기와 AI빌더스랩 현장 활용 가이드</strong></a>
+        <a href="/lounge/reports/read/261218-ai-expand-your-limits-top-1-percent-method/"><img loading="lazy" src="/lounge/reports/read/261218-ai-expand-your-limits-top-1-percent-method/assets/youtube-thumbnail.jpg" width="400" height="225" alt=""><span>AI · 2026.12.18</span><strong>내 한계를 끝없이 확장함: 99%의 자동화를 넘어 상위 1%가 AI로 실력 면적을 넓히는 법</strong></a>
+      </div>
+    </section>
     <div class="gallery">
       <section class="wrap" id="showcase" aria-labelledby="works-title">
         <div class="heading">
           <h2 id="works-title">수강생 작품</h2>
+          <a href="/lounge/upload/" class="more"><svg><use href="#plus"/></svg>내 작품 올리기</a>
           <a class="more" href="/lounge/showcase/">전체 보기 <svg><use href="#next"/></svg></a>
         </div>
         <div class="works">
@@ -236,6 +341,12 @@
           </a>
         </div>
       </section>
+      <div class="event-films wrap" id="yearend">
+        <a href="https://youtu.be/nsJXE8Pnc24" target="_blank" rel="noopener noreferrer" aria-label="AI 빌더스랩 2026 송년의 밤 유튜브에서 보기 (새 창)">
+          <span class="film-art"><img src="https://i.ytimg.com/vi/nsJXE8Pnc24/maxresdefault.jpg" loading="lazy" width="1280" height="720" alt=""></span>
+          <span class="film-copy"><small>모임 영상 · 2026.12.19</small><strong>AI 빌더스랩 2026 송년의 밤</strong><b>YouTube에서 보기 ↗</b></span>
+        </a>
+      </div>
       <section class="wrap" id="samples" aria-labelledby="samples-title">
         <div class="heading">
           <h2 id="samples-title">수업 샘플 영상</h2>
@@ -272,7 +383,7 @@
         <li class="lx-crow">
           <span class="lx-crow-num">1기</span>
           <span class="lx-crow-links">
-            <a class="lx-btn lx-btn-line" href="/curriculum/cohort1.html">커리큘럼</a>
+            <a class="lx-btn lx-btn-line" href="/lounge/cohorts/1/cohort1.html">커리큘럼</a>
             <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=1">1기 결과물</a>
             <a class="lx-btn lx-btn-line" href="/lounge/apply/#cohort-1">1기 안내</a>
           </span>
@@ -280,7 +391,7 @@
         <li class="lx-crow">
           <span class="lx-crow-num">2기</span>
           <span class="lx-crow-links">
-            <a class="lx-btn lx-btn-line" href="/curriculum/cohort2/">커리큘럼</a>
+            <a class="lx-btn lx-btn-line" href="/lounge/cohorts/2/">커리큘럼</a>
             <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=2">2기 결과물</a>
             <a class="lx-btn lx-btn-line" href="/lounge/apply/#cohort-2">2기 안내</a>
           </span>
@@ -290,7 +401,7 @@
       <div class="lx-crow">
         <span class="lx-crow-num">3기</span>
         <span class="lx-crow-links">
-          <a href="/curriculum/cohort3/">커리큘럼</a>
+          <a href="/lounge/cohorts/3/">커리큘럼</a>
           <a href="/class/#curriculum">과정 소개</a>
           <a href="/class/#location">수업 장소</a>
         </span>
@@ -317,9 +428,9 @@
         <a href="/">메인 홈</a>
         <a href="/class/">수강 신청</a>
         <a href="#resources">수업 자료</a>
-        <a href="/curriculum/">1기 수업 소개</a>
+        <a href="/lounge/cohorts/1/">1기 수업 소개</a>
         <a href="/lounge/apply/">기수별 안내</a>
-        <a href="https://aihubos.github.io/builders-lounge/#calendar">모임 일정</a>
+        <a href="/lounge/community/#calendar">모임 일정</a>
         <a class="contact" href="https://open.kakao.com/me/aibuilderslab" data-config-link="kakaoProfile" target="_blank" rel="noopener noreferrer"><img src="/class/assets/kakaotalk.svg" width="22" height="22" alt="">1:1 문의</a>
         <a href="mailto:hello@ai-hub-os.com">오류 신고</a>
       </nav>

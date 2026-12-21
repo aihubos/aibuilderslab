@@ -47,9 +47,9 @@ export const COHORTS = Object.freeze([
     flowTitle: null,
     flow: [],
     // 커리큘럼(2기 모집) 페이지: GitHub Pages(aihubos/builderslab-batch2)에서 VPS로 이전(2026-11-29).
-    // aibuilderslab.kr/curriculum/cohort2/ 는 builderslab-batch2 저장소에서 5분마다 자동 동기화됩니다.
-    curriculumUrl: "https://aibuilderslab.kr/curriculum/cohort2/",
-    curriculumOverviewUrl: "https://aibuilderslab.kr/curriculum/cohort2/",
+    // 라운지로 이관한 2기 커리큘럼입니다.
+    curriculumUrl: "https://aibuilderslab.kr/lounge/cohorts/2/",
+    curriculumOverviewUrl: "https://aibuilderslab.kr/lounge/cohorts/2/",
   },
   {
     id: "1",
@@ -75,9 +75,9 @@ export const COHORTS = Object.freeze([
       "4회 나만의 대시보드 만들기",
     ],
     // 커리큘럼 페이지: GitHub Pages(aihubos/builderslab-batch1)에서 VPS로 이전(2026-11-29).
-    // aibuilderslab.kr/curriculum/ 는 builderslab-batch1 저장소에서 5분마다 자동 동기화됩니다.
-    curriculumUrl: "https://aibuilderslab.kr/curriculum/cohort1.html", // 회차별 안내
-    curriculumOverviewUrl: "https://aibuilderslab.kr/curriculum/", // 모집·커리큘럼 전체
+    // 라운지로 이관한 1기 커리큘럼입니다.
+    curriculumUrl: "https://aibuilderslab.kr/lounge/cohorts/1/cohort1.html", // 회차별 안내
+    curriculumOverviewUrl: "https://aibuilderslab.kr/lounge/cohorts/1/", // 모집·커리큘럼 전체
   },
 ]);
 
