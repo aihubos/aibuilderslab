@@ -111,7 +111,9 @@ function eventsForMonth() {
   const unique = new Map();
   for (const s of [...extras, ...liveExtras, ...sessions]) {
     if (s.month !== month || (filter !== 'all' && filter !== s.course)) continue;
-    unique.set(s.course + '/' + s.start, s);
+    // The feed splits a one-day course at lunch. Show one application for the day.
+    const singleDay = s.course === 'oneday' && sessions.some(t => t.course === 'oneday' && t.date === s.date);
+    unique.set(s.course + '/' + (singleDay ? s.date : s.start), s);
   }
   return [...unique.values()].sort(byStart);
 }
@@ -148,7 +150,12 @@ function showDay(day, reveal = false) {
   for (const s of entries) {
     const row = node('div', '', 'day-item');
     row.dataset.kind = s.course;
-    row.append(node('time', s.time), node('strong', eventTitle(s)), makeAction(s));
+    const hours = node('time', s.time);
+    if (s.course === 'oneday' && !s.title) {
+      hours.classList.add('split-hours');
+      hours.replaceChildren(node('span', '09:00 – 12:00'), node('span', '13:30 – 16:30'));
+    }
+    row.append(hours, node('strong', eventTitle(s)), makeAction(s));
     list.append(row);
   }
   if (reveal) {

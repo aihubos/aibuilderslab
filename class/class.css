@@ -528,3 +528,8 @@ main:after{content:"";position:absolute;inset:var(--intro-height,396px) 0 0;poin
 @media(max-width:400px){
   .entry-short[data-kind=mogakco] b{display:none}
 }
+
+.split-hours{display:flex;flex-direction:column;gap:2px}
+@media(max-width:760px){
+  .split-hours{flex-flow:row wrap;gap:0 10px}
+}
