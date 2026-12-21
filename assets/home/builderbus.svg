@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="ground">
+      <stop stop-color="#20314c" stop-opacity=".3"/><stop offset=".55" stop-color="#26354b" stop-opacity=".13"/><stop offset="1" stop-color="#344051" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x2=".98" y2=".08">
+      <stop stop-color="#3e4959"/><stop offset=".08" stop-color="#bec8d5"/><stop offset=".15" stop-color="#636c7d"/><stop offset=".38" stop-color="#2e3541"/><stop offset=".62" stop-color="#515c6c"/><stop offset=".87" stop-color="#a8b2bf"/><stop offset=".96" stop-color="#454d5b"/><stop offset="1" stop-color="#202633"/>
+    </linearGradient>
+    <linearGradient id="stand" x1=".5" x2=".54" y2="1">
+      <stop stop-color="#131a28"/><stop offset=".46" stop-color="#556074"/><stop offset=".88" stop-color="#b3becc"/><stop offset="1" stop-color="#7b8696"/>
+    </linearGradient>
+    <linearGradient id="foot" x1=".05" x2=".92" y2=".66">
+      <stop stop-color="#f5f8fb"/><stop offset=".23" stop-color="#9ea8b7"/><stop offset=".47" stop-color="#5b6574"/><stop offset=".8" stop-color="#c4cdd7"/><stop offset="1" stop-color="#748192"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1=".1" x2=".84" y2="1">
+      <stop stop-color="#7d899a"/><stop offset=".16" stop-color="#495363"/><stop offset=".45" stop-color="#252d3a"/><stop offset=".85" stop-color="#111722"/><stop offset="1" stop-color="#313845"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".92" y2=".52">
+      <stop stop-color="#fff"/><stop offset=".3" stop-color="#c3d1e2"/><stop offset=".65" stop-color="#5a687a"/><stop offset="1" stop-color="#c4cedb"/>
+    </linearGradient>
+    <radialGradient id="screen" cx=".29" cy="0" r="1.1">
+      <stop stop-color="#94d5ff"/><stop offset=".35" stop-color="#479fff"/><stop offset=".58" stop-color="#3182f6"/><stop offset=".9" stop-color="#165bda"/><stop offset="1" stop-color="#134bbb"/>
+    </radialGradient>
+    <linearGradient id="face" x1=".36" x2=".62" y2="1">
+      <stop stop-color="#fff"/><stop offset=".65" stop-color="#f9fdff"/><stop offset="1" stop-color="#d0eaff"/>
+    </linearGradient>
+    <linearGradient id="spark" x1=".2" x2=".65" y2="1">
+      <stop stop-color="#c6e9ff"/><stop offset=".32" stop-color="#66b8ff"/><stop offset=".64" stop-color="#3182f6"/><stop offset="1" stop-color="#1762d5"/>
+    </linearGradient>
+    <path id="bot" d="M5.5 0h3v1.5h-1V3H11v1h2v2h1v3h-1v1h-2v1h-1v1H8v-1H6v1H4v-1H3v-1H1V9H0V6h1V4h2V3h3.5V1.5h-1Z"/>
+    <path id="star" d="M0-14C1.2-4.7 4-1.2 13 0 4 1.2 1.2 4.7 0 14-1.2 4.7-4 1.2-13 0-4-1.2-1.2-4.7 0-14Z"/>
+  </defs>
+  <ellipse cx="64" cy="113" rx="53" ry="10" fill="url(#ground)"/>
+  <path d="M34 106h61v4q0 4-7 4H41q-7 0-7-4Z" fill="url(#metal)" stroke="#677484" stroke-width=".8"/>
+  <path d="M35 104.5 47 99q2-1 5-1h24q4 0 6 1l12 5.5q4 3-3 3H38q-7 0-3-3Z" fill="url(#foot)" stroke="#c9d2db"/>
+  <path d="M51 84h26l1 14q0 3 6 6H44q6-2 6-6Z" fill="url(#stand)" stroke="#6c7787" stroke-width=".8"/>
+  <path d="M52.5 95q0 6-4 7" stroke="#ebf1f8" stroke-width="1.4" stroke-linecap="round"/>
+  <g transform="rotate(-6 62 57)">
+    <rect x="12" y="21" width="105" height="75" rx="15" fill="url(#metal)" stroke="#525c6b"/>
+    <rect x="8.5" y="18.5" width="105" height="75" rx="15" fill="#0e1420" stroke="#798594"/>
+    <rect x="7" y="17" width="105" height="75" rx="15" fill="url(#bezel)" stroke="url(#shine)" stroke-width="1.4"/>
+    <path d="M9 42V32q0-13 13-13h61" stroke="#fff" stroke-opacity=".62" stroke-width="1.7" stroke-linecap="round"/>
+    <rect x="13" y="23" width="93" height="61" rx="10" fill="#101b35" stroke="#768ba5" stroke-width=".9"/>
+    <rect x="14.5" y="24.5" width="90" height="58" rx="9" fill="url(#screen)" stroke="#1e4e96"/>
+    <path d="M15.7 62V34q0-8 8-8h68C64 29 32 43 15.7 62Z" fill="#fff" opacity=".13"/>
+    <path d="M18 46V34q0-6 6-6h19" stroke="#cbedff" stroke-width="1.5" stroke-opacity=".72" stroke-linecap="round"/>
+    <path d="M22 56h4v4h-4zm6 10h3v3h-3zm61-22h4v4h-4zm7 9h2.5v2.5H96z" fill="#bfe5ff" opacity=".83"/>
+    <use href="#star" transform="translate(28 42) scale(.43)" fill="#f1faff"/>
+    <use href="#star" transform="translate(92 66) scale(.37)" fill="#9fd7ff"/>
+    <g transform="translate(31.5 29) scale(4)">
+      <use href="#bot" x=".28" y=".65" fill="#124cbb"/>
+      <use href="#bot" y=".38" fill="#90caff"/>
+      <use href="#bot" fill="url(#face)"/>
+      <path d="M3.5 5.25H5v2H3.5zm5.5 0h1.5v2H9zM5 7.75h1v.85h2v-.85h1V8.9H8v.75H6V8.9H5Z" fill="#163567"/>
+      <path d="M1.9 7.65h1.6v.79H1.9zm8.6 0h1.6v.79h-1.6z" fill="#8dcaff"/>
+    </g>
+    <rect x="54.5" y="86" width="10" height="2.5" rx="1.25" fill="#75beff"/>
+    <path d="M56 86.5h5" stroke="#dbf5ff" stroke-width=".8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(106 20)">
+    <use href="#star" x="1" y="2" fill="#124295" stroke="#174fad" stroke-width="1.8" stroke-linejoin="round"/>
+    <use href="#star" fill="url(#spark)" stroke="#89caff" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M-8-1Q-1-3-.5-10" stroke="#ecfaff" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

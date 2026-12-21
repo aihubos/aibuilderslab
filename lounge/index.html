@@ -1,302 +1,329 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0D1B3A" />
-    <meta name="robots" content="noindex,nofollow" />
-    <meta
-      name="description"
-      content="AI Builders Lab 빌더스 라운지. 1기·2기 커리큘럼, 샘플 영상, 빌더 결과물을 보고 다음 기수 신청과 결과물 올리기를 시작합니다."
-    />
-    <link rel="icon" type="image/png" href="../assets/favicon.png" />
-    <link rel="stylesheet" href="lounge.css" />
-    <title>Builders Lounge | AI Builders Lab</title>
-  </head>
-  <body class="lx lx-home">
-    <a class="lx-skip" href="#main">본문으로 바로가기</a>
-
-    <header class="lx-header">
-      <div class="lx-header-inner">
-        <a class="lx-brand" href="/lounge/">
-          <img src="../assets/ai-builders-lab-logo-transparent-384.webp" width="384" height="128" alt="AI Builders Lab" />
-          <span>Builders Lounge</span>
-        </a>
-        <nav class="lx-nav" aria-label="라운지 메뉴">
-          <a href="/lounge/" aria-current="page">라운지 홈</a>
-          <a href="/lounge/#curriculum">커리큘럼</a>
-          <a class="lx-nav-feature" href="/lounge/samples/"><span class="lx-nav-play" aria-hidden="true"></span>샘플 영상</a>
-          <a href="/lounge/showcase/">빌더 결과물</a>
-          <a href="/lounge/upload/">결과물 올리기</a>
-          <a href="/">공개 홈페이지</a>
-        </nav>
-        <a class="lx-btn lx-btn-primary lx-btn-sm lx-header-cta" href="/lounge/apply/">기수 신청</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow">
+  <title>빌더스 라운지 | AI 빌더스랩</title>
+  <meta name="description" content="AI 빌더스랩 수강생 작품과 프롬프트를 둘러보세요. 커뮤니티 게시판, 바이브 코딩 용어집, 리포트 아카이브와 기수별 수업 자료를 한곳에서 만날 수 있어요.">
+  <link rel="icon" href="/class/assets/symbol.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="portal.css?v=20261221-1">
+  <script defer src="/site-config.js?v=20261203"></script>
+  <script type="module" src="lounge.js"></script>
+  <script defer src="/class/motion.js?v=20261221-2"></script>
+  <script defer src="/class/rain.js?v=20261221-2"></script>
+  <script defer src="portal.js?v=20261221-1"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="violet" x1="0" y1="0" x2=".8" y2="1">
+        <stop stop-color="#d4c5ff"/><stop offset=".45" stop-color="#9865fd"/><stop offset="1" stop-color="#5a20ce"/>
+      </linearGradient>
+      <linearGradient id="porcelain" x1=".15" y1="0" x2=".65" y2="1">
+        <stop stop-color="#fff"/><stop offset=".42" stop-color="#fbfaff"/><stop offset="1" stop-color="#d9cffe"/>
+      </linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2=".9" y2="1">
+        <stop stop-color="#86829b"/><stop offset=".36" stop-color="#484659"/><stop offset="1" stop-color="#191529"/>
+      </linearGradient>
+      <radialGradient id="floor"><stop stop-color="#352058" stop-opacity=".24"/><stop offset="1" stop-color="#594282" stop-opacity="0"/></radialGradient>
+    </defs>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h18M11 10v11"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 4v16h17M8 16v-4m5 4V8m5 8V4"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><path d="M8.8 8.5a3.2 2.8 0 1 1 4.7 2.6Q12 12 12 13.8M12 17h.01"/><circle cx="12" cy="12" r="9.5"/></symbol>
+    <symbol id="speech" viewBox="0 0 24 24"><path d="M18 4H6q-3 0-3 3v8q0 3 3 3h2l4 3v-3h6q3 0 3-3V7q0-3-3-3ZM8 9h8m-8 4h5"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M10 1h4v5h4v4h5v4h-5v4h-4v5h-4v-5H6v-4H1v-4h5V6h4z"/></symbol>
+    <symbol id="shine" viewBox="0 0 22 22"><path d="M11 0Q12 10 22 11 12 12 11 22 10 12 0 11 10 10 11 0Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">본문으로 바로가기</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="AI 빌더스랩 메인"><img src="/assets/ai-builders-lab-logo-transparent-576.webp" width="576" height="192" alt="AI Builders Lab"></a>
+      <nav id="nav" aria-label="라운지 메뉴">
+        <a href="#showcase">수강생 작품</a>
+        <a href="#prompt-board">프롬프트</a>
+        <a href="#board">게시판</a>
+        <a href="#resources">수업 자료</a>
+        <a href="#samples">샘플 영상</a>
+        <a href="#curriculum">커리큘럼</a>
+      </nav>
+      <div class="tools">
+        <button id="motion-control" type="button" hidden aria-label="움직임 일시정지">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7Z" fill="currentColor"/></svg>
+        </button>
+        <a class="btn primary" href="/class/">수강 신청 <svg><use href="#out"/></svg></a>
+        <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기" hidden><span></span></button>
       </div>
-    </header>
-
-    <main id="main" tabindex="-1">
-      <!-- 1. 첫 화면 (navy): 커리큘럼 진입 → 모집 상태 → 세 갈래 길 -->
-      <section class="lx-hero" aria-labelledby="hero-title">
-        <div class="lx-wrap lx-hero-inner">
-          <p class="lx-chip"><b>Builders Lounge</b>AI 빌더스랩 1기·2기 빌더 공간</p>
-          <h1 id="hero-title">배우고, 공유하고,<br /><mark>함께 만드는</mark> 빌더 라운지</h1>
-          <p class="lx-hero-lede">커리큘럼, 샘플 영상, 1기·2기 빌더 결과물을 한곳에 모았어요.<br class="lx-br-wide" /> <strong>보고, 따라 만들고, 올려 보세요.</strong></p>
-
-          <!-- 커리큘럼 진입 카드: lounge/data/cohorts.js의 curriculumUrl로 scripts/render-lounge.mjs가 만듭니다. -->
-          <!-- lounge:curriculum -->
-          <section class="lx-curri" id="curriculum" aria-labelledby="curriculum-title">
-            <h2 class="lx-curri-label" id="curriculum-title">기수별 커리큘럼 바로가기</h2>
-            <ul class="lx-curri-grid">
-              <li>
-                <a class="lx-curri-card" href="/curriculum/cohort1.html" data-curriculum="1">
-                  <span class="lx-curri-num" aria-hidden="true">1기</span>
-                  <span class="lx-curri-copy"><strong>1기 커리큘럼</strong><small>회차별로 무엇을 배우고 만드는지 보기</small></span>
-                  <span class="lx-curri-go"><span aria-hidden="true">→</span></span>
-                </a>
-              </li>
-              <li>
-                <a class="lx-curri-card" href="/curriculum/cohort2/" data-curriculum="2">
-                  <span class="lx-curri-num" aria-hidden="true">2기</span>
-                  <span class="lx-curri-copy"><strong>2기 커리큘럼</strong><small>회차별로 무엇을 배우고 만드는지 보기</small></span>
-                  <span class="lx-curri-go"><span aria-hidden="true">→</span></span>
-                </a>
-              </li>
-            </ul>
-            <p class="lx-curri-more"><a href="/curriculum/">1기 모집·커리큘럼 전체 페이지</a><a href="/curriculum/cohort2/">2기 모집·커리큘럼 전체 페이지</a></p>
-          </section>
-          <!-- /lounge:curriculum -->
-
-          <p class="lx-route" aria-label="라운지 이용 순서">
-            <span>샘플 영상 보기</span><b aria-hidden="true">→</b><span>커리큘럼 확인</span><b aria-hidden="true">→</b><span>카카오톡 신청</span>
-          </p>
-
-          <div class="lx-hero-grid">
-            <!-- 모집 상태: lounge/data/cohorts.js의 RECRUIT 값으로 scripts/render-lounge.mjs가 만듭니다. -->
-            <!-- lounge:recruit -->
-          <section class="lx-recruit lx-recruit-waitlist" aria-labelledby="recruit-status">
-            <p class="lx-recruit-kicker">다음 기수 모집 상태</p>
-            <p class="lx-recruit-status" id="recruit-status"><span class="lx-recruit-dot" aria-hidden="true"></span>대기 신청</p>
-            <p class="lx-recruit-lead">일정이 정해지면 대기 신청한 분께 먼저 안내해요.</p>
-            <dl class="lx-recruit-facts">
-              <div><dt>정원</dt><dd>15명</dd></div>
-              <div><dt>현재 신청</dt><dd><span class="lx-placeholder">인원 입력 필요</span></dd></div>
-            </dl>
-            <a class="lx-btn lx-btn-kakao lx-btn-lg lx-btn-block" href="https://open.kakao.com/me/aibuilderslab" target="_blank" rel="noopener noreferrer" data-config-link="kakaoProfile"
-            ><img src="../assets/kakao-openchat-icon-84.webp" width="84" height="84" alt="" />카카오톡으로 대기 신청<span class="lx-sr"> (새 창)</span></a
-          >
-          </section>
-          <!-- /lounge:recruit -->
-
-            <nav class="lx-paths" aria-label="나에게 맞는 길">
-              <a class="lx-path" href="/lounge/apply/">
-                <span class="lx-path-index" aria-hidden="true">01</span>
-                <span class="lx-path-copy"><small>처음 오셨나요?</small><strong>기수별 안내 보고 카톡으로 신청하기</strong></span>
-                <span class="lx-path-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="lx-path" href="/lounge/showcase/">
-                <span class="lx-path-index" aria-hidden="true">02</span>
-                <span class="lx-path-copy"><small>무엇을 만드는지 궁금하다면</small><strong>1기·2기 빌더 결과물 구경하기</strong></span>
-                <span class="lx-path-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="lx-path" href="/lounge/upload/">
-                <span class="lx-path-index" aria-hidden="true">03</span>
-                <span class="lx-path-copy"><small>이미 빌더라면</small><strong>로그인 없이 내 결과물 올리기</strong></span>
-                <span class="lx-path-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="lx-link" href="/lounge/apply/">기수별 진행 방식과 자주 묻는 질문 보기</a>
-            </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <canvas id="rain" aria-hidden="true"></canvas>
+      <div class="wrap intro">
+        <div class="headline">
+          <p class="eyebrow"><i></i>AI 빌더스랩 커뮤니티</p>
+          <h1 id="hero-title">함께 만드는<br><em>빌더스 라운지</em></h1>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="robot">
+            <img src="/class/assets/assistant.webp" srcset="/class/assets/assistant-sm.webp 480w, /class/assets/assistant.webp 1080w" sizes="(max-width:600px) 63vw, (max-width:1200px) 44vw, 490px" width="1080" height="720" fetchpriority="high" alt="">
+            <canvas id="mascot" width="1080" height="720" hidden></canvas>
+          </div>
+          <svg class="spark s1"><use href="#star"/></svg><svg class="spark s2"><use href="#star"/></svg><svg class="spark s3"><use href="#star"/></svg>
+        </div>
+        <div class="description">
+          <p>직접 만든 작품과 프롬프트를 공유하고<br>궁금한 점은 다른 빌더에게 물어보세요.</p>
+          <div class="actions">
+            <a class="btn primary" href="/lounge/upload/"><svg><use href="#plus"/></svg>내 작품 올리기</a>
+            <a class="btn light" href="/builderbus">빌더버스 입장 <svg><use href="#out"/></svg></a>
           </div>
         </div>
-      </section>
-
-      <!-- 2. 샘플 영상 미리보기 -->
-      <section class="lx-section lx-section-soft" aria-labelledby="samples-title">
-        <div class="lx-wrap">
-          <div class="lx-section-head">
-            <div>
-              <p class="lx-kicker">SAMPLE VIDEOS</p>
-              <h2 class="lx-title" id="samples-title">수업에서 <mark>이런 영상</mark>을 만들어요</h2>
-              <p class="lx-lead">AI로 만든 세로 쇼츠 11편 가운데 4편입니다. 누르면 바로 재생됩니다.</p>
-            </div>
-            <a class="lx-link" href="/lounge/samples/">샘플 영상 전체 보기</a>
-          </div>
-
-          <ul class="lx-sample-grid">
-            <li>
-              <a class="lx-sample" href="/lounge/samples/#blob-not-perfect-51s-7987374a">
-                <span class="lx-sample-media">
-                  <img src="showcase/posters/blob-not-perfect-51s-7987374a.webp" alt="" width="360" height="640" loading="lazy" decoding="async" />
-                  <span class="lx-sample-play" aria-hidden="true"></span>
-                  <span class="lx-sample-time"><span class="lx-sr">재생 시간 </span>0:51</span>
-                </span>
-                <span class="lx-sample-cat">숏드라마·캐릭터</span>
-                <span class="lx-sample-title">블롭, 인생은 완벽하지 않아</span>
-              </a>
-            </li>
-            <li>
-              <a class="lx-sample" href="/lounge/samples/#baeknyeon-galbi-27s-15985e5e">
-                <span class="lx-sample-media">
-                  <img src="showcase/posters/baeknyeon-galbi-27s-15985e5e.webp" alt="" width="360" height="640" loading="lazy" decoding="async" />
-                  <span class="lx-sample-play" aria-hidden="true"></span>
-                  <span class="lx-sample-time"><span class="lx-sr">재생 시간 </span>0:27</span>
-                </span>
-                <span class="lx-sample-cat">매장홍보·실사합성</span>
-                <span class="lx-sample-title">백년손님 서서갈비 동탄점</span>
-              </a>
-            </li>
-            <li>
-              <a class="lx-sample" href="/lounge/samples/#yakkong-shorts-54s-b3fe6f50">
-                <span class="lx-sample-media">
-                  <img src="showcase/posters/yakkong-shorts-54s-b3fe6f50.webp" alt="" width="360" height="640" loading="lazy" decoding="async" />
-                  <span class="lx-sample-play" aria-hidden="true"></span>
-                  <span class="lx-sample-time"><span class="lx-sr">재생 시간 </span>0:54</span>
-                </span>
-                <span class="lx-sample-cat">숏드라마·캐릭터</span>
-                <span class="lx-sample-title">약콩 쇼츠</span>
-              </a>
-            </li>
-            <li>
-              <a class="lx-sample" href="/lounge/samples/#bread-morning-bakery-23s-a45ddc22">
-                <span class="lx-sample-media">
-                  <img src="showcase/posters/bread-morning-bakery-23s-a45ddc22.webp" alt="" width="360" height="640" loading="lazy" decoding="async" />
-                  <span class="lx-sample-badge">샘플용 가상 광고</span>
-                  <span class="lx-sample-play" aria-hidden="true"></span>
-                  <span class="lx-sample-time"><span class="lx-sr">재생 시간 </span>0:23</span>
-                </span>
-                <span class="lx-sample-cat">당근홍보·샘플광고</span>
-                <span class="lx-sample-title">브레드앤모닝 베이커리</span>
-              </a>
-            </li>
-          </ul>
-
-          <div class="lx-sample-more lx-actions lx-actions-stack">
-            <a class="lx-btn lx-btn-primary lx-btn-lg" href="/lounge/samples/">샘플 영상 전체 보기 (11편)</a>
-          </div>
-          <p class="lx-small lx-muted" data-gap="top">당근 홍보 영상은 수업을 위한 샘플용 가상 광고입니다. 실제 매장, 가격, 연락처가 아닙니다.</p>
-        </div>
-      </section>
-
-      <!-- 3. 기수별 바로가기: 커리큘럼 · 결과물 · 안내 -->
-      <section class="lx-section" aria-labelledby="showcase-title">
-        <div class="lx-wrap lx-narrow">
-          <div class="lx-section-head">
-            <div>
-              <p class="lx-kicker">BY COHORT</p>
-              <h2 class="lx-title" id="showcase-title">1기·2기, 여기서 바로 들어가세요</h2>
-              <p class="lx-lead">기수마다 커리큘럼, 빌더가 직접 올린 결과물, 진행 안내를 한 줄에 모았어요.</p>
-            </div>
-            <a class="lx-link" href="/lounge/showcase/">전체 결과물 보기</a>
-          </div>
-          <!-- lounge:cohort-links -->
-          <ul class="lx-crows">
-            <li class="lx-crow">
-              <span class="lx-crow-num">1기</span>
-              <span class="lx-crow-links">
-                <a class="lx-btn lx-btn-line" href="/curriculum/cohort1.html">커리큘럼</a>
-                <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=1">1기 결과물</a>
-                <a class="lx-btn lx-btn-line" href="/lounge/apply/#cohort-1">1기 안내</a>
-              </span>
-            </li>
-            <li class="lx-crow">
-              <span class="lx-crow-num">2기</span>
-              <span class="lx-crow-links">
-                <a class="lx-btn lx-btn-line" href="/curriculum/cohort2/">커리큘럼</a>
-                <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=2">2기 결과물</a>
-                <a class="lx-btn lx-btn-line" href="/lounge/apply/#cohort-2">2기 안내</a>
-              </span>
-            </li>
-          </ul>
-          <!-- /lounge:cohort-links -->
-        </div>
-      </section>
-
-      <!-- 4. 다음 기수 신청 -->
-      <section class="lx-section lx-section-soft" aria-labelledby="apply-title">
-        <div class="lx-wrap lx-split">
-          <div class="lx-section-head lx-flush">
-            <div>
-              <p class="lx-kicker">NEXT COHORT</p>
-              <h2 class="lx-title" id="apply-title">다음 기수 신청은<br /><mark>카카오톡 한 번</mark>이면 돼요</h2>
-              <p class="lx-lead">기수별 대상과 진행 방식은 신청 안내 페이지에 정리했어요. 일정, 비용, 환불 기준은 신청 전에 카카오톡으로 한 번 더 확인합니다.</p>
-              <div class="lx-actions lx-actions-stack" data-gap="top-sm">
-                <a class="lx-btn lx-btn-primary lx-btn-lg" href="/lounge/apply/">기수별 신청 안내 보기</a>
-              </div>
-            </div>
-          </div>
-          <div class="lx-card">
-            <p class="lx-card-badge">신청 전에 알아 두세요</p>
-            <dl class="lx-facts">
-              <div><dt>신청 방법</dt><dd>개인 카카오톡으로 신청<small>홈페이지에 개인정보를 입력하지 않아요.</small></dd></div>
-              <div><dt>장소</dt><dd>동탄<small>정확한 공간은 신청 전 카카오톡으로 안내해요.</small></dd></div>
-              <div><dt>준비물</dt><dd>개인 노트북과 충전기</dd></div>
-              <div><dt>다음 일정</dt><dd><span class="lx-placeholder">다음 기수 일정 입력 필요</span></dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. 기존 빌더 참여 -->
-      <section class="lx-section" aria-labelledby="together-title">
-        <div class="lx-wrap lx-split">
-          <div class="lx-section-head lx-flush">
-            <div>
-              <p class="lx-kicker">FOR BUILDERS</p>
-              <h2 class="lx-title" id="together-title">빌더라면 이렇게 함께해요</h2>
-              <p class="lx-lead">만든 것을 올리고, 다른 빌더의 결과에서 아이디어를 얻고, 단체방에서 질문을 나눠요.</p>
-            </div>
-          </div>
-          <ul class="lx-rows">
-            <li class="lx-row">
-              <div><strong>내 결과물 올리기</strong><p>로그인 없이 한 화면에 한 질문씩 답하면 끝나요.</p></div>
-              <a class="lx-btn lx-btn-primary" href="/lounge/upload/">올리기 시작</a>
-            </li>
-            <li class="lx-row">
-              <div><strong>카카오톡 단체방</strong><p>수업 질문과 소식을 빌더끼리 나눠요.</p></div>
-              <a class="lx-btn lx-btn-kakao" href="https://open.kakao.com/o/grZIANIi" target="_blank" rel="noopener noreferrer" data-config-link="kakaoGroup"
-                ><img src="../assets/kakao-openchat-icon-84.webp" width="84" height="84" alt="" />단체방 들어가기<span class="lx-sr"> (새 창)</span></a
-              >
-            </li>
-            <li class="lx-row">
-              <div><strong>다른 빌더 결과물 보기</strong><p>프롬프트와 사용한 도구까지 함께 볼 수 있어요.</p></div>
-              <a class="lx-btn lx-btn-line" href="/lounge/showcase/">구경하기</a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 6. 멤버 도구: 연결 전 상태만 낮은 위계로 표시 -->
-      <section class="lx-section lx-section-soft" aria-labelledby="tools-title">
-        <div class="lx-wrap">
-          <div class="lx-section-head">
-            <div>
-              <p class="lx-kicker">MEMBER TOOLS</p>
-              <h2 class="lx-title" id="tools-title">멤버 도구</h2>
-              <p class="lx-lead">기존에 쓰던 도구를 라운지에 연결하고 있어요. 연결 전에는 업로드나 생성 기능이 동작하지 않습니다.</p>
-            </div>
-          </div>
-          <ul class="lx-tools">
-            <li class="lx-tool" data-connection-slot="meeting"><strong>AI 회의록</strong><span class="lx-badge">기존 기능 연결 예정</span></li>
-            <li class="lx-tool" data-connection-slot="shorts"><strong>AI 쇼츠 스튜디오</strong><span class="lx-badge">기존 기능 연결 예정</span></li>
-          </ul>
-        </div>
-      </section>
-    </main>
-
-    <footer class="lx-footer">
-      <div class="lx-wrap">
-        <p>AI 빌더스랩 (AI Builders Lab) · 동탄</p>
-        <nav aria-label="바닥 메뉴">
-          <a href="/lounge/apply/">기수 신청</a>
-          <a href="/lounge/#curriculum">커리큘럼</a>
-          <a href="/lounge/samples/">샘플 영상</a>
-          <a href="/lounge/showcase/">빌더 결과물</a>
-          <a href="/">공개 홈페이지</a>
-          <a href="mailto:hello@ai-hub-os.com">문의·오류 신고</a>
-        </nav>
       </div>
-    </footer>
+    </section>
 
-    <script src="../site-config.js"></script>
-    <script type="module" src="lounge.js"></script>
-  </body>
+    <nav class="wrap shortcuts" aria-label="라운지 바로가기">
+      <a href="/lounge/showcase/">
+        <div><strong>수강생 작품 <svg><use href="#next"/></svg></strong><span>직접 만든 프로젝트</span></div>
+        <svg class="art" viewBox="0 0 110 110" aria-hidden="true">
+          <ellipse cx="53" cy="96" rx="49" ry="9" fill="url(#floor)"/>
+          <g transform="rotate(9 63 50)">
+            <rect x="28" y="18" width="64" height="66" rx="14" fill="#bbb1df"/>
+            <rect x="29" y="14" width="64" height="66" rx="14" fill="url(#porcelain)"/>
+            <rect x="36" y="21" width="50" height="41" rx="8" fill="url(#violet)"/>
+          </g>
+          <g transform="rotate(-11 43 54)">
+            <rect x="9" y="28" width="69" height="59" rx="13" fill="#191526"/>
+            <rect x="9" y="24" width="69" height="59" rx="13" fill="url(#metal)"/>
+            <rect x="16" y="31" width="55" height="45" rx="8" fill="url(#violet)"/>
+            <path d="M16 65 29 50Q32 47 35 50L45 60 55 50Q58 47 61 50L71 61V68Q71 76 63 76H24Q16 76 16 68Z" fill="url(#porcelain)"/>
+            <circle cx="51" cy="42" r="5" fill="white"/>
+          </g>
+          <circle cx="81" cy="75" r="20" fill="#5425ae"/><circle cx="81" cy="72" r="20" fill="url(#violet)"/>
+          <path fill="white" d="M76 63Q76 61 78 62L91 71Q93 72 91 74L78 82Q76 83 76 81Z"/>
+          <use href="#shine" x="8" y="5" width="18" height="18" fill="#8e5af5"/>
+        </svg>
+      </a>
+      <a href="https://aihubos.github.io/builders-lounge/#prompt-board">
+        <div><strong>프롬프트 <svg><use href="#out"/></svg></strong><span>분야별 프롬프트 모음</span></div>
+        <svg class="art" viewBox="0 0 110 110" aria-hidden="true">
+          <ellipse cx="53" cy="96" rx="49" ry="9" fill="url(#floor)"/>
+          <g transform="rotate(-9 48 55)">
+            <rect x="10" y="20" width="80" height="68" rx="15" fill="#211833"/>
+            <rect x="10" y="16" width="80" height="68" rx="15" fill="url(#metal)"/>
+            <rect x="16" y="22" width="68" height="56" rx="10" fill="#282339"/>
+            <circle cx="24" cy="30" r="2.4" fill="#b39aff"/><circle cx="33" cy="30" r="2.4" fill="#aa91fb"/><circle cx="42" cy="30" r="2.4" fill="#8164de"/>
+            <path d="m29 44 11 10-11 10m19-1h13" stroke="white" stroke-width="5.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="rotate(35 77 65)">
+            <path d="M67 44h20v43L77 102 67 87Z" fill="#c4b3fa"/>
+            <path d="M67 44q0-10 10-10t10 10v40H67Z" fill="url(#violet)"/>
+            <rect x="67" y="47" width="20" height="6" fill="url(#porcelain)"/>
+            <path d="m72 94 5 8 5-8Z" fill="#393149"/>
+          </g>
+          <use href="#shine" x="80" y="6" width="25" height="25" fill="url(#violet)"/>
+        </svg>
+      </a>
+      <a href="https://aihubos.github.io/builders-lounge/#board">
+        <div><strong>게시판 <svg><use href="#out"/></svg></strong><span>질문과 정보 공유</span></div>
+        <svg class="art" viewBox="0 0 110 110" aria-hidden="true">
+          <ellipse cx="53" cy="96" rx="49" ry="9" fill="url(#floor)"/>
+          <g transform="rotate(-9 43 48)">
+            <path d="M8 37Q8 21 24 21H60Q76 21 76 37V55Q76 71 60 71H39L21 83V71Q8 69 8 55Z" fill="#191526"/>
+            <path d="M8 33Q8 17 24 17H60Q76 17 76 33V51Q76 67 60 67H38L21 79V67Q8 65 8 51Z" fill="url(#metal)"/>
+            <path d="M24 32H56M24 43H40" stroke="#efe6ff" stroke-width="5.7" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(8 66 62)">
+            <path d="M34 59Q34 42 51 42H85Q102 42 102 59V71Q102 86 89 88V99L72 88H51Q34 88 34 71Z" fill="#4b1ba6"/>
+            <path d="M34 54Q34 37 51 37H85Q102 37 102 54V66Q102 81 89 83V95L72 83H51Q34 83 34 66Z" fill="url(#violet)"/>
+            <g fill="white"><circle cx="52" cy="60" r="4.6"/><circle cx="68" cy="60" r="4.6"/><circle cx="84" cy="60" r="4.6"/></g>
+          </g>
+          <use href="#shine" x="77" y="6" width="21" height="21" fill="#a471fa"/>
+        </svg>
+      </a>
+    </nav>
+
+    <div class="wrap resources">
+      <section id="prompt-board" aria-labelledby="prompts-title">
+        <div class="heading">
+          <h2 id="prompts-title">프롬프트 자료실</h2>
+          <a class="more" href="https://aihubos.github.io/builders-lounge/#prompt-board">전체 보기 <svg><use href="#out"/></svg></a>
+        </div>
+        <div class="links">
+          <a href="https://aihubos.github.io/vibe-coding-terms/"><i><svg><use href="#book"/></svg></i><div><strong>바이브 코딩 용어집</strong><span>그림과 예문으로 보는 UI·UX 용어</span></div><svg><use href="#out"/></svg></a>
+          <a href="https://aihubos.github.io/builders-lounge/#lookbook"><i><svg><use href="#layout"/></svg></i><div><strong>브랜드 룩북</strong><span>색상과 디자인 참고 자료</span></div><svg><use href="#out"/></svg></a>
+          <a href="https://aihubos.github.io/builders-lounge/#prompt-board/new"><i><svg><use href="#plus"/></svg></i><div><strong>프롬프트 올리기</strong><span>이미지와 함께 내 프롬프트 공유하기</span></div><svg><use href="#out"/></svg></a>
+        </div>
+      </section>
+      <section id="board" aria-labelledby="board-title">
+        <div class="heading">
+          <h2 id="board-title">커뮤니티 게시판</h2>
+          <a class="more" href="https://aihubos.github.io/builders-lounge/#board">전체 보기 <svg><use href="#out"/></svg></a>
+        </div>
+        <div class="links">
+          <a href="https://aihubos.github.io/reportmode/archive/"><i><svg><use href="#chart"/></svg></i><div><strong>리포트 아카이브</strong><span>지난 리포트 모아보기</span></div><svg><use href="#out"/></svg></a>
+          <a href="https://aihubos.github.io/builders-lounge/?category=ai_question#board"><i><svg><use href="#question"/></svg></i><div><strong>AI 질문</strong><span>실습하다 막힌 부분 물어보기</span></div><svg><use href="#out"/></svg></a>
+          <a href="https://aihubos.github.io/builders-lounge/?category=knowledge_share#board"><i><svg><use href="#speech"/></svg></i><div><strong>정보 공유</strong><span>다른 빌더가 발견한 도구와 활용법</span></div><svg><use href="#out"/></svg></a>
+        </div>
+      </section>
+    </div>
+
+    <section class="wrap" id="resources" aria-labelledby="resources-title">
+      <div class="heading">
+        <h2 id="resources-title">수업 자료</h2>
+        <a class="more" href="#curriculum">커리큘럼 <svg><use href="#next"/></svg></a>
+      </div>
+      <div class="lesson-grid">
+        <div>
+          <h3><svg aria-hidden="true"><use href="#layout"/></svg>웹 디자인</h3>
+          <a href="https://fintech-dummy-demo.pages.dev/" target="_blank" rel="noopener noreferrer">
+            <div><strong>핀테크 페이지 예제</strong><span>가상 금융 서비스 ‘담다’의 화면 구성</span></div><svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+          <a href="https://aihubos.github.io/aibl-11st-demo/" target="_blank" rel="noopener noreferrer">
+            <div><strong>온라인 강의몰 예제</strong><span>검색부터 장바구니까지 살펴보기</span></div><svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+          <a href="https://www.nemodi.com/" target="_blank" rel="noopener noreferrer">
+            <div><strong>네모디</strong><span>로고와 인쇄물 디자인 도구</span></div><svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#star"/></svg>영상 제작</h3>
+          <a href="https://aihubos.github.io/zombie-in-dongtan-storyboard/" target="_blank" rel="noopener noreferrer">
+            <div><strong>좀비 인 동탄 스토리보드</strong><span>22개 장면과 캐릭터 시트</span></div><svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+          <a href="https://lounge.ai-hub-os.com/assets/prompts/short-drama-factory/index.html" target="_blank" rel="noopener noreferrer">
+            <div><strong>10초씩 이어 만드는 숏드라마</strong><span>장면을 연결하는 프롬프트와 제작 과정</span></div><svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+          <a href="https://lounge.ai-hub-os.com/#prompt-board/prompt-encoder-frame" target="_blank" rel="noopener noreferrer">
+            <div><strong>첫 프레임 고정하기</strong><span>한 장의 이미지로 만드는 15초 영상</span></div><svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#chart"/></svg>AI 활용</h3>
+          <a href="https://aihubos.github.io/dashboard-reference/" target="_blank" rel="noopener noreferrer">
+            <div><strong>나만의 대시보드</strong><span>루틴·날씨·뉴스를 모아 보는 화면 예제</span></div><svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+          <a href="https://lounge.ai-hub-os.com/#prompt-board/prompt-brand-lookbook" target="_blank" rel="noopener noreferrer">
+            <div><strong>브랜드 디자인 참고서</strong><span>브랜드별 색상과 글꼴을 활용하는 법</span></div><svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+          <a href="https://aihubos.github.io/reportmode/reports/260809-21-soul-md-ai-clone-agent-v1-0-0/" target="_blank" rel="noopener noreferrer">
+            <div><strong>나의 Soul.md 만들기</strong><span>100문 100답으로 AI 비서 설정하기</span></div><svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="gallery">
+      <section class="wrap" id="showcase" aria-labelledby="works-title">
+        <div class="heading">
+          <h2 id="works-title">수강생 작품</h2>
+          <a class="more" href="/lounge/showcase/">전체 보기 <svg><use href="#next"/></svg></a>
+        </div>
+        <div class="works">
+          <a data-cohort="1" href="/lounge/showcase/?cohort=1">
+            <span class="badge">1기</span><div><strong>1기 작품 둘러보기</strong><span>수강생이 직접 올린 작품을 만나 보세요.</span></div><svg><use href="#next"/></svg>
+          </a>
+          <a data-cohort="2" href="/lounge/showcase/?cohort=2">
+            <span class="badge">2기</span><div><strong>2기 작품 둘러보기</strong><span>수강생이 직접 올린 작품을 만나 보세요.</span></div><svg><use href="#next"/></svg>
+          </a>
+        </div>
+      </section>
+      <section class="wrap" id="samples" aria-labelledby="samples-title">
+        <div class="heading">
+          <h2 id="samples-title">수업 샘플 영상</h2>
+          <a class="more" href="/lounge/samples/">전체 보기 <svg><use href="#next"/></svg></a>
+        </div>
+        <div class="videos">
+          <a href="/lounge/samples/#blob-not-perfect-51s-7987374a">
+            <div><img src="showcase/posters/blob-not-perfect-51s-7987374a.webp" alt="" width="360" height="640" loading="lazy"><time datetime="PT51S">0:51</time></div>
+            <span>숏드라마 · 캐릭터</span><strong>블롭, 인생은 완벽하지 않아</strong>
+          </a>
+          <a href="/lounge/samples/#baeknyeon-galbi-27s-15985e5e">
+            <div><img src="showcase/posters/baeknyeon-galbi-27s-15985e5e.webp" alt="" width="360" height="640" loading="lazy"><time datetime="PT27S">0:27</time></div>
+            <span>매장 홍보 · 실사 합성</span><strong>백년손님 서서갈비 동탄점</strong>
+          </a>
+          <a href="/lounge/samples/#yakkong-shorts-54s-b3fe6f50">
+            <div><img src="showcase/posters/yakkong-shorts-54s-b3fe6f50.webp" alt="" width="360" height="640" loading="lazy"><time datetime="PT54S">0:54</time></div>
+            <span>숏드라마 · 캐릭터</span><strong>약콩 쇼츠</strong>
+          </a>
+          <a href="/lounge/samples/#bread-morning-bakery-23s-a45ddc22">
+            <div><img src="showcase/posters/bread-morning-bakery-23s-a45ddc22.webp" alt="" width="360" height="640" loading="lazy"><time datetime="PT23S">0:23</time></div>
+            <span>수업용 가상 광고</span><strong>브레드앤모닝 베이커리</strong>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <section class="wrap curriculum" id="curriculum" aria-labelledby="curriculum-title">
+      <div class="heading">
+        <h2 id="curriculum-title">기수별 커리큘럼</h2>
+        <a class="more" href="/class/#schedule">수업 일정 <svg><use href="#next"/></svg></a>
+      </div>
+      <!-- lounge:cohort-links -->
+      <ul class="lx-crows">
+        <li class="lx-crow">
+          <span class="lx-crow-num">1기</span>
+          <span class="lx-crow-links">
+            <a class="lx-btn lx-btn-line" href="/curriculum/cohort1.html">커리큘럼</a>
+            <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=1">1기 결과물</a>
+            <a class="lx-btn lx-btn-line" href="/lounge/apply/#cohort-1">1기 안내</a>
+          </span>
+        </li>
+        <li class="lx-crow">
+          <span class="lx-crow-num">2기</span>
+          <span class="lx-crow-links">
+            <a class="lx-btn lx-btn-line" href="/curriculum/cohort2/">커리큘럼</a>
+            <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=2">2기 결과물</a>
+            <a class="lx-btn lx-btn-line" href="/lounge/apply/#cohort-2">2기 안내</a>
+          </span>
+        </li>
+      </ul>
+      <!-- /lounge:cohort-links -->
+      <div class="lx-crow">
+        <span class="lx-crow-num">3기</span>
+        <span class="lx-crow-links">
+          <a href="/curriculum/cohort3/">커리큘럼</a>
+          <a href="/class/#curriculum">과정 소개</a>
+          <a href="/class/#location">수업 장소</a>
+        </span>
+      </div>
+      <!-- The older renderer also produces a duplicate curriculum and a waitlist. Only the live class page handles registration here. -->
+      <template>
+        <!-- lounge:curriculum --><!-- /lounge:curriculum -->
+        <!-- lounge:recruit --><!-- /lounge:recruit -->
+      </template>
+    </section>
+
+    <section class="wrap together" aria-labelledby="together-title">
+      <div><h2 id="together-title">함께 작업해요</h2><p>빌더버스에서 만나거나 단체 카톡방에서 이야기를 나눠요.</p></div>
+      <div class="actions">
+        <a class="btn primary" href="/builderbus">빌더버스 입장 <svg><use href="#out"/></svg></a>
+        <a class="btn talk" href="https://open.kakao.com/o/grZIANIi" data-config-link="kakaoGroup" target="_blank" rel="noopener noreferrer"><img src="/class/assets/kakaotalk.svg" width="24" height="24" alt="">단체 카톡방</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="AI 빌더스랩 메인"><img src="/assets/ai-builders-lab-logo-transparent-576.webp" width="576" height="192" alt="AI Builders Lab" loading="lazy"></a>
+      <nav aria-label="하단 메뉴">
+        <a href="/">메인 홈</a>
+        <a href="/class/">수강 신청</a>
+        <a href="#resources">수업 자료</a>
+        <a href="/curriculum/">1기 수업 소개</a>
+        <a href="/lounge/apply/">기수별 안내</a>
+        <a href="https://aihubos.github.io/builders-lounge/#calendar">모임 일정</a>
+        <a class="contact" href="https://open.kakao.com/me/aibuilderslab" data-config-link="kakaoProfile" target="_blank" rel="noopener noreferrer"><img src="/class/assets/kakaotalk.svg" width="22" height="22" alt="">1:1 문의</a>
+        <a href="mailto:hello@ai-hub-os.com">오류 신고</a>
+      </nav>
+    </div>
+  </footer>
+</body>
 </html>

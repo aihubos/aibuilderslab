@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff12;backgr
 .bar,nav,.contact,.meta,.meta li,.section-heading,.dates,.tuition,.pick,.solid,.track-links,.track-links a,.minor-actions,.minor-actions>*,.line-btn,.sheet-head,footer .wrap{display:flex;align-items:center}
 .bar{height:var(--header);justify-content:space-between}
 .brand{display:block;width:154px;height:48px;position:relative;flex:none}
-.brand:before{content:"";position:absolute;inset:0 -5.5% 0 -6.4%;background:linear-gradient(90deg,#ddff88 6%,var(--lime) 19%,#a2df27 29%,#f9fafb 30%);-webkit-mask:url('./assets/brand.webp') center/100% auto no-repeat;mask:url('./assets/brand.webp') center/100% auto no-repeat}
+.brand img{width:114%;height:auto;position:absolute;top:50%;left:-7%;transform:translateY(-50%);mask-image:linear-gradient(to right,transparent,#000 6%,#000 95%,transparent),linear-gradient(transparent,#000 22%,#000 77%,transparent);mask-composite:intersect}
 nav{gap:clamp(20px,2.6vw,42px)}
 nav a{color:#e0e2e7;font-size:15px;font-weight:570;padding:12px 0;transition:color .2s}
 .contact,.solid{gap:8px;justify-content:center;font-size:15px;font-weight:750;line-height:1.2;letter-spacing:-.02em;background:var(--lime);color:#11150a;border-radius:11px;padding:0 20px;min-height:43px;transition:background .2s}
@@ -148,7 +148,7 @@ details p+p,.steps{margin-top:12px}
 .place .notice{color:var(--lime);font-size:14px}
 footer{border-top:1px solid var(--line);background:#101216}
 footer .wrap{gap:26px;padding-block:35px;font-size:15px;color:var(--muted)}
-footer .brand{width:124px;filter:grayscale(1);opacity:.8}
+footer .brand{width:124px}
 footer a:last-child{margin-left:auto;color:#e9edf2;padding:10px 0}
 
 /* Application sheet and clipboard fallback */

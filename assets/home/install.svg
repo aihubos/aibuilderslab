@@ -1,0 +1,15 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="top" x2=".75" y2="1"><stop stop-color="#ddf2ff"/><stop offset=".38" stop-color="#60adff"/><stop offset="1" stop-color="#176aeb"/></linearGradient>
+  <linearGradient id="side"><stop stop-color="#103c94"/><stop offset=".3" stop-color="#96d1ff"/><stop offset=".49" stop-color="#1649a5"/><stop offset=".85" stop-color="#2666d6"/><stop offset="1" stop-color="#94d2ff"/></linearGradient>
+  <linearGradient id="steel"><stop stop-color="#cdd5df"/><stop offset=".15" stop-color="#656779"/><stop offset=".62" stop-color="#262933"/><stop offset=".85" stop-color="#797d85"/><stop offset="1" stop-color="#e8ebf5"/></linearGradient>
+  <linearGradient id="rim" x2=".75" y2="1"><stop stop-color="#fff"/><stop offset=".63" stop-color="#606575"/><stop offset="1" stop-color="#c0c6d0"/></linearGradient>
+  <path id="arrow" d="M40 12Q40 9 44 9H55Q59 9 59 13V39H70Q77 39 72 45L53 65Q50 68 47 65L26 45Q21 39 28 39H40Z"/>
+ </defs>
+ <g transform="rotate(-10 50 50)">
+  <path fill="url(#steel)" stroke="url(#rim)" d="M11 55q0-4 5-5h6l6 6v12h46V54q0-4 4-4h6l6 6v20q0 12-13 12H26q-15 0-15-13Z"/>
+  <path fill="#353943" stroke="url(#rim)" stroke-width="1.3" d="M11 55q0-5 5-5h4q4 0 4 5v11q0 4 5 4h39q4 0 4-4V55q0-5 5-5h4q4 0 4 5v15q0 13-13 13H24q-13 0-13-13Z"/>
+  <use href="#arrow" x="4" y="4" fill="url(#side)" stroke="url(#side)" stroke-width="2"/>
+  <use href="#arrow" fill="url(#top)" stroke="#93cfff" stroke-width="1.3"/>
+ </g>
+</svg>

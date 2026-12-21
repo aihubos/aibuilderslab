@@ -1,0 +1,17 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="rim"><stop stop-color="#9297a2"/><stop offset=".17" stop-color="#272b36"/><stop offset=".46" stop-color="#414753"/><stop offset=".54" stop-color="#d4d8db"/><stop offset=".7" stop-color="#686e77"/><stop offset="1" stop-color="#292d32"/></linearGradient>
+  <linearGradient id="steel" x2=".4" y2="1"><stop stop-color="#22252b"/><stop offset=".6" stop-color="#494d59"/><stop offset="1" stop-color="#93989f"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#91cbff"/><stop offset=".25" stop-color="#2466cf"/><stop offset=".52" stop-color="#82c5ff"/><stop offset=".6" stop-color="#12429e"/><stop offset="1" stop-color="#2673de"/></linearGradient>
+  <linearGradient id="blue" x1="0" x2=".75" y1=".1" y2="1"><stop stop-color="#daefff"/><stop offset=".46" stop-color="#55aaff"/><stop offset="1" stop-color="#196be4"/></linearGradient>
+  <path id="surface" d="M10 28 43 11Q50 7 57 11L90 28Q97 32 90 36L57 53Q50 56 43 53L10 36Q3 32 10 28Z"/>
+  <path id="height" d="M6.5 32H93.5V39Q94 42 90 44L57 61Q50 64 43 61L10 44Q6 42 6.5 39Z"/>
+  <g id="plate"><use href="#height" fill="url(#rim)" stroke="#89909a" stroke-width=".7"/><use href="#surface" fill="url(#steel)" stroke="#bdc1ce" stroke-width="1"/></g>
+ </defs>
+ <g transform="rotate(8 50 50) translate(0 -3)">
+  <use href="#plate" y="35"/><use href="#plate" y="18"/>
+  <use href="#height" fill="url(#edge)" stroke="#3888f8" stroke-width=".7"/>
+  <use href="#surface" fill="url(#blue)" stroke="#bbdfff" stroke-width="1.2"/>
+  <path d="M49 20q1 11 19 12-17 1-18 12-2-11-18-12 16-1 17-12" fill="#ffffff"/>
+ </g>
+</svg>

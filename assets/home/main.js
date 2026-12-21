@@ -14,69 +14,36 @@
     if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) closeMenu();
   });
 
-  // A native scroll surface keeps touch, keyboard and pointer navigation in sync.
-  const stories = $('#stories');
-  const [back, next] = $$('.slide-controls button');
-  const meter = $('.slide-progress');
   const animated = () => root.dataset.motion === 'playing';
-  function updateRail() {
-    const extent = stories.scrollWidth - stories.clientWidth;
-    const fraction = stories.clientWidth / Math.max(stories.scrollWidth, 1);
-    back.disabled = stories.scrollLeft < 2;
-    next.disabled = stories.scrollLeft >= extent - 2;
-    meter.hidden = extent < 2;
-    meter.style.setProperty('--length', 100 * fraction + '%');
-    meter.style.setProperty('--pos', 100 * stories.scrollLeft / Math.max(1, stories.clientWidth) + '%');
-  }
-  function move(count) {
-    const step = stories.children[1].offsetLeft - stories.children[0].offsetLeft;
-    stories.scrollBy({left:step * count, behavior:animated() ? 'smooth' : 'instant'});
-  }
-  for (const button of [back, next]) {
-    button.addEventListener('click', () => move(Number(button.dataset.move)));
-  }
-  stories.addEventListener('scroll', updateRail, {passive:true});
-  stories.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    if (e.target !== stories) {
-      const current = e.target.closest('li');
-      const item = e.key === 'ArrowLeft' ? current.previousElementSibling : current.nextElementSibling;
-      item?.querySelector('a').focus();
-    } else move(e.key === 'ArrowLeft' ? -1 : 1);
-  });
-  new ResizeObserver(updateRail).observe(stories);
-  updateRail();
-
-  // Remove inactive players so a video in a hidden tab never keeps playing.
-  const toggles = $$('.choices button');
-  const previews = new Map($$('.ytg-card').map(card => [card,card.querySelector('a[data-yt]').cloneNode(true)]));
-  function selectExamples(id) {
-    for (const button of toggles) {
-      const target = document.getElementById(button.getAttribute('aria-controls'));
-      button.setAttribute('aria-pressed', String(id === target.id));
-      target.hidden = id !== target.id;
-      if (target.hidden) {
-        for (const frame of target.querySelectorAll('iframe')) {
-          frame.replaceWith(previews.get(frame.closest('.ytg-card')).cloneNode(true));
-        }
-      }
-    }
-  }
-  for (const button of toggles) {
-    button.addEventListener('click', () => selectExamples(button.getAttribute('aria-controls')));
-  }
   function followFragment() {
-    const id = location.hash.slice(1);
-    if (id === 'earlier') $('#earlier').open = true;
-    if (toggles.some(btn => btn.getAttribute('aria-controls') === id)) {
-      selectExamples(id);
-      document.getElementById(id).scrollIntoView({block:'start'});
-    }
+    if (location.hash === '#earlier') $('#earlier').open = true;
   }
-  selectExamples('examples');
   followFragment();
   window.addEventListener('hashchange', followFragment);
+
+  // Keep the whole gallery visible and use one full-size player on all screens.
+  const player = $('#player');
+  const screen = $('#screen');
+  $('.videos').addEventListener('click', event => {
+    const link = event.target.closest('[data-yt]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(link.dataset.yt)) return;
+    event.preventDefault();
+    const frame = document.createElement('iframe');
+    frame.title = link.dataset.ytTitle;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.yt + '?autoplay=1&playsinline=1&rel=0';
+    player.classList.toggle('portrait', Boolean(link.closest('.ytg-short')));
+    $('#player-title').textContent = frame.title;
+    $('#player a').href = link.href;
+    screen.replaceChildren(frame);
+    player.showModal();
+  });
+  player.querySelector('button').addEventListener('click', () => player.close());
+  player.addEventListener('close', () => screen.replaceChildren());
+  player.addEventListener('click', event => { if (event.target === player) player.close(); });
 
   if ('IntersectionObserver' in window) {
     const enter = new IntersectionObserver(entries => {

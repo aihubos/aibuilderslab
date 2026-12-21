@@ -13,22 +13,22 @@
       <stop stop-color="#fff"/><stop offset=".35" stop-color="#e7edf3"/><stop offset=".9" stop-color="#949fa9"/><stop offset="1" stop-color="#d1dae1"/>
     </linearGradient>
     <linearGradient id="edge" x1="0" y1="0" x2=".97" y2=".18">
-      <stop stop-color="#81ac13"/><stop offset=".16" stop-color="#e2ff7e"/><stop offset=".33" stop-color="#a3ce20"/><stop offset=".6" stop-color="#739905"/><stop offset=".77" stop-color="#c2ed33"/><stop offset=".91" stop-color="#73980b"/><stop offset="1" stop-color="#97c51e"/>
+      <stop stop-color="#185aba"/><stop offset=".16" stop-color="#8accff"/><stop offset=".33" stop-color="#287be6"/><stop offset=".6" stop-color="#1549aa"/><stop offset=".77" stop-color="#4a9bfe"/><stop offset=".91" stop-color="#194ca6"/><stop offset="1" stop-color="#236ddb"/>
     </linearGradient>
-    <radialGradient id="lime" cx=".27" cy=".05" r=".93">
-      <stop stop-color="#f1ffb0"/><stop offset=".24" stop-color="#d8ff62"/><stop offset=".58" stop-color="#bdff28"/><stop offset=".88" stop-color="#a9eb14"/><stop offset=".98" stop-color="#bcfb26"/><stop offset="1" stop-color="#d9ff7c"/>
+    <radialGradient id="blue" cx=".27" cy=".05" r=".93">
+      <stop stop-color="#bee5ff"/><stop offset=".24" stop-color="#70baff"/><stop offset=".58" stop-color="#3182f6"/><stop offset=".88" stop-color="#1d6be6"/><stop offset=".98" stop-color="#3489fb"/><stop offset="1" stop-color="#8ac9ff"/>
     </radialGradient>
     <linearGradient id="shine" x1="0" y1=".1" x2="1" y2=".3">
       <stop stop-color="white" stop-opacity=".25"/><stop offset=".17" stop-color="white" stop-opacity=".97"/><stop offset=".88" stop-color="white" stop-opacity=".08"/><stop offset="1" stop-color="white" stop-opacity=".38"/>
     </linearGradient>
     <radialGradient id="ink" cx=".32" cy=".2" r=".78">
-      <stop stop-color="#747a85"/><stop offset=".36" stop-color="#40464f"/><stop offset=".84" stop-color="#1a1e25"/><stop offset="1" stop-color="#0b0f13"/>
+      <stop stop-color="#ffffff"/><stop offset=".36" stop-color="#f6fbff"/><stop offset=".84" stop-color="#d8eeff"/><stop offset="1" stop-color="#c6e1ff"/>
     </radialGradient>
     <g id="dot">
-      <ellipse rx="6.9" ry="6.4" cx=".5" cy="1.8" fill="#ecff9d"/>
-      <circle r="6.5" fill="#779a13"/>
+      <ellipse rx="6.9" ry="6.4" cx=".5" cy="1.8" fill="#70b5ff"/>
+      <circle r="6.5" fill="#1b59bf"/>
       <circle r="6" cx=".12" cy="-.4" fill="url(#ink)"/>
-      <path d="M-4.5-2.9q1.2-2.1 3.6-2.4" stroke="#b4bdc1" stroke-width=".9" stroke-linecap="round"/>
+      <path d="M-4.5-2.9q1.2-2.1 3.6-2.4" stroke="#ffffff" stroke-width=".9" stroke-linecap="round"/>
     </g>
     <path id="rear" d="M29 15h39q22 0 22 22v16q0 22-22 22H41L23 87q-4 2-4-3l1-11Q7 68 7 53V37q0-22 22-22Z"/>
     <path id="front" d="M57 39h40q21 0 21 21v17q0 14-12 19l1.5 12q.5 5-4.4 2.4L84 98H57q-22 0-22-21V60q0-21 22-21Z"/>
@@ -48,11 +48,11 @@
     <path d="M30 69q3-36 28-30l31 10v4q0 22-21 22H41l-9 6Z" fill="#0a1019" opacity=".28"/>
   </g>
   <g transform="rotate(8 77 75)">
-    <use href="#front" x="3.3" y="5.4" fill="url(#edge)" stroke="#8bb617" stroke-width="1"/>
-    <use href="#front" fill="url(#lime)" stroke="#c8f74d" stroke-width="1.4"/>
+    <use href="#front" x="3.3" y="5.4" fill="url(#edge)" stroke="#1656bd" stroke-width="1"/>
+    <use href="#front" fill="url(#blue)" stroke="#66aeff" stroke-width="1.4"/>
     <path d="M37 75V60q0-19 20-19h40q19 0 19 19v12" stroke="url(#shine)" stroke-linecap="round" stroke-width="2.5"/>
     <path d="M41 52q4-10 17-10h38q15 0 18 13-42-5-76 13v-8q0-4 3-8" fill="#fff" opacity=".13"/>
-    <path d="M42 90q5 7 16 7h26l20 13" stroke="#e2ff89" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M42 90q5 7 16 7h26l20 13" stroke="#96d2ff" stroke-width="1.2" stroke-linecap="round"/>
     <use href="#dot" x="55" y="69"/><use href="#dot" x="76" y="69"/><use href="#dot" x="97" y="69"/>
   </g>
 </svg>
