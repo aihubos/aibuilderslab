@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/yt-gallery.css?v=20261129">
   <link rel="stylesheet" href="assets/home/main.css?v=20261221-5">
+  <link rel="stylesheet" href="/assets/home/visitors.css?v=20261221-1">
+  <script defer src="/assets/home/visitors.js?v=20261221-1"></script>
   <link rel="stylesheet" href="/assets/home/office.css?v=20261221-1">
   <script defer src="/assets/home/office.js?v=20261221-1"></script>
   <script type="application/ld+json">
@@ -46,6 +48,7 @@
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="visitors" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20v-1a6.5 5 0 0 1 13 0v1M16 4.5a3.5 3.5 0 0 1 0 6.5m1 3.5c2.4.6 4.5 2 4.5 4.5v1"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18M8 15h2m4 0h2"/></symbol>
     <symbol id="room" viewBox="0 0 24 24"><path d="M3 7.3 12 2l9 5.3v10L12 22l-9-4.7zM3 7.3l9 5 9-5M12 22v-9.7M7.5 4.6l9 5.2"/></symbol>
@@ -98,16 +101,20 @@
             <a class="btn primary" href="#schedule"><svg><use href="#cal"/></svg>수업 일정 보기</a>
             <a class="btn light office-enter" href="/builderbus"><svg aria-hidden="true"><use href="#room"/></svg>빌더버스 입장</a>
           </div>
+          <div class="visit-counts" data-visit-counts title="한국 시간 기준 · 같은 브라우저는 하루 한 번 집계 · 총 방문자는 일별 방문자 합계">
+            <span><svg aria-hidden="true"><use href="#visitors"/></svg>오늘 방문자 <b data-visit-today>—</b>명</span>
+            <span>총 방문자 <b data-visit-total>—</b>명</span>
+          </div>
         </div>
       </div>
     </section>
     <section class="wrap office" aria-labelledby="office-title" id="builderbus">
       <div class="office-film">
-        <a href="/builderbus" aria-label="빌더버스 입장 — 가상 사무실을 걷고 자리에 앉는 실제 화면">
+        <a href="/builderbus" aria-label="빌더버스 입장 — 사무실 포털을 지나 생존 OX 경기장으로 이동하는 실제 화면">
           <video id="office-tour" muted loop playsinline preload="none" width="1280" height="756"
-                 poster="/assets/home/office-view.webp" aria-hidden="true" disablepictureinpicture>
-            <source src="/assets/home/office-tour-sm.mp4" media="(max-width: 767px)" type="video/mp4">
-            <source src="/assets/home/office-tour.mp4" type="video/mp4">
+                 poster="/assets/home/office-view.webp?v=20261221-ox" aria-hidden="true" disablepictureinpicture>
+            <source src="/assets/home/office-tour-sm.mp4?v=20261221-ox" media="(max-width: 767px)" type="video/mp4">
+            <source src="/assets/home/office-tour.mp4?v=20261221-ox" type="video/mp4">
           </video>
           <span class="office-badge"><svg aria-hidden="true"><use href="#room"/></svg> 빌더버스</span>
         </a>
@@ -118,17 +125,17 @@
       </div>
       <div class="office-copy">
         <h2 id="office-title"><a href="/builderbus"><em>빌더버스</em>에서 만나요</a></h2>
-        <p>동탄 사무실을 옮겨 온 3D 공간이에요.<br> 캐릭터를 고르고 옆자리에 앉아<br class="office-break"> 채팅으로 인사를 나눠 보세요.</p>
+        <p>동탄 사무실을 옮겨 온 3D 공간이에요.<br> 오른쪽 통로의 포털로 들어가면<br class="office-break"> 생존 OX 경기장으로 이동해요.</p>
         <a href="/builderbus" class="office-link">지금 입장하기 <svg aria-hidden="true"><use href="#go"/></svg></a>
       </div>
       <div class="office-stills">
         <a href="/builderbus" aria-label="사무실 전경을 보고 빌더버스 입장">
-          <img src="/assets/home/office-wide.webp" width="640" height="378" alt="책상과 소파가 보이는 빌더버스 사무실 전경">
+          <img src="/assets/home/office-wide.webp?v=20261221-ox" width="640" height="378" alt="책상과 소파, 오른쪽 통로의 포털이 보이는 빌더버스 사무실">
           <span>사무실 전경 <svg aria-hidden="true"><use href="#out"/></svg></span>
         </a>
-        <a href="/builderbus" aria-label="캐릭터 시점을 보고 빌더버스 입장">
-          <img src="/assets/home/office-seat.webp" width="640" height="378" alt="캐릭터가 책상에 앉아 노트북을 사용하는 장면">
-          <span>캐릭터 시점 <svg aria-hidden="true"><use href="#out"/></svg></span>
+        <a href="/builderbus" aria-label="생존 OX 경기장으로 이어지는 빌더버스 입장">
+          <img src="/assets/home/office-arena.webp?v=20261221-ox" width="640" height="378" alt="빌더버스 캐릭터가 O와 X 발판 사이를 걷는 모습">
+          <span>생존 OX 경기장 <svg aria-hidden="true"><use href="#out"/></svg></span>
         </a>
       </div>
     </section>
@@ -359,6 +366,10 @@
       <div class="foot-links">
         <div><a class="brand" href="/" aria-label="AI 빌더스랩 홈"><img src="/assets/ai-builders-lab-logo-transparent-576.webp" width="576" height="192" alt="AI Builders Lab"></a>
           <p>AI 빌더스랩 · 동탄</p>
+          <div class="visit-counts" data-visit-counts title="한국 시간 기준 · 같은 브라우저는 하루 한 번 집계 · 총 방문자는 일별 방문자 합계">
+            <span><svg aria-hidden="true"><use href="#visitors"/></svg>오늘 방문자 <b data-visit-today>—</b>명</span>
+            <span>총 방문자 <b data-visit-total>—</b>명</span>
+          </div>
           <a href="/jeremy/">주인장 소개</a>
           <a href="https://jeremy.ai-hub-os.com/" target="_blank" rel="noopener noreferrer">제레미 1:1 교육 <svg><use href="#out"/></svg></a>
         </div>
@@ -366,7 +377,7 @@
         <nav aria-label="자료실"><strong>자료실</strong><a href="/install/">설치 안내</a><a href="/hermes.html">Hermes 설치 교육</a><a href="/guides/naver-blog/">네이버 블로그 가이드</a><a href="/activities/ai-world-2026/">AI WORLD 2026 현장 기록</a><a href="/reporthub/">Report Hub</a></nav>
         <nav aria-label="모임과 문의"><strong>모임과 문의</strong><a href="/lounge/">빌더스 라운지</a><a href="/builderbus">빌더버스</a><a href="https://open.kakao.com/o/grZIANIi" data-contact-key="kakaoGroup">단체 카톡방</a><a href="https://open.kakao.com/me/aibuilderslab" data-contact-key="kakaoProfile">카카오톡 1:1 문의</a><a href="https://www.youtube.com/@AIBuildersLabKR" target="_blank" rel="noopener noreferrer">유튜브 채널</a><a href="/sitemap/">사이트맵</a></nav>
       </div>
-      <div class="legal"><span>© AI Builders Lab</span><button type="button" data-admin-open>방문 기록</button></div>
+      <div class="legal"><span>© AI Builders Lab</span><button type="button" data-admin-open>내 방문 기록</button></div>
     </div>
   </footer>
 </body>

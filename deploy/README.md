@@ -245,3 +245,17 @@ sudo docker exec aibuilderslab-web nginx -s reload
 ```
 
 웹 컨테이너에서 `/opt/kirachan/www` 마운트 한 줄을 뺍니다. `/opt/kirachan` 데이터는 지우지 않아도 됩니다. cron 한 줄을 빼면 동기화가 멈춥니다.
+
+## 메인 방문자 수
+
+한국 표준시로 같은 브라우저는 하루 한 번만 집계합니다. 총 방문자는 집계를 시작한 날부터 일별 방문자 수를 합한 값입니다. 이전의 브라우저별 방문 기록은 합산하지 않습니다. 브라우저 저장소를 사용할 수 없으면 수치만 보여 줍니다.
+
+`GET /api/home-visits`는 서버 날짜와 집계 수치를 반환합니다. 메인을 열면 그 날짜의 임의 식별자를 같은 주소로 보냅니다. 자정이 지난 뒤 도착한 전날 요청은 집계하지 않고 새 날짜를 반환합니다. 서버는 지난 날짜의 식별자를 정리하고 일별 합계만 보존합니다. SQLite 파일은 정적 배포 경로 밖인 `/opt/aibl-home-visits/data`에 둡니다.
+
+```sh
+cd /opt/aibuilderslab
+sudo install -d -m 700 -o 1000 -g 1000 /opt/aibl-home-visits/data
+sudo docker compose -p aibl-visitors -f src/deploy/docker-compose.visits.yml up -d --build
+```
+
+처음 배포할 때는 `nginx.conf`와 기존 메인을 백업한 후 `deploy/nginx/visits-location.conf` 내용을 메인 도메인의 server 블록에 한 번만 추가합니다. 기존 파일에 직접 써서 컨테이너의 마운트를 유지합니다. `docker exec aibuilderslab-web nginx -t`가 성공하면 `docker exec aibuilderslab-web nginx -s reload`를 실행합니다. 읽기 요청으로 연결을 확인한 뒤 정적 파일을 배포합니다. 복구 시 기존 메인과 nginx 설정을 되돌리고 집계 데이터 디렉터리는 보존합니다.
