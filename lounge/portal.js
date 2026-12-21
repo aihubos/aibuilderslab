@@ -34,9 +34,16 @@
       const response = await fetch('/lounge/api/entries?cohort=' + cohort, {cache:'no-store'});
       if (!response.ok) return;
       const {entries} = await response.json();
-      const titles = entries.filter(item => !item.hidden && item.title).slice(0, 3).map(item => item.title);
-      if (titles.length) {
-        link.querySelector('div span').textContent = titles.join(' · ');
+      const works = entries.filter(item => !item.hidden && item.title);
+      const label = link.querySelector('strong');
+      const summary = link.querySelector(':scope > div > span');
+      if (works.length) {
+        label.textContent = cohort + '기 작품 ' + works.length + '개 보기';
+        summary.textContent = works.slice(0, 3).map(item => item.title).join(' · ');
+      } else {
+        label.textContent = cohort + '기 첫 작품 올리기';
+        summary.textContent = '직접 만든 영상이나 링크를 공유해 주세요.';
+        link.href = '/lounge/upload/?cohort=' + cohort;
       }
     } catch {
       // The original link and introduction remain in place.
