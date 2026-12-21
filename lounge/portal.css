@@ -101,7 +101,7 @@ h2{font-size:clamp(28px,2.35vw,34px);line-height:1.27;font-weight:770;letter-spa
 .lx-crow{gap:20px;padding:18px 22px;border-bottom:1px solid var(--line)}
 .lx-crows{border-top:1px solid var(--line)}
 .lx-crow-num{font-size:21px;font-weight:730;flex:none}
-.lx-crow-links{flex:1;gap:8px}
+.lx-crow-links{flex:1;gap:8px;flex-wrap:wrap}
 .lx-crow-links a{font-weight:620;background:var(--soft);padding:10px 20px;border-radius:12px;line-height:1.4;transition:background .2s}
 .lx-crow-links a:first-child{color:#6738cb;margin-right:auto;background:#f1edff}
 .together{background:#f0eaff;border-radius:24px;padding:38px 42px;margin-bottom:var(--space)}
@@ -393,4 +393,9 @@ h1{margin:14px 0 12px;font-size:clamp(45px,5vw,68px)}
   .shortcuts{gap:4px}
   #showcase .more svg{display:none}
   #query{padding-right:0}
+}
+
+@media (max-width:440px) {
+  .curriculum>div.lx-crow .lx-crow-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .curriculum>div.lx-crow .lx-crow-links a {margin:0;text-align:center}
 }

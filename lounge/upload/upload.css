@@ -1,5 +1,6 @@
 /* 결과물 올리기 */
 .lx.up-body {
+  min-width: 0;
   --lx-blue: #3182F6;
   --lx-blue-ink: #1b64da;
   --lx-blue-press: #1957c2;
