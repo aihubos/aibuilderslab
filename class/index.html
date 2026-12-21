@@ -140,7 +140,7 @@
     .t-list b { color: var(--ink); min-width: 44px; flex-shrink: 0; }
     .track .btn { margin-top: auto; width: 100%; }
 
-    .sub-tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .sub-tracks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
     .sub-card {
       padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: #fff;
       display: flex; flex-direction: column; gap: 8px;
@@ -503,6 +503,11 @@
             <p>3회권 135,000원(10%↓) · 5회권 210,000원(16%↓) · 10회권 400,000원(20%↓)</p>
           </div>
           <div class="sub-card">
+            <h4>인플루언서반 (4주 · 사전 문의)</h4>
+            <div class="p">20~24만 원 <small style="font-size:13px;color:var(--muted);font-weight:600">수료생 우대 18만 원 · 정원 4명 이내</small></div>
+            <p>블로그·인스타·유튜브·쇼츠·틱톡·샤오홍슈 AI 콘텐츠 자동화 과정 (개강 일정 추후 확정).</p>
+          </div>
+          <div class="sub-card">
             <h4>격주 온라인 미팅</h4>
             <div class="p">무료 <small style="font-size:13px;color:var(--muted);font-weight:600">커뮤니티 소통</small></div>
             <p>격주 목요일 20:00~22:00 (1/7·1/21·2/11·2/25). 지역 상관없이 활용 사례를 나눕니다.</p>
@@ -545,11 +550,13 @@
       <div class="wrap">
         <p class="sec-kicker">상세 커리큘럼</p>
         <h2 class="sec-title">직접 만들고, 배포하고, 내 루틴으로 가져가요</h2>
-        <p class="sec-desc">4주 정규 입문반과 하루 완성 원데이의 진행 순서를 탭으로 비교해 보세요.</p>
+        <p class="sec-desc">4주 정규 입문반, 하루 완성 원데이, 1:1 맞춤 코칭, 인플루언서반의 상세 내용을 탭으로 확인해 보세요.</p>
 
         <div class="tabs" role="tablist" aria-label="커리큘럼 선택">
           <button type="button" role="tab" data-tab="regular" aria-selected="true">4주 정규 입문반 (1~4강)</button>
           <button type="button" role="tab" data-tab="oneday" aria-selected="false">하루 완성 원데이 (6시간)</button>
+          <button type="button" role="tab" data-tab="coaching" aria-selected="false">1:1 맞춤 코칭 (예약제)</button>
+          <button type="button" role="tab" data-tab="influencer" aria-selected="false">인플루언서반 (4주 · 사전 문의)</button>
         </div>
 
         <div id="tab-regular" class="accs">
@@ -655,6 +662,122 @@
             </div>
           </div>
         </div>
+
+        <div id="tab-coaching" class="accs" hidden>
+          <details class="acc" open>
+            <summary>
+              <div class="acc-left">
+                <span class="acc-no">1단계</span>
+                <span class="acc-title">사전 진단 · 내 업무·사업 맞춤 설계</span>
+              </div>
+              <span style="font-size:13px;color:var(--muted)">월·수 낮 예약제</span>
+            </summary>
+            <div class="acc-body">
+              현재 하고 있는 일과 반복 업무를 먼저 점검하고, 가장 빠르게 시간을 줄여 주는 AI 비서·자동화·결과물 우선순위를 1:1로 설계합니다. (1시간 50,000원)
+              <div class="chips"><span class="chip">업무 흐름 진단</span><span class="chip">맞춤 과제 선정</span></div>
+            </div>
+          </details>
+
+          <details class="acc" open>
+            <summary>
+              <div class="acc-left">
+                <span class="acc-no">2단계</span>
+                <span class="acc-title">내 노트북 실전 세팅 &amp; 원하는 결과물 직접 완성</span>
+              </div>
+              <span style="font-size:13px;color:var(--muted)">맞춤 실습</span>
+            </summary>
+            <div class="acc-body">
+              Aside · Grok 설치부터 일정·메일 비서, 내 사업 홈페이지, 업무 대시보드, LLM Wiki, 블로그·SNS·쇼츠 자동화 중 지금 가장 필요한 주제를 골라 바로 돌아가는 상태로 완성합니다.
+              <div class="chips"><span class="chip">Aside · Grok 맞춤 세팅</span><span class="chip">홈페이지 · 대시보드</span><span class="chip">업무·홍보 자동화</span></div>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>
+              <div class="acc-left">
+                <span class="acc-no">다회권</span>
+                <span class="acc-title">3회 · 5회 · 10회 집중 코칭 (단계별 확장)</span>
+              </div>
+              <span style="font-size:13px;color:var(--muted)">최대 20% 할인</span>
+            </summary>
+            <div class="acc-body">
+              3회권 135,000원(10%↓) · 5회권 210,000원(16%↓) · 10회권 400,000원(20%↓). 한 번 만들고 끝내지 않고 실제 운영 중 막히는 부분을 함께 고치며 내 루틴으로 완전히 정착시킵니다.
+              <div class="chips"><span class="chip">3회 135,000원</span><span class="chip">5회 210,000원</span><span class="chip">10회 400,000원</span></div>
+            </div>
+          </details>
+        </div>
+
+        <div id="tab-influencer" class="accs" hidden>
+          <details class="acc" open>
+            <summary>
+              <div class="acc-left">
+                <span class="acc-no free">사전 문의</span>
+                <span class="acc-title">과정 개요 · 정원 4명 이내 소규모 4주 과정</span>
+              </div>
+              <span style="font-size:13px;color:var(--muted)">일정 추후 확정</span>
+            </summary>
+            <div class="acc-body">
+              블로그·인스타그램·유튜브·쇼츠·틱톡·샤오홍슈 등 멀티채널 콘텐츠를 AI로 꾸준히 생산·운영하려는 분을 위한 4주 집중반입니다. 예상 수강료 20~24만 원(기존 수료생 우대 18만 원), 오픈채팅으로 사전 관심 문의를 받고 있습니다.
+              <div class="chips"><span class="chip">정원 4명 이내</span><span class="chip">20~24만 원 (수료생 18만 원)</span><span class="chip">개강 일정 추후 확정</span></div>
+            </div>
+          </details>
+
+          <details class="acc" open>
+            <summary>
+              <div class="acc-left">
+                <span class="acc-no">1주차</span>
+                <span class="acc-title">채널 포지셔닝 &amp; 멀티채널 AI 파이프라인 설계</span>
+              </div>
+              <span style="font-size:13px;color:var(--muted)">4주 1회차</span>
+            </summary>
+            <div class="acc-body">
+              내 브랜드·주제에 맞는 타깃과 핵심 콘셉트를 정리하고, 하나의 소재를 여러 채널로 확장하는 콘텐츠 제작 파이프라인을 세팅합니다.
+              <div class="chips"><span class="chip">채널 기획</span><span class="chip">원소스 멀티유즈 설계</span></div>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>
+              <div class="acc-left">
+                <span class="acc-no">2주차</span>
+                <span class="acc-title">블로그 · 인스타그램 · 카드뉴스 제작 자동화</span>
+              </div>
+              <span style="font-size:13px;color:var(--muted)">4주 2회차</span>
+            </summary>
+            <div class="acc-body">
+              내 톤앤매너를 유지하면서 블로그 글, 인스타그램 피드·카드뉴스, 캡션 초안을 AI로 빠르게 만들고 발행 준비까지 연결합니다.
+              <div class="chips"><span class="chip">✍️ 블로그 자동화</span><span class="chip">🖼️ 인스타 · 카드뉴스</span></div>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>
+              <div class="acc-left">
+                <span class="acc-no">3주차</span>
+                <span class="acc-title">유튜브 쇼츠 · 릴스 · 틱톡 · 샤오홍슈 숏폼 시스템</span>
+              </div>
+              <span style="font-size:13px;color:var(--muted)">4주 3회차</span>
+            </summary>
+            <div class="acc-body">
+              기획·대본·비주얼·자막·음성까지 AI로 숏폼 제작 공정을 표준화해, 유튜브 쇼츠·인스타 릴스·틱톡·샤오홍슈용 영상을 반복 제작하는 흐름을 완성합니다.
+              <div class="chips"><span class="chip">📱 쇼츠 · 릴스</span><span class="chip">🎵 틱톡 · 샤오홍슈</span></div>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>
+              <div class="acc-left">
+                <span class="acc-no">4주차</span>
+                <span class="acc-title">멀티채널 배포 루틴 정착 &amp; 실전 발행 점검</span>
+              </div>
+              <span style="font-size:13px;color:var(--muted)">4주 4회차</span>
+            </summary>
+            <div class="acc-body">
+              주간 콘텐츠 캘린더와 배포 체크리스트를 자동화하고, 4주 동안 만든 실제 콘텐츠를 채널에 발행하며 피드백으로 마무리합니다.
+              <div class="chips"><span class="chip">📅 주간 발행 루틴</span><span class="chip">🚀 멀티채널 실전 배포</span></div>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -712,6 +835,7 @@
               <button type="button" class="pick-btn" data-course="하루 완성 원데이 (얼리버드 12만 원 / 정가 15만 원)" aria-pressed="false">하루 완성 원데이</button>
               <button type="button" class="pick-btn" data-course="무료 설치 체험반 (0원)" aria-pressed="false">무료 설치 체험반</button>
               <button type="button" class="pick-btn" data-course="1:1 맞춤 코칭 (5만 원/1h · 다회권)" aria-pressed="false">1:1 맞춤 코칭</button>
+              <button type="button" class="pick-btn" data-course="인플루언서반 (4주 · 정원 4명 이내 · 사전 문의)" aria-pressed="false">인플루언서반 (사전 문의)</button>
               <button type="button" class="pick-btn" data-course="모각코 (매주 목 · 5,000원)" aria-pressed="false">모각코</button>
             </div>
           </div>
@@ -820,8 +944,10 @@ AI빌더스랩 수강 신청/문의 드립니다.
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
         tabBtns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-        document.getElementById('tab-regular').hidden = target !== 'regular';
-        document.getElementById('tab-oneday').hidden = target !== 'oneday';
+        ['regular', 'oneday', 'coaching', 'influencer'].forEach((id) => {
+          const panel = document.getElementById('tab-' + id);
+          if (panel) panel.hidden = target !== id;
+        });
       });
     });
 
