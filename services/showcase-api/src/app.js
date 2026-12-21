@@ -17,9 +17,7 @@ import {
   safeEqual,
   verifySecret,
 } from "./security.js";
-import { assertFile, cleanBlock, cleanLine, parseCohort, parseContact, parseLinks } from "./validate.js";
-
-const COHORTS = Object.freeze(["1", "2"]);
+import { COHORTS, assertFile, cleanBlock, cleanLine, parseCohort, parseContact, parseLinks } from "./validate.js";
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -541,7 +539,7 @@ function present(db, row, admin) {
     id: row.id,
     name: row.name,
     cohort: row.cohort,
-    cohortLabel: row.cohort === "1" ? "1기" : "2기",
+    cohortLabel: `${row.cohort}기`,
     title: row.title,
     summary: row.summary,
     links: JSON.parse(row.links_json),

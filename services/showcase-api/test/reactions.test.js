@@ -154,6 +154,8 @@ test("stats count visible entries per cohort", async (t) => {
     cohorts: [
       { cohort: "1", cohortLabel: "1기", entries: 0 },
       { cohort: "2", cohortLabel: "2기", entries: 0 },
+      { cohort: "3", cohortLabel: "3기", entries: 0 },
+      { cohort: "4", cohortLabel: "4기", entries: 0 },
     ],
   });
   await create(ctx.app, { cohort: "1" });
@@ -167,7 +169,7 @@ test("stats count visible entries per cohort", async (t) => {
   });
   const stats = await ctx.app.inject({ method: "GET", url: "/stats" });
   assert.equal(stats.headers["cache-control"], "public, max-age=60");
-  assert.deepEqual(stats.json().cohorts.map((row) => row.entries), [1, 1]);
+  assert.deepEqual(stats.json().cohorts.map((row) => row.entries), [1, 1, 0, 0]);
 });
 
 test("migration keeps rows from the previous schema", async (t) => {
@@ -199,6 +201,20 @@ test("migration keeps rows from the previous schema", async (t) => {
 
   const check = new Database(path.join(dataDir, "showcase.db"), { readonly: true });
   t.after(() => check.close());
-  assert.equal(check.pragma("user_version", { simple: true }), 2);
+  assert.equal(check.pragma("user_version", { simple: true }), 3);
   assert.ok(check.prepare("PRAGMA table_info(entries)").all().some((column) => column.name === "contact"));
+});
+
+test("3기와 4기는 등록 직후 각 기수 목록에 표시된다", async (t) => {
+  const ctx = await setup();
+  t.after(() => ctx.close());
+  for (const cohort of ["3", "4"]) {
+    const result = await create(ctx.app, { cohort: cohort + "기" });
+    assert.equal(result.statusCode, 201);
+    const list = (await ctx.app.inject({ method: "GET", url: "/entries?cohort=" + cohort })).json();
+    assert.equal(list.entries.length, 1);
+    assert.equal(list.entries[0].cohortLabel, cohort + "기");
+    assert.equal(list.entries[0].id, result.json().entry.id);
+  }
+  assert.equal((await create(ctx.app, { cohort: "5" })).statusCode, 400);
 });

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="base" x1="13" y1="91" x2="102" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6238b5"/><stop offset=".26" stop-color="#8260e0"/><stop offset=".82" stop-color="#432797"/><stop offset="1" stop-color="#9271fb"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="31" y1="43" x2="71" y2="98" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d3bcff"/><stop offset=".38" stop-color="#af82ff"/><stop offset=".8" stop-color="#8354f1"/><stop offset="1" stop-color="#7040dd"/>
+    </linearGradient>
+    <linearGradient id="slate" x1="55" y1="27" x2="55" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6554a1"/><stop offset=".54" stop-color="#44366e"/><stop offset="1" stop-color="#2d244b"/>
+    </linearGradient>
+    <linearGradient id="top" x1="50" y1="24" x2="50" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9e86d9"/><stop offset=".27" stop-color="#6e5ca7"/><stop offset="1" stop-color="#413265"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#fff"/><stop offset=".6" stop-color="#f7f4ff"/><stop offset="1" stop-color="#d6c9fb"/>
+    </linearGradient>
+    <linearGradient id="hub" x1=".25" y1="0" x2=".71" y2="1">
+      <stop stop-color="#c3a5ff"/><stop offset="1" stop-color="#7843da"/>
+    </linearGradient>
+    <filter id="blur" x="-80%" y="-110%" width="260%" height="320%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <path id="play" d="M49 64Q49 58 55 61L74 71Q79 74 74 77L55 88Q49 91 49 85Z"/>
+  </defs>
+  <ellipse cx="63" cy="105" rx="37" ry="4" fill="#623aca" opacity=".2" filter="url(#blur)"/>
+  <g transform="rotate(7 60 60)">
+    <rect x="18" y="42" width="87" height="60" rx="13" fill="url(#base)"/>
+    <rect x="15" y="38" width="87" height="60" rx="13" fill="url(#violet)"/>
+    <path d="M17 55V84Q17 94 27 95" stroke="#dec7ff" stroke-width="2" stroke-linecap="round" opacity=".58"/>
+    <path d="M15 44Q15 39 20 39H97Q102 39 102 44V55H15Z" fill="url(#slate)"/>
+    <path d="M30 39H42L52 55H40ZM55 39H67L77 55H65ZM80 39H92L102 55H90Z" fill="url(#silver)"/>
+    <path d="M18 56H100" stroke="#efeaff" stroke-opacity=".55" stroke-width="1.8"/>
+    <g transform="rotate(-18 20 40)">
+      <rect x="16" y="26" width="87" height="16" rx="5" fill="#45347d"/>
+      <rect x="14" y="23" width="87" height="16" rx="5" fill="url(#top)"/>
+      <path d="M39 23H51L41 39H29ZM64 23H76L66 39H54ZM89 23H98L100 25L91 39H79Z" fill="url(#silver)"/>
+      <path d="M21 24H95" stroke="#fff" stroke-opacity=".38" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <path d="M14 50V32Q14 26 20 26H23Q26 26 28 30L37 48Q40 55 33 55H19Q14 55 14 50" fill="#5537a7"/>
+    <path d="M12 48V31Q12 25 18 25H21Q24 25 26 29L35 47Q38 53 32 53H17Q12 53 12 48" fill="url(#hub)"/>
+    <circle cx="20" cy="33" r="3.6" fill="url(#silver)"/>
+    <circle cx="26" cy="46" r="3.6" fill="url(#silver)"/>
+    <use href="#play" transform="translate(1 4)" fill="#4a288e" opacity=".55" filter="url(#blur)"/>
+    <use href="#play" transform="translate(1 2)" fill="#c8acf5"/>
+    <use href="#play" fill="url(#silver)"/>
+  </g>
+</svg>

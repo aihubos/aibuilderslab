@@ -70,11 +70,12 @@ export function cleanBlock(value, max, label) {
   return text;
 }
 
+export const COHORTS = Object.freeze(["1", "2", "3", "4"]);
+
 export function parseCohort(value) {
-  const text = String(value ?? "").trim();
-  if (text === "1" || text === "1기") return "1";
-  if (text === "2" || text === "2기") return "2";
-  throw new RequestError(400, "기수는 1기 또는 2기 중에서 선택해 주세요.");
+  const cohort = String(value ?? "").trim().replace(/기$/, "");
+  if (COHORTS.includes(cohort)) return cohort;
+  throw new RequestError(400, "1기부터 4기 중에서 기수를 선택해 주세요.");
 }
 
 export function youtubeIdFromUrl(url) {

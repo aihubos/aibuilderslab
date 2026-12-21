@@ -27,29 +27,10 @@
   });
   mobile.addEventListener('change', () => setMenu(false));
 
-  // Keep cohort links usable even when their public collection is empty or offline.
-  async function showWorks(link) {
-    const cohort = link.dataset.cohort;
-    try {
-      const response = await fetch('/lounge/api/entries?cohort=' + cohort, {cache:'no-store'});
-      if (!response.ok) return;
-      const {entries} = await response.json();
-      const works = entries.filter(item => !item.hidden && item.title);
-      const label = link.querySelector('strong');
-      const summary = link.querySelector(':scope > div > span');
-      if (works.length) {
-        label.textContent = cohort + '기 작품 ' + works.length + '개 보기';
-        summary.textContent = works.slice(0, 3).map(item => item.title).join(' · ');
-      } else {
-        label.textContent = cohort + '기 첫 작품 올리기';
-        summary.textContent = '직접 만든 영상이나 링크를 공유해 주세요.';
-        link.href = '/lounge/upload/?cohort=' + cohort;
-      }
-    } catch {
-      // The original link and introduction remain in place.
-    }
-  }
-  document.querySelectorAll('.works a').forEach(showWorks);
+  import('/lounge/showcase/counts.js?v=20261221-4cohorts').then(({ updateCounts }) => {
+    updateCounts();
+    addEventListener('pageshow', event => { if (event.persisted) updateCounts(); });
+  }).catch(() => {}); // Both links stay usable without counts.
 })();
 
 (() => {
@@ -73,7 +54,7 @@
   function add(label, title, url, keywords = '') {
     records.set(url, {label, title, url, text:normalize([title,label,keywords].join(' '))});
   }
-  for (const el of document.querySelectorAll('.lesson-grid a, .links a, .works a, .videos a, .event-films a')) {
+  for (const el of document.querySelectorAll('.lesson-grid a, .links a, .videos a, .event-films a')) {
     const title = el.querySelector('strong')?.textContent;
     if (title) add(el.closest('section')?.querySelector('h2')?.textContent || '모임 영상', title,
       el.getAttribute('href'), el.querySelector('span')?.textContent || '');
@@ -83,6 +64,9 @@
   add('프롬프트', '프롬프트 전체 보기', '/lounge/community/#prompt-board');
   add('커뮤니티', '모임 일정', '/lounge/community/#calendar');
   add('커뮤니티', '자유게시판', '/lounge/community/#board');
+  for (const link of document.querySelectorAll('.cohort-actions a')) {
+    add('수강생 작품', link.getAttribute('aria-label'), link.getAttribute('href'));
+  }
   add('커뮤니티', '빌더버스 입장', '/builderbus');
   let loading, incomplete = false, limit = 8;
   function loadCatalogs() {

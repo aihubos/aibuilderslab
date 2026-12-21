@@ -1,5 +1,4 @@
-import { COHORTS } from "../data/cohorts.js";
-import { loadStats } from "../data/stats.js";
+import { updateCounts } from "./counts.js?v=20261221-4cohorts";
 
 const API = "/lounge/api";
 const LIKED_KEY = "aibl-showcase-liked";
@@ -10,10 +9,14 @@ const FILE_EXT = new Set(["pdf", "zip", "pptx", "docx", "xlsx", "txt", "md"]);
 const LIMITS = { images: 4, files: 4, imageBytes: 5 * 1024 * 1024, fileBytes: 20 * 1024 * 1024, totalBytes: 25 * 1024 * 1024, links: 8 };
 
 const UPLOAD_PAGE = "/lounge/upload/";
-const initialCohort = new URLSearchParams(location.search).get("cohort");
+const groups = ["1", "2", "3", "4"];
+function currentGroup() {
+  const id = new URLSearchParams(location.search).get("cohort");
+  return groups.includes(id) ? id : "all";
+}
 
 const state = {
-  cohort: initialCohort === "2" ? "2" : "1",
+  cohort: currentGroup(),
   entries: [],
   config: { turnstileSiteKey: null },
   admin: new URLSearchParams(location.search).has("admin"),
@@ -132,21 +135,6 @@ async function likeEntry(entry, button, count) {
   }
 }
 
-function renderCohortStats() {
-  const box = document.querySelector("[data-cohort-stats]");
-  if (!box) return;
-  const cohort = COHORTS.find((item) => item.id === state.cohort);
-  const graduates = Number.isInteger(cohort?.graduates)
-    ? h("span", { class: "chip", text: `수료생 ${cohort.graduates}명` })
-    : h("span", { class: "lx-placeholder", text: "수료생 수 입력 필요" });
-  const entries = h("span", { class: "chip", text: "결과물 집계 중" });
-  box.replaceChildren(graduates, entries);
-  loadStats().then((counts) => {
-    const count = counts.get(state.cohort);
-    entries.textContent = Number.isInteger(count) ? `결과물 ${count}개` : "결과물 수 확인 불가";
-  });
-}
-
 function safeMediaPath(value) {
   const text = String(value || "");
   if (!text.startsWith("/lounge/") || text.includes("..") || text.includes("\\")) return "";
@@ -180,24 +168,56 @@ function setStatus(message) {
   $("#status").textContent = message || "";
 }
 
-function cohortLabel(cohort) {
-  return cohort === "2" ? "2기" : "1기";
+function cohortLabel(id) {
+  return groups.includes(id) ? id + "기" : "전체";
 }
 
-/* 새 결과물은 한 화면에 한 질문씩 묻는 /lounge/upload/에서 올립니다. 수정은 아래 대화상자를 그대로 씁니다. */
 function uploadHref() {
-  return `${UPLOAD_PAGE}?cohort=${state.cohort}`;
+  return state.cohort === "all" ? UPLOAD_PAGE : UPLOAD_PAGE + "?cohort=" + state.cohort;
 }
 
 function syncCohortUi() {
   document.querySelectorAll("[data-cohort]").forEach((item) => {
-    const selected = item.dataset.cohort === state.cohort;
-    item.setAttribute("aria-selected", String(selected));
-    item.tabIndex = selected ? 0 : -1;
+    item.setAttribute("aria-pressed", String(item.dataset.cohort === state.cohort));
   });
-  const upload = document.querySelector("[data-open-upload]");
-  if (upload) upload.href = uploadHref();
-  renderCohortStats();
+  document.querySelectorAll("[data-group]").forEach((tile) => {
+    tile.classList.toggle("selected", tile.dataset.group === state.cohort);
+  });
+  $("[data-open-upload]").href = uploadHref();
+  $("#results-title").textContent = cohortLabel(state.cohort) + " 작품";
+}
+
+function selectGroup(id, { replace = false, scroll = true } = {}) {
+  state.cohort = id;
+  const url = new URL(location.href);
+  if (id === "all") url.searchParams.delete("cohort");
+  else url.searchParams.set("cohort", id);
+  url.hash = "panel-results";
+  if (url.href !== location.href) history[replace ? "replaceState" : "pushState"](null, "", url);
+  syncCohortUi();
+  loadEntries();
+  if (scroll) {
+    $("#panel-results").focus({ preventScroll: true });
+    $("#panel-results").scrollIntoView({ block: "start" });
+  }
+}
+
+// Keep the list heading in view when rotating a phone at the top of the list.
+// Don't move someone who has already scrolled into the works or back to the cards.
+function keepResultsAligned() {
+  if (!window.ResizeObserver) return;
+  const panel = $("#panel-results");
+  const targetY = () => panel.getBoundingClientRect().top + window.scrollY
+    - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+    - parseFloat(getComputedStyle(panel).scrollMarginTop);
+  let previous = targetY();
+  new ResizeObserver(() => {
+    const next = targetY();
+    if (Math.abs(previous - window.scrollY) < 2 && Math.abs(previous - next) > 1) {
+      panel.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    previous = next;
+  }).observe($(".hero"));
 }
 
 function renderEntries() {
@@ -206,9 +226,9 @@ function renderEntries() {
   if (!state.entries.length) {
     const cohort = cohortLabel(state.cohort);
     grid.append(h("div", { class: "empty" }, [
-      h("strong", { text: "아직 올라온 결과물이 없습니다." }),
-      h("p", { text: `${cohort} 빌더의 첫 결과물을 올려 보세요. 로그인 없이 등록할 수 있습니다.` }),
-      h("a", { class: "primary", href: uploadHref(), text: "결과물 올리기" }),
+      h("strong", { text: "아직 올라온 작품이 없어요" }),
+      h("p", { text: `${state.cohort === "all" ? "" : cohort + "의 "}첫 작품을 올려 보세요. 로그인 없이 바로 공개돼요.` }),
+      h("a", { class: "primary", href: uploadHref(), text: "첫 작품 올리기" }),
     ]));
     return;
   }
@@ -218,8 +238,14 @@ function renderEntries() {
 function entryCard(entry) {
   const thumb = entry.images?.[0]?.thumbUrl;
   const media = h("div", { class: "thumb" });
-  const src = safeMediaPath(thumb);
-  if (src) media.append(h("img", { src, alt: "" }));
+  const video = entry.links?.map(link => youtubeId(link.youtubeId)).find(Boolean);
+  const src = safeMediaPath(thumb) || (video && `https://i.ytimg.com/vi/${video}/hqdefault.jpg`);
+  const fallback = () => {
+    media.classList.add("icon-cover");
+    media.replaceChildren(h("img", { src: "./art/" + (groups.includes(entry.cohort) ? entry.cohort : "1") + ".svg", alt: "" }));
+  };
+  if (src) media.append(h("img", { src, loading: "lazy", alt: "", onerror: fallback }));
+  else fallback();
   const copy = [
     h("div", { class: "card-meta" }, [h("span", { class: "chip", text: entry.cohortLabel || cohortLabel(entry.cohort) })]),
     h("h3", { text: entry.title || "제목 없음" }),
@@ -230,7 +256,7 @@ function entryCard(entry) {
   const like = likeButton(entry);
   like.dataset.likeFor = entry.id;
   return h("article", { class: "entry-card" }, [
-    h("button", { class: "entry-open", type: "button", onclick: () => openDetail(entry), "aria-label": `${entry.title || "결과물"} 자세히 보기` }, [
+    h("button", { class: "entry-open", type: "button", onclick: () => openDetail(entry), "aria-label": `${entry.title || "작품"} 자세히 보기` }, [
       media,
       h("div", { class: "card-copy" }, copy),
     ]),
@@ -238,26 +264,31 @@ function entryCard(entry) {
   ]);
 }
 
+let requestId = 0;
 async function loadEntries() {
-  setStatus("결과물을 불러오는 중입니다.");
-  try {
-    const path = state.admin && state.adminToken
-      ? `/admin/entries?cohort=${state.cohort}`
-      : `/entries?cohort=${state.cohort}`;
-    const data = await api(path);
-    state.entries = data.entries || [];
-    setStatus("");
-    renderEntries();
-  } catch (error) {
-    state.entries = [];
-    $("#entry-grid").replaceChildren();
-    setStatus(error.message || "결과물을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
+  const ticket = ++requestId;
+  const ids = state.cohort === "all" ? groups : [state.cohort];
+  const base = state.admin && state.adminToken ? "/admin/entries" : "/entries";
+  $("#entry-grid").replaceChildren();
+  setStatus("작품을 불러오고 있어요.");
+  updateCounts();
+  const batches = await Promise.allSettled(ids.map(id => api(base + "?cohort=" + id)));
+  if (ticket !== requestId) return;
+  state.entries = batches.flatMap(result => result.status === "fulfilled" ? result.value.entries : []);
+  state.entries.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const failed = batches.filter(result => result.status === "rejected");
+  setStatus("");
+  if (failed.length) {
+    setStatus(failed.length === ids.length ? failed[0].reason.message : "일부 기수의 작품을 불러오지 못했어요.");
+    $("#status").append(h("button", { class: "text-button", text: "다시 시도", type: "button", onclick: loadEntries }));
+    if (!state.entries.length) return;
   }
+  renderEntries();
 }
 
 function openDetail(entry) {
   state.lastFocus = document.activeElement;
-  $("#detail-title").textContent = entry.title || "결과물";
+  $("#detail-title").textContent = entry.title || "작품";
   const body = $("#detail-body");
   body.replaceChildren();
   body.append(
@@ -277,7 +308,7 @@ function openDetail(entry) {
       body.append(h("div", { class: "embed" }, [
         h("iframe", {
           src: `https://www.youtube-nocookie.com/embed/${id}`,
-          title: `${entry.title || "결과물"} 영상`,
+          title: `${entry.title || "작품"} 영상`,
           allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
           allowfullscreen: "true",
           loading: "lazy",
@@ -374,7 +405,7 @@ async function hideEntry(entry, hidden) {
 }
 
 async function adminDelete(entry) {
-  if (!window.confirm("이 결과물을 삭제할까요? 삭제한 뒤에는 되돌릴 수 없습니다.")) return;
+  if (!window.confirm("이 작품을 삭제할까요? 삭제한 뒤에는 되돌릴 수 없습니다.")) return;
   try {
     await api(`/admin/entries/${entry.id}`, { method: "DELETE" });
     $("#detail-dialog").close();
@@ -399,7 +430,7 @@ function openUpload(entry) {
   state.editingId = entry?.id || "";
   const form = $("#upload-form");
   form.reset();
-  $("#upload-title").textContent = entry ? "결과물 수정" : "결과물 올리기";
+  $("#upload-title").textContent = entry ? "작품 수정" : "작품 올리기";
   form.querySelector("[type=submit]").textContent = entry ? "수정 저장" : "등록하기";
   $("#clear-images-label").hidden = !entry;
   $("#clear-files-label").hidden = !entry;
@@ -521,13 +552,13 @@ function submitForm(event) {
     if (body.editSecret && body.entry?.id) {
       saveSecret(body.entry.id, body.editSecret);
       showSecret(body.editSecret);
-      state.cohort = body.entry.cohort || state.cohort;
-      syncCohortUi();
-    } else {
-      setStatus(editing ? "결과물을 수정했습니다." : "결과물을 등록했습니다.");
     }
     $("#detail-dialog").close();
-    loadEntries();
+    if (body.entry?.cohort && state.cohort !== "all" && body.entry.cohort !== state.cohort) {
+      selectGroup(body.entry.cohort, { replace: true });
+    } else {
+      loadEntries();
+    }
   };
   xhr.onerror = () => {
     form.querySelector("[type=submit]").disabled = false;
@@ -562,11 +593,11 @@ async function deleteOwn(entry) {
     secret = typed.trim();
     saveSecret(entry.id, secret);
   }
-  if (!window.confirm("이 결과물을 삭제할까요? 삭제한 뒤에는 되돌릴 수 없습니다.")) return;
+  if (!window.confirm("이 작품을 삭제할까요? 삭제한 뒤에는 되돌릴 수 없습니다.")) return;
   try {
     await api(`/entries/${entry.id}`, { method: "DELETE", headers: { "X-Edit-Secret": secret } });
     $("#detail-dialog").close();
-    setStatus("결과물을 삭제했습니다.");
+    setStatus("작품을 삭제했습니다.");
     await loadEntries();
   } catch (error) {
     setStatus(error.message);
@@ -595,16 +626,23 @@ async function loadConfig() {
 }
 
 function bind() {
-  document.querySelectorAll("[data-cohort]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.cohort = button.dataset.cohort;
-      syncCohortUi();
-      const url = new URL(location.href);
-      url.searchParams.set("cohort", state.cohort);
-      history.replaceState(null, "", url);
-      loadEntries();
+  document.querySelectorAll("[data-view]").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectGroup(link.dataset.view);
     });
   });
+  document.querySelectorAll("[data-cohort]").forEach(button => {
+    button.addEventListener("click", () => selectGroup(button.dataset.cohort, { scroll: false }));
+  });
+  window.addEventListener("popstate", () => {
+    if (currentGroup() === state.cohort) return;
+    state.cohort = currentGroup();
+    syncCohortUi();
+    loadEntries();
+  });
+  window.addEventListener("pageshow", event => { if (event.persisted) loadEntries(); });
   syncCohortUi();
   document.querySelector("[data-add-link]").addEventListener("click", () => {
     const count = $("#link-fields").querySelectorAll("input").length;
@@ -643,6 +681,25 @@ function bind() {
 }
 
 bind();
+keepResultsAligned();
 loadConfig();
 if (location.hash === "#samples") location.replace("/lounge/samples/");
-else loadEntries();
+else {
+  loadEntries();
+  if (state.cohort !== "all" && (!location.hash || location.hash === "#panel-results")) {
+    $("#panel-results").scrollIntoView({ block: "start" });
+  }
+}
+
+document.querySelectorAll(".lx-faq-item").forEach(item => {
+  const title = item.querySelector("dt");
+  const answer = item.querySelector("dd");
+  answer.id = item.id + "-answer";
+  answer.hidden = true;
+  const button = h("button", { type: "button", text: title.textContent, "aria-controls": answer.id, "aria-expanded": "false" });
+  button.addEventListener("click", () => {
+    answer.hidden = !answer.hidden;
+    button.setAttribute("aria-expanded", String(!answer.hidden));
+  });
+  title.replaceChildren(button);
+});

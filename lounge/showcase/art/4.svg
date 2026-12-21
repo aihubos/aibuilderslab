@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="ceramic" x1="36" y1="56" x2="84" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e7d5ca"/><stop offset=".17" stop-color="#fff6ee"/><stop offset=".43" stop-color="#fff"/><stop offset=".75" stop-color="#fffbf7"/><stop offset="1" stop-color="#dbb8a4"/>
+    </linearGradient>
+    <linearGradient id="tip" x1="41" y1="18" x2="79" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffc062"/><stop offset=".35" stop-color="#ff9b2e"/><stop offset=".68" stop-color="#ff7b16"/><stop offset="1" stop-color="#e8500b"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1=".2" x2=".85" y2=".9">
+      <stop stop-color="#ffb638"/><stop offset=".45" stop-color="#ff881e"/><stop offset="1" stop-color="#e9480b"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1=".48" x2=".92" y2=".53">
+      <stop stop-color="#855650"/><stop offset=".37" stop-color="#dfa36d"/><stop offset=".68" stop-color="#a35f43"/><stop offset="1" stop-color="#673a39"/>
+    </linearGradient>
+    <linearGradient id="flame" x1=".5" y1="0" x2=".5" y2="1">
+      <stop stop-color="#ff6813"/><stop offset=".62" stop-color="#ffc330"/><stop offset="1" stop-color="#ffe477"/>
+    </linearGradient>
+    <radialGradient id="window" cx=".32" cy=".17" r=".85">
+      <stop stop-color="#8bb9de"/><stop offset=".44" stop-color="#466482"/><stop offset="1" stop-color="#223044"/>
+    </radialGradient>
+    <filter id="blur" x="-55%" y="-130%" width="210%" height="360%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <path id="star" d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12"/>
+  </defs>
+  <ellipse cx="60" cy="106" rx="30" ry="4" fill="#f29a50" opacity=".24" filter="url(#blur)"/>
+  <g transform="rotate(39 60 60)">
+    <path d="M48 86Q41 95 47 107L50 103Q52 115 60 121Q69 114 70 103L74 107Q79 94 72 86Z" fill="url(#flame)"/>
+    <path d="M53 89Q50 102 60 111Q70 102 67 89Z" fill="#fffacc"/>
+    <path d="M44 72H76L74 87Q73 92 68 92H52Q47 92 46 87Z" fill="url(#metal)"/>
+    <path d="M40 48Q16 61 22 94Q23 99 27 95L42 82L55 78Z" fill="url(#fin)"/>
+    <path d="M80 48Q104 61 98 94Q97 99 93 95L78 82L65 78Z" fill="url(#fin)"/>
+    <path d="M24 84Q24 65 37 55M87 57Q94 63 95 74" stroke="#ffcb77" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+    <path d="M57 3Q60 0 63 3C82 20 91 55 77 79Q75 83 70 83H50Q45 83 43 79C29 55 38 20 57 3Z" fill="url(#ceramic)"/>
+    <path d="M42 26Q47 12 57 3Q60 0 63 3Q73 12 78 26Q60 32 42 26Z" fill="url(#tip)"/>
+    <path d="M48 22Q51 14 57 9" stroke="#ffdd9d" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>
+    <path d="M43 74Q60 79 77 74L75 80Q74 84 69 84H51Q46 84 45 80Z" fill="url(#tip)"/>
+    <circle cx="60" cy="48" r="15" fill="#dbbaa7" opacity=".6"/>
+    <circle cx="60" cy="46" r="14.5" fill="url(#tip)"/>
+    <circle cx="60" cy="46" r="10.5" fill="url(#window)"/>
+    <path d="M53 45Q54 40 59 39" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity=".8"/>
+    <path d="M55 82Q55 66 60 64Q65 66 65 82L62 95Q60 99 58 95Z" fill="url(#tip)"/>
+  </g>
+  <use href="#star" transform="translate(30 24) scale(1.23)" fill="#ff9a25"/>
+  <use href="#star" transform="translate(99 83) scale(.85)" fill="#ffac26"/>
+  <circle cx="15" cy="40" r="3.5" fill="#ffc954"/>
+  <circle cx="81" cy="94" r="3" fill="#ff8c21"/>
+</svg>

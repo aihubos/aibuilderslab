@@ -27,7 +27,7 @@ export const RECRUIT_STATUS = Object.freeze({
 /* ---------- 2. 기수별 안내 (기수 신청 페이지) ----------
  * 새 기수 추가: 맨 앞에 항목을 복사해 넣고 id·label을 바꾼 뒤 아는 값만 채웁니다.
  * status: "open" | "upcoming" | "closed" | null(확정 전)
- * 주의: 결과물 업로드 API는 현재 1기·2기만 받습니다(services/showcase-api/src/validate.js parseCohort, db.js CHECK).
+ * 작품 등록은 수강 신청 정보와 별개로 1~4기를 지원합니다.
  */
 export const COHORTS = Object.freeze([
   {

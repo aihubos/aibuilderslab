@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="edge" x1="10" y1="82" x2="100" y2="33" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1556cc"/><stop offset=".14" stop-color="#337df0"/><stop offset=".8" stop-color="#154cb9"/><stop offset="1" stop-color="#579bff"/>
+    </linearGradient>
+    <linearGradient id="case" x1="24" y1="19" x2="81" y2="95" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#84d2ff"/><stop offset=".38" stop-color="#3d94ff"/><stop offset="1" stop-color="#125fea"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="38" y1="40" x2="64" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/><stop offset=".62" stop-color="#f5faff"/><stop offset="1" stop-color="#c4e0ff"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="25" y1="49" x2="44" y2="79" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#96e3ff"/><stop offset=".66" stop-color="#55abff"/><stop offset="1" stop-color="#3485f6"/>
+    </linearGradient>
+    <linearGradient id="pointer" x1="61" y1="59" x2="100" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#747f94"/><stop offset=".52" stop-color="#3c4962"/><stop offset="1" stop-color="#192139"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="74" y1="56" x2="95" y2="101" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/><stop offset=".56" stop-color="#f9fcff"/><stop offset="1" stop-color="#d9e8ff"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-100%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.8"/>
+    </filter>
+    <path id="arrow" d="M65 60Q63 54 69 56L105 69Q111 72 105 75L94 79L104 90Q107 93 104 96L99 101Q96 104 93 101L83 90L78 101Q75 107 73 100Z"/>
+  </defs>
+  <ellipse cx="59" cy="101" rx="39" ry="5" fill="#3479d4" opacity=".22" filter="url(#blur)"/>
+  <g transform="rotate(-10 54 59)">
+    <rect x="11" y="26" width="88" height="70" rx="15" fill="url(#edge)"/>
+    <rect x="9" y="21" width="88" height="70" rx="15" fill="url(#case)"/>
+    <path d="M11 50V36Q11 23 24 23H80" stroke="#d3f2ff" stroke-opacity=".71" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#fff">
+      <circle cx="22" cy="33" r="3"/><circle cx="32" cy="33" r="3" opacity=".84"/><circle cx="42" cy="33" r="3" opacity=".65"/>
+      <rect x="62" y="30.5" width="24" height="5" rx="2.5" opacity=".52"/>
+    </g>
+    <path d="M16 46Q16 42 20 42H86Q90 42 90 46V76Q90 84 82 84H24Q16 84 16 76Z" fill="url(#glass)"/>
+    <rect x="23" y="49" width="23" height="28" rx="6" fill="url(#tile)"/>
+    <path d="M25 58V55Q25 51 29 51H37" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    <rect x="52" y="51" width="29" height="6" rx="3" fill="#86b5f8"/>
+    <rect x="52" y="62" width="22" height="5" rx="2.5" fill="#c0ddff"/>
+    <rect x="52" y="71" width="14" height="5" rx="2.5" fill="#c0ddff"/>
+  </g>
+  <use href="#arrow" transform="translate(-2 5)" fill="#002a81" opacity=".34" filter="url(#blur)"/>
+  <use href="#arrow" transform="translate(0 2.8)" fill="#8390aa" stroke="#8390aa" stroke-width="5" stroke-linejoin="round"/>
+  <use href="#arrow" fill="url(#pointer)" stroke="url(#rim)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M70 62L90 69" stroke="#acb9cf" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+</svg>

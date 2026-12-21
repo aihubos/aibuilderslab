@@ -23,8 +23,9 @@
   <script type="module" src="lounge.js"></script>
   <script defer src="/class/motion.js?v=20261221-2"></script>
   <script defer src="/class/rain.js?v=20261221-2"></script>
-  <script defer src="portal.js?v=20261221-6"></script>
+  <script defer src="portal.js?v=20261221-4cohorts"></script>
   <link rel="stylesheet" href="/assets/home/event-film.css?v=20261221-1">
+  <link rel="stylesheet" href="/lounge/showcase/cohort-cards.css?v=20261221-4cohorts">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -332,13 +333,47 @@
           <a href="/lounge/upload/" class="more"><svg><use href="#plus"/></svg>내 작품 올리기</a>
           <a class="more" href="/lounge/showcase/">전체 보기 <svg><use href="#next"/></svg></a>
         </div>
-        <div class="works">
-          <a data-cohort="1" href="/lounge/showcase/?cohort=1">
-            <span class="badge">1기</span><div><strong>1기 작품 둘러보기</strong><span>수강생이 직접 올린 작품을 만나 보세요.</span></div><svg><use href="#next"/></svg>
-          </a>
-          <a data-cohort="2" href="/lounge/showcase/?cohort=2">
-            <span class="badge">2기</span><div><strong>2기 작품 둘러보기</strong><span>수강생이 직접 올린 작품을 만나 보세요.</span></div><svg><use href="#next"/></svg>
-          </a>
+        <div class="cohort-cards" id="cohort-cards">
+          <article class="cohort-tile" data-group="1">
+            <div class="cohort-top">
+              <div><h3>1기</h3><span data-count="1">공개 작품</span></div>
+              <img src="/lounge/showcase/art/1.svg" alt="" width="108" height="108">
+            </div>
+            <div class="cohort-actions">
+              <a class="view-cohort" href="/lounge/showcase/?cohort=1#panel-results" aria-label="1기 작품 보기" data-view="1">작품 보기<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></a>
+              <a class="upload-cohort" href="/lounge/upload/?cohort=1" aria-label="1기 작품 올리기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>올리기</a>
+            </div>
+          </article>
+          <article class="cohort-tile" data-group="2">
+            <div class="cohort-top">
+              <div><h3>2기</h3><span data-count="2">공개 작품</span></div>
+              <img src="/lounge/showcase/art/2.svg" alt="" width="108" height="108">
+            </div>
+            <div class="cohort-actions">
+              <a class="view-cohort" href="/lounge/showcase/?cohort=2#panel-results" aria-label="2기 작품 보기" data-view="2">작품 보기<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></a>
+              <a class="upload-cohort" href="/lounge/upload/?cohort=2" aria-label="2기 작품 올리기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>올리기</a>
+            </div>
+          </article>
+          <article class="cohort-tile" data-group="3">
+            <div class="cohort-top">
+              <div><h3>3기</h3><span data-count="3">공개 작품</span></div>
+              <img src="/lounge/showcase/art/3.svg" alt="" width="108" height="108">
+            </div>
+            <div class="cohort-actions">
+              <a class="view-cohort" href="/lounge/showcase/?cohort=3#panel-results" aria-label="3기 작품 보기" data-view="3">작품 보기<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></a>
+              <a class="upload-cohort" href="/lounge/upload/?cohort=3" aria-label="3기 작품 올리기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>올리기</a>
+            </div>
+          </article>
+          <article class="cohort-tile" data-group="4">
+            <div class="cohort-top">
+              <div><h3>4기</h3><span data-count="4">공개 작품</span></div>
+              <img src="/lounge/showcase/art/4.svg" alt="" width="108" height="108">
+            </div>
+            <div class="cohort-actions">
+              <a class="view-cohort" href="/lounge/showcase/?cohort=4#panel-results" aria-label="4기 작품 보기" data-view="4">작품 보기<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></a>
+              <a class="upload-cohort" href="/lounge/upload/?cohort=4" aria-label="4기 작품 올리기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>올리기</a>
+            </div>
+          </article>
         </div>
       </section>
       <div class="event-films wrap" id="yearend">
@@ -384,7 +419,7 @@
           <span class="lx-crow-num">1기</span>
           <span class="lx-crow-links">
             <a class="lx-btn lx-btn-line" href="/lounge/cohorts/1/cohort1.html">커리큘럼</a>
-            <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=1">1기 결과물</a>
+            <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=1">1기 작품</a>
             <a class="lx-btn lx-btn-line" href="/lounge/apply/#cohort-1">1기 안내</a>
           </span>
         </li>
@@ -392,7 +427,7 @@
           <span class="lx-crow-num">2기</span>
           <span class="lx-crow-links">
             <a class="lx-btn lx-btn-line" href="/lounge/cohorts/2/">커리큘럼</a>
-            <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=2">2기 결과물</a>
+            <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=2">2기 작품</a>
             <a class="lx-btn lx-btn-line" href="/lounge/apply/#cohort-2">2기 안내</a>
           </span>
         </li>
@@ -402,6 +437,7 @@
         <span class="lx-crow-num">3기</span>
         <span class="lx-crow-links">
           <a href="/lounge/cohorts/3/">커리큘럼</a>
+          <a href="/lounge/showcase/?cohort=3">3기 작품</a>
           <a href="/class/#curriculum">과정 소개</a>
           <a href="/class/#location">수업 장소</a>
         </span>

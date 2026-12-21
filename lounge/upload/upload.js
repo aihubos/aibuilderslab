@@ -1,5 +1,5 @@
 /*
- * 결과물 올리기: 한 화면에 한 질문
+ * 작품 올리기: 한 화면에 한 질문
  * 기존 공개 쇼케이스 API(/lounge/api/entries)와 같은 필드·제한을 그대로 씁니다.
  * 서버 계약: services/showcase-api/src/app.js (name, cohort, title, summary, link[], tools, prompt,
  *            image[], file[], company_website(허니팟), turnstileToken)
@@ -14,7 +14,11 @@ const MB = 1024 * 1024;
 const LIMITS = Object.freeze({ images: 4, files: 4, imageBytes: 5 * MB, fileBytes: 20 * MB, totalBytes: 25 * MB, links: 8 });
 const STEPS = Object.freeze(["name", "cohort", "title", "links", "images", "files", "tools", "contact", "review"]);
 const EMAIL = /^[^\s@,<>"]+@[^\s@,<>"]+\.[^\s@,<>"]+$/;
-const COHORT_LABEL = Object.freeze({ "1": "1기", "2": "2기" });
+const COHORT_LABEL = Object.freeze({ "1": "1기", "2": "2기", "3": "3기", "4": "4기" });
+const STEP_LABEL = Object.freeze({
+  name: "작성자", cohort: "기수 선택", title: "작품 소개", links: "작품 링크", images: "이미지",
+  files: "공유 파일", tools: "도구와 프롬프트", contact: "연락 방법", review: "최종 확인",
+});
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -134,7 +138,7 @@ function validateStep(name) {
   }
 
   if (name === "cohort") {
-    if (!form.elements.cohort.value) return fail("e-cohort", "1기 또는 2기를 골라 주세요.", $('[name="cohort"]'));
+    if (!form.elements.cohort.value) return fail("e-cohort", "참여한 기수를 선택해 주세요.", $('[name="cohort"]'));
   }
 
   if (name === "title") {
@@ -185,12 +189,24 @@ function stepHasInput(name) {
   return true;
 }
 
+function showCohort(cohort) {
+  const label = COHORT_LABEL[cohort] || "";
+  const badge = $("[data-cohort-label]");
+  badge.hidden = !label;
+  badge.textContent = label;
+  const query = label ? `?cohort=${encodeURIComponent(cohort)}` : "";
+  $("[data-exit]").href = `/lounge/showcase/${query}`;
+  $("[data-done-link]").href = `/lounge/showcase/${query}`;
+  $("[data-again]").href = `/lounge/upload/${query}`;
+}
+
 function updateChrome() {
   const name = STEPS[state.step];
   const section = $(`[data-step="${name}"]`);
   const total = STEPS.length;
   const now = state.step + 1;
 
+  $("[data-caption]").textContent = STEP_LABEL[name];
   $("[data-step-now]").textContent = String(now);
   $("[data-step-total]").textContent = String(total);
   const progress = $("[data-progress]");
@@ -205,7 +221,7 @@ function updateChrome() {
   next.textContent = name === "review" ? (state.sending ? "올리는 중…" : "올리기") : "다음";
   next.disabled = state.sending;
 
-  $("[data-back]").setAttribute("aria-label", state.step === 0 ? "라운지로 돌아가기" : "이전 질문으로");
+  $("[data-back]").setAttribute("aria-label", state.step === 0 ? "작품 목록으로" : "이전 질문으로");
 }
 
 function showStep(index, { focus = true, push = true } = {}) {
@@ -243,7 +259,7 @@ function goNext() {
 function goBack() {
   if (state.done) return;
   if (state.step === 0) {
-    window.location.href = "/lounge/";
+    window.location.href = $("[data-exit]").href;
     return;
   }
   history.back();
@@ -490,8 +506,9 @@ function finish(body) {
   const cohort = body.entry?.cohort || form.elements.cohort.value || "1";
   if (body.entry?.id && body.editSecret) saveSecret(body.entry.id, body.editSecret);
   $("[data-secret]").value = body.editSecret || "";
-  $("[data-done-cohort]").textContent = COHORT_LABEL[cohort] || "1기";
-  $("[data-done-link]").href = `/lounge/showcase/?cohort=${encodeURIComponent(cohort)}`;
+  showCohort(cohort);
+  $("[data-done-cohort]").textContent = COHORT_LABEL[cohort];
+  $("[data-caption]").textContent = "등록 완료";
 
   $$(".up-step").forEach((section) => { section.hidden = section.dataset.step !== "done"; });
   $("[data-bar]").hidden = true;
@@ -501,7 +518,7 @@ function finish(body) {
   $("[data-progress-bar]").style.width = "100%";
   history.replaceState({ step: "done" }, "", "#done");
   window.scrollTo({ top: 0 });
-  announce("결과물을 올렸어요. 수정 코드를 꼭 저장해 주세요.");
+  announce("작품을 올렸어요. 수정 코드를 꼭 저장해 주세요.");
   window.requestAnimationFrame(() => $("#q-done").focus({ preventScroll: true }));
   state.images.forEach((item) => URL.revokeObjectURL(item.url));
 }
@@ -575,7 +592,10 @@ function bind() {
   });
 
   form.addEventListener("change", (event) => {
-    if (event.target.name === "cohort") setError("e-cohort", "");
+    if (event.target.name === "cohort") {
+      clearErrors($('[data-step="cohort"]'));
+      showCohort(form.elements.cohort.value);
+    }
   });
 
   $("[data-add-link]").addEventListener("click", () => {
@@ -606,10 +626,8 @@ function bind() {
 
 function init() {
   const cohort = new URLSearchParams(window.location.search).get("cohort");
-  if (cohort && COHORT_LABEL[cohort]) {
-    const radio = $(`[name="cohort"][value="${cohort}"]`);
-    if (radio) radio.checked = true;
-  }
+  if (cohort) form.elements.cohort.value = cohort;
+  showCohort(form.elements.cohort.value);
   renderLinks([""]);
   renderImages();
   renderFiles();

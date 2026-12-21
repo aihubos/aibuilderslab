@@ -121,7 +121,7 @@ export function curriculumHtml(cohorts = COHORTS) {
           `;
 }
 
-/* 홈 아래쪽: 기수별 바로가기 목록 (커리큘럼 · 결과물 · 신청 안내) */
+/* 홈 아래쪽: 기수별 바로가기 목록 (커리큘럼 · 작품 · 신청 안내) */
 export function cohortLinksHtml(cohorts = COHORTS) {
   const rows = byCohortNumber(cohorts).map((cohort) => {
     const url = curriculumUrlOf(cohort.curriculumUrl);
@@ -133,7 +133,7 @@ export function cohortLinksHtml(cohorts = COHORTS) {
               <span class="lx-crow-num">${esc(cohort.label)}</span>
               <span class="lx-crow-links">
                 ${curriculum}
-                <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=${esc(cohort.id)}">${esc(cohort.label)} 결과물</a>
+                <a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=${esc(cohort.id)}">${esc(cohort.label)} 작품</a>
                 <a class="lx-btn lx-btn-line" href="/lounge/apply/#cohort-${esc(cohort.id)}">${esc(cohort.label)} 안내</a>
               </span>
             </li>`;
@@ -208,7 +208,7 @@ function cohortHtml(cohort, kakao, assets) {
     : "";
   const pending = !cohort.status || !cohort.summary || [cohort.target, cohort.schedule, cohort.sessions, cohort.price, cohort.capacity, cohort.deadline, cohort.graduates].some((value) => value == null);
   const action = cohort.status === "closed"
-    ? `<a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=${esc(cohort.id)}">${esc(cohort.label)} 결과물 보기</a>`
+    ? `<a class="lx-btn lx-btn-line" href="/lounge/showcase/?cohort=${esc(cohort.id)}">${esc(cohort.label)} 작품 보기</a>`
     : kakaoButton(kakao, `카카오톡으로 ${cohort.label} 신청·문의`, { assets, size: "" });
   const curriculumUrl = curriculumUrlOf(cohort.curriculumUrl);
   const curriculum = curriculumUrl
@@ -217,7 +217,7 @@ function cohortHtml(cohort, kakao, assets) {
   return `
             <article class="lx-cohort" id="cohort-${esc(cohort.id)}" aria-labelledby="cohort-${esc(cohort.id)}-title">
               <div class="lx-cohort-head"><h3 id="cohort-${esc(cohort.id)}-title">${esc(cohort.label)}</h3>${statusBadge}</div>
-              <p class="lx-cohort-badges">${graduates}<a class="lx-badge lx-badge-blue" href="/lounge/showcase/?cohort=${esc(cohort.id)}" data-entries-badge="${esc(cohort.id)}">결과물 보기</a></p>
+              <p class="lx-cohort-badges">${graduates}<a class="lx-badge lx-badge-blue" href="/lounge/showcase/?cohort=${esc(cohort.id)}" data-entries-badge="${esc(cohort.id)}">작품 보기</a></p>
               <p>${cohort.summary ? esc(cohort.summary) : placeholder("한 줄 소개 입력 필요")}</p>
               <dl class="lx-facts">
                 ${facts.join("\n                ")}
@@ -459,7 +459,7 @@ export async function renderLounge({ write = true } = {}) {
     {
       file: "lounge/showcase/index.html",
       url: `${SITE}/lounge/showcase/`,
-      trail: [...loungeTrail, { name: "빌더 결과물", path: "/lounge/showcase/" }],
+      trail: [...loungeTrail, { name: "수강생 작품", path: "/lounge/showcase/" }],
       faq: SHOWCASE_FAQ,
       wrapFaq: false,
       regions: {},
