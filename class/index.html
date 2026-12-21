@@ -12,7 +12,7 @@
   <link rel="icon" href="./assets/symbol.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="./class.css?v=20261221-5">
+  <link rel="stylesheet" href="./class.css?v=20261221-6">
   <script defer src="./class.js?v=20261221-5"></script>
   <script defer src="./motion.js?v=20261221-2"></script>
   <script defer src="./rain.js?v=20261221-2"></script>
@@ -24,7 +24,6 @@
     <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m-.5-15.5a3.5 3.5 0 0 1 0 7M18 14q4 1 4 6"/></symbol>
     <symbol id="laptop" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="12" rx="1.5"/><path d="M2 19.5h20"/></symbol>
     <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 4h1m3 0h1m3 0h.1M8 17h1m3 0h1"/></symbol>
-    <symbol id="chat" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2C5.9 2 1 6 1 11c0 3.2 2 6 5.2 7.6l-1.1 3.8c-.1.5.3.7.7.5l4.8-3.1 1.4.1C18.1 19.9 23 16 23 11S18.1 2 12 2Z"/></symbol>
     <symbol id="next" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M7 6h11v11"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
@@ -43,7 +42,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg>
         </button>
-        <a class="contact" id="kakao" href="https://open.kakao.com/me/aibuilderslab" target="_blank" rel="noopener"><svg><use href="#chat"/></svg>카카오톡 문의</a>
+        <a class="contact" id="kakao" href="https://open.kakao.com/me/aibuilderslab" target="_blank" rel="noopener"><img class="talk-icon" src="./assets/kakaotalk.svg" width="24" height="24" alt=""><span><span class="kakao-name">카카오톡 </span>1:1 문의</span></a>
       </div>
       <button class="nav-toggle" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><span></span></button>
     </div>
@@ -104,8 +103,9 @@
       </div>
       <p id="month-status" class="sr" role="status"></p>
       <div class="track-links">
-        <a href="#schedule"><svg><use href="#cal"/></svg>전체 일정 보기<svg><use href="#chevron"/></svg></a>
-        <a href="#more">1:1 코칭 · 모임 안내<svg><use href="#chevron"/></svg></a>
+        <a href="#schedule"><svg><use href="#cal"/></svg><span>전체 일정<span class="link-extra"> 보기</span></span><svg><use href="#chevron"/></svg></a>
+        <a href="#more"><span><span class="link-extra">1:1 </span>코칭 · 모임<span class="link-extra"> 안내</span></span><svg><use href="#chevron"/></svg></a>
+        <a class="group-shortcut" href="https://open.kakao.com/o/grZIANIi" target="_blank" rel="noopener noreferrer" aria-label="AI 빌더스랩 단체 카톡방 열기 (새 창)"><img class="talk-icon" src="./assets/kakaotalk.svg" width="24" height="24" alt="">단체 카톡방<svg><use href="#out"/></svg></a>
       </div>
     </section>
 
@@ -146,6 +146,16 @@
       <div class="minor-actions">
         <a href="https://calendar.google.com/calendar/u/0?cid=YWlidWlsZGVyc2xhYi5rckBnbWFpbC5jb20" target="_blank" rel="noopener">구글 캘린더 구독 <svg><use href="#out"/></svg></a>
       </div>
+      <aside class="group-chat" id="group-chat" aria-labelledby="group-title">
+        <h3 id="group-title">AI 빌더스랩 단체 카톡방</h3>
+        <p>버튼을 누르거나 휴대폰 카메라로 QR 코드를 스캔해 주세요.</p>
+        <a class="group-join" href="https://open.kakao.com/o/grZIANIi" target="_blank" rel="noopener noreferrer">
+          <img class="talk-icon" src="./assets/kakaotalk.svg" width="24" height="24" alt="">단체방 입장<span class="sr"> (새 창)</span><svg aria-hidden="true"><use href="#out"/></svg>
+        </a>
+        <a class="group-qr" href="https://open.kakao.com/o/grZIANIi" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/kakao-group-qr.svg" width="148" height="148" alt="AI 빌더스랩 단체 카톡방 입장 QR 코드 (새 창)">
+        </a>
+      </aside>
     </section>
 
     <section class="wrap block" id="curriculum" aria-labelledby="curr-title">
@@ -259,8 +269,8 @@
     </div>
     <div class="sheet-actions">
       <p id="copy-status" role="status"></p>
-      <button class="solid" id="send"><svg><use href="#chat"/></svg>문구 복사하고 카카오톡 열기 <svg><use href="#out"/></svg></button>
-      <a id="manual" class="solid" href="https://open.kakao.com/me/aibuilderslab" target="_blank" rel="noopener" hidden>카카오톡 열기 <svg><use href="#out"/></svg></a>
+      <button class="solid" id="send"><img class="talk-icon" src="./assets/kakaotalk.svg" width="24" height="24" alt="">문구 복사하고 카카오톡 열기 <svg><use href="#out"/></svg></button>
+      <a id="manual" class="solid" href="https://open.kakao.com/me/aibuilderslab" target="_blank" rel="noopener" hidden><img class="talk-icon" src="./assets/kakaotalk.svg" width="24" height="24" alt="">카카오톡 열기 <svg><use href="#out"/></svg></a>
     </div>
   </dialog>
 </body>

@@ -45,7 +45,6 @@ header{position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff12;backgr
 nav{gap:clamp(20px,2.6vw,42px)}
 nav a{color:#e0e2e7;font-size:15px;font-weight:570;padding:12px 0;transition:color .2s}
 .contact,.solid{gap:8px;justify-content:center;font-size:15px;font-weight:750;line-height:1.2;letter-spacing:-.02em;background:var(--lime);color:#11150a;border-radius:11px;padding:0 20px;min-height:43px;transition:background .2s}
-.contact svg{width:18px;height:18px}
 .nav-toggle,.dock{display:none}
 
 /* A compact masthead keeps course prices in view. */
@@ -310,7 +309,6 @@ textarea{display:block;resize:none;width:100%;border-radius:10px;background:var(
 @media(max-width:560px){
   .brand{width:110px}
   .contact{min-height:35px;border-radius:9px;font-size:13px;padding:0 12px;gap:6px}
-  .contact svg{width:15px;height:15px}
   .bar{gap:12px}
   .hero-inner{padding-block:26px 22px;display:block}
   .opening{font-size:12.5px}
@@ -529,3 +527,62 @@ main:after{content:"";position:absolute;inset:var(--intro-height,396px) 0 0;poin
 
 .split-hours{display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
 .split-hours>span{white-space:nowrap}
+
+/* KakaoTalk links are distinct from course selection controls. */
+.talk-icon{display:block;flex:none;width:25px;height:25px}
+.contact,.group-join,.sheet-actions .solid{background:#fee500;color:#291b17}
+.contact{white-space:nowrap}
+.track-links .group-shortcut{color:#ffe957;font-weight:660}
+.group-shortcut .talk-icon{width:21px;height:21px;background:#fee500;border-radius:6px}
+.group-shortcut svg:last-child{color:inherit}
+.group-chat{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  grid-template-areas:"title qr" "hint qr" "join qr";
+  gap:6px 30px;margin-top:32px;padding:28px 36px;
+  background:linear-gradient(110deg,#242319,#181b21 62%);border:1px solid #454336;
+  border-radius:20px;scroll-margin-bottom:95px
+}
+.group-chat h3{grid-area:title;font-size:clamp(23px,2.1vw,29px);letter-spacing:-.045em;align-self:end}
+.group-chat p{grid-area:hint;color:#c7c9cf;font-size:16px;line-height:1.55;align-self:start}
+.group-join{
+  grid-area:join;justify-self:start;display:flex;gap:8px;align-items:center;justify-content:center;
+  min-height:48px;padding:0 21px;border-radius:11px;margin-top:12px;
+  font-size:16px;line-height:1.3;font-weight:730;transition:background .2s
+}
+.group-join svg{width:17px;height:17px;margin-left:5px}
+.group-qr{grid-area:qr;align-self:center;border-radius:12px;background:white}
+.group-qr img{display:block;width:148px;height:148px;border-radius:inherit}
+@media(hover:hover){
+  .contact:hover,.group-join:hover,.sheet-actions .solid:hover{background:#fff17a}
+  .track-links .group-shortcut:hover{color:#fff6b0}
+}
+@media(max-width:1050px){
+  .kakao-name{display:none}
+}
+@media(max-width:760px){
+  .group-chat{padding:22px;gap:6px 18px;margin-top:24px;border-radius:16px}
+  .group-chat p{font-size:15px}
+  .group-join{margin-top:6px}
+}
+@media(max-width:560px){
+  .contact .talk-icon{width:21px;height:21px}
+  .track-links{gap:10px}
+  .track-links a{gap:4px}
+  .track-links a+a:before{margin-right:6px}
+  .track-links .link-extra,.track-links a:not(.group-shortcut) svg:last-child{display:none}
+  .group-chat{grid-template-areas:"title title" "hint qr" "join qr";gap:6px 14px;padding:18px}
+  .group-chat h3{font-size:21px;margin-bottom:10px}
+  .group-chat p{font-size:14px;line-height:1.55;align-self:center}
+  .group-qr img{width:111px;height:111px}
+  .group-join{width:100%;gap:5px;padding-inline:8px;min-height:46px;font-size:15px;margin:0;align-self:end}
+  .group-join svg{margin-left:1px}
+}
+@media(max-width:374px){
+  .track-links{gap:7px}
+  .track-links a+a:before{margin-right:3px}
+  .group-chat{padding:14px;column-gap:12px}
+  .group-chat p{font-size:13px}
+  .group-join{font-size:14px;padding-inline:5px;gap:3px}
+  .group-join svg{width:14px;height:14px}
+  .sheet-actions .solid{gap:6px;padding-inline:8px}
+}
