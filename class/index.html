@@ -12,10 +12,13 @@
   <link rel="icon" href="./assets/symbol.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="./class.css?v=20261221">
-  <script defer src="./class.js?v=20261221"></script>
+  <link rel="stylesheet" href="./class.css?v=20261221-2">
+  <script defer src="./class.js?v=20261221-2"></script>
+  <script defer src="./motion.js?v=20261221-2"></script>
+  <script defer src="./rain.js?v=20261221-2"></script>
 </head>
 <body id="top">
+  <canvas id="rain" aria-hidden="true"></canvas>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
     <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m-.5-15.5a3.5 3.5 0 0 1 0 7M18 14q4 1 4 6"/></symbol>
@@ -35,7 +38,13 @@
       <nav id="nav" aria-label="페이지 메뉴">
         <a href="#tracks">수업 안내</a><a href="#schedule">전체 일정</a><a href="#curriculum">커리큘럼</a><a href="#location">오시는 길</a><a href="#faq">자주 묻는 질문</a>
       </nav>
-      <a class="contact" id="kakao" href="https://open.kakao.com/me/aibuilderslab" target="_blank" rel="noopener"><svg><use href="#chat"/></svg>카카오톡 문의</a>
+      <div class="header-actions">
+        <button id="motion-control" aria-label="움직임 일시정지" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg>
+        </button>
+        <a class="contact" id="kakao" href="https://open.kakao.com/me/aibuilderslab" target="_blank" rel="noopener"><svg><use href="#chat"/></svg>카카오톡 문의</a>
+      </div>
       <button class="nav-toggle" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><span></span></button>
     </div>
   </header>
@@ -49,6 +58,7 @@
         </div>
         <div class="hero-art" aria-hidden="true">
           <img src="./assets/assistant.webp" srcset="./assets/assistant-sm.webp 480w, ./assets/assistant.webp 1080w" sizes="(max-width: 600px) 48vw, (max-width: 1050px) 46vw, 500px" width="1080" height="720" fetchpriority="high" alt="">
+          <canvas id="mascot" width="1080" height="720" hidden></canvas>
         </div>
         <ul class="meta">
           <li><svg><use href="#pin"/></svg>동탄 오피스</li>
@@ -105,14 +115,35 @@
 
     <section class="wrap block" id="schedule" aria-labelledby="schedule-title">
       <div class="section-heading">
-        <h2 id="schedule-title">전체 일정</h2>
+        <h2 id="schedule-title">2027년 1월 일정</h2>
         <div class="period" role="group" aria-label="전체 일정 월 선택">
           <button data-month="1" aria-pressed="true">1월</button>
           <button data-month="2" aria-pressed="false">2월</button>
         </div>
       </div>
-      <p class="note">2027년 · 한국 시간 기준 · 정규반은 개강일 표시<span>다음 달 전체 일정은 매월 말일에 공지합니다.</span></p>
-      <div id="calendar"></div>
+      <div id="month-view">
+        <div class="month-key" id="month-key" role="group" aria-label="과정별 일정 보기"></div>
+        <div class="month-board">
+          <div class="weekdays" aria-hidden="true">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          </div>
+          <div id="month-grid" role="group" aria-labelledby="schedule-title"></div>
+        </div>
+        <p class="month-help">날짜를 누르면 아래에 수업 시간과 신청 방법이 표시됩니다.</p>
+        <div id="day-panel" role="region" aria-labelledby="day-title" hidden>
+          <div class="day-head">
+            <h3 id="day-title" aria-live="polite"></h3>
+            <button id="day-close" aria-label="선택한 날짜 닫기"><svg><use href="#close"/></svg></button>
+          </div>
+          <div id="day-list"></div>
+        </div>
+      </div>
+      <div class="schedule-list-title">
+        <h3 id="list-title">수강 신청 일정</h3>
+        <span>한국 시간 기준 · 정규반은 개강일 표시</span>
+      </div>
+      <div id="calendar" aria-labelledby="list-title"></div>
+      <p class="month-note">다음 달 전체 일정은 매월 말일에 공지합니다.</p>
       <details id="live">
         <summary>구글 캘린더에서 진행 중인 수업도 보기</summary>
         <p class="note" id="cal-status" role="status"></p>
