@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="ground">
+      <stop stop-color="#26313e" stop-opacity=".29"/><stop offset=".54" stop-color="#27303f" stop-opacity=".14"/><stop offset="1" stop-color="#344051" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shell" x2="1" y2=".18">
+      <stop stop-color="#454952"/><stop offset=".09" stop-color="#aeb5bf"/><stop offset=".16" stop-color="#4e535e"/><stop offset=".48" stop-color="#20242b"/><stop offset=".77" stop-color="#646872"/><stop offset=".93" stop-color="#b2b7bc"/><stop offset="1" stop-color="#525764"/>
+    </linearGradient>
+    <linearGradient id="ink" x1=".14" y1="0" x2=".75" y2="1">
+      <stop stop-color="#747880"/><stop offset=".26" stop-color="#434851"/><stop offset=".64" stop-color="#232730"/><stop offset="1" stop-color="#11141b"/>
+    </linearGradient>
+    <linearGradient id="header" x1=".18" x2=".4" y2="1">
+      <stop stop-color="#f3ffb2"/><stop offset=".36" stop-color="#ceff56"/><stop offset=".8" stop-color="#b6f728"/><stop offset="1" stop-color="#95d119"/>
+    </linearGradient>
+    <linearGradient id="chrome">
+      <stop stop-color="#525963"/><stop offset=".14" stop-color="#c2ccd5"/><stop offset=".32" stop-color="#fff"/><stop offset=".56" stop-color="#d2d7e0"/><stop offset=".79" stop-color="#707681"/><stop offset="1" stop-color="#494e58"/>
+    </linearGradient>
+    <linearGradient id="date" x1=".35" y1="0" x2=".7" y2="1">
+      <stop stop-color="#fff"/><stop offset=".52" stop-color="#d0d6dd"/><stop offset="1" stop-color="#8b919d"/>
+    </linearGradient>
+    <linearGradient id="coin" x2=".8" y2="1">
+      <stop stop-color="#eaff93"/><stop offset=".32" stop-color="#95c61b"/><stop offset=".55" stop-color="#caef4d"/><stop offset=".72" stop-color="#83b709"/><stop offset="1" stop-color="#527800"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".3" cy=".06" r="1.04">
+      <stop stop-color="#f3ffbb"/><stop offset=".38" stop-color="#d4ff5a"/><stop offset=".72" stop-color="#b7fc26"/><stop offset=".93" stop-color="#a9ed14"/><stop offset="1" stop-color="#d6ff72"/>
+    </radialGradient>
+    <g id="ring">
+      <ellipse cx="0" cy="34" rx="9.3" ry="6.6" fill="#92ba27"/>
+      <ellipse cx="0" cy="33.7" rx="8.1" ry="5.6" fill="#252832"/>
+      <rect x="-5" y="11" width="12" height="25" rx="6" fill="#566516" opacity=".32"/>
+      <rect x="-6" y="8" width="12" height="28" rx="6" fill="url(#chrome)" stroke="#575e67" stroke-width=".8"/>
+      <path d="M-4.7 18v-4A4.9 4.9 0 0 1 3 10" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <g id="tile">
+      <rect x="1" y="1.7" width="10" height="9.3" rx="2.8" fill="#0a0f18"/>
+      <rect width="10" height="9.3" rx="2.8" fill="url(#date)"/>
+    </g>
+  </defs>
+  <ellipse cx="64" cy="113" rx="57" ry="10" fill="url(#ground)"/>
+  <g transform="rotate(-9 62 62)">
+    <path d="M82 28h12q9 0 12 10l10 53q2 9-7 9H91Z" fill="#292d37"/>
+    <rect x="17" y="24" width="95" height="84" rx="16" fill="url(#shell)" stroke="#535864"/>
+    <rect x="13" y="20" width="95" height="84" rx="16" fill="#15191e" stroke="#8e939c"/>
+    <rect x="12" y="19" width="94" height="82" rx="15" fill="url(#ink)" stroke="#adb4bd" stroke-width="1.2"/>
+    <path d="M12 35q0-16 16-16h62q16 0 16 16v12H12Z" fill="#0c1116" opacity=".6"/>
+    <path d="M90 19h3q17 0 17 16v9l-4 2-12-11Z" fill="url(#coin)"/>
+    <path d="M12 34q0-15 15-15h64q15 0 15 15v11H12Z" fill="url(#header)" stroke="#abdc39" stroke-width=".9"/>
+    <path d="M13.5 34q0-13.6 14-13.6h63.3q10.4 0 13.5 9.7" stroke="#f8ffd2" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M13.5 43.6h91" stroke="#dfff71" stroke-width="1.5"/>
+    <use href="#ring" x="35"/><use href="#ring" x="82"/>
+    <use href="#tile" x="24" y="55"/><use href="#tile" x="41" y="55"/><use href="#tile" x="58" y="55"/>
+    <use href="#tile" x="24" y="70"/><use href="#tile" x="41" y="70"/><use href="#tile" x="58" y="70"/>
+    <use href="#tile" x="24" y="85"/><use href="#tile" x="41" y="85"/>
+    <path d="M64 102a28 28 0 0 1 41-35v19q0 16-16 16Z" fill="#0e1016" opacity=".62"/>
+  </g>
+  <circle cx="94" cy="88" r="28" fill="url(#coin)" stroke="#7da20e" stroke-width=".9"/>
+  <circle cx="92" cy="84" r="27" fill="url(#glow)" stroke="#ddff7d" stroke-width="1.2"/>
+  <path d="M68 76a25 25 0 0 1 37-13" stroke="#f9ffdc" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="m80 85 9 8.5L105 76" stroke="#e7ff90" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m80 83.5 9 8.5 16-17.5" stroke="#22301a" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="ground">
+      <stop stop-color="#26313e" stop-opacity=".28"/><stop offset=".55" stop-color="#27303f" stop-opacity=".12"/><stop offset="1" stop-color="#344051" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".02" x2=".96" y2=".15">
+      <stop stop-color="#6a6e79"/><stop offset=".095" stop-color="#d7dce1"/><stop offset=".16" stop-color="#606875"/><stop offset=".43" stop-color="#343841"/><stop offset=".67" stop-color="#131821"/><stop offset=".93" stop-color="#848992"/><stop offset="1" stop-color="#3a404a"/>
+    </linearGradient>
+    <radialGradient id="graphite" cx=".18" cy="0" r="1.13">
+      <stop stop-color="#90969f"/><stop offset=".22" stop-color="#535964"/><stop offset=".53" stop-color="#323740"/><stop offset=".87" stop-color="#1b2028"/><stop offset="1" stop-color="#0f141a"/>
+    </radialGradient>
+    <linearGradient id="line" x1=".6" y1="0" x2=".58" y2="1">
+      <stop stop-color="#fff"/><stop offset=".35" stop-color="#e7edf3"/><stop offset=".9" stop-color="#949fa9"/><stop offset="1" stop-color="#d1dae1"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2=".97" y2=".18">
+      <stop stop-color="#81ac13"/><stop offset=".16" stop-color="#e2ff7e"/><stop offset=".33" stop-color="#a3ce20"/><stop offset=".6" stop-color="#739905"/><stop offset=".77" stop-color="#c2ed33"/><stop offset=".91" stop-color="#73980b"/><stop offset="1" stop-color="#97c51e"/>
+    </linearGradient>
+    <radialGradient id="lime" cx=".27" cy=".05" r=".93">
+      <stop stop-color="#f1ffb0"/><stop offset=".24" stop-color="#d8ff62"/><stop offset=".58" stop-color="#bdff28"/><stop offset=".88" stop-color="#a9eb14"/><stop offset=".98" stop-color="#bcfb26"/><stop offset="1" stop-color="#d9ff7c"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1=".1" x2="1" y2=".3">
+      <stop stop-color="white" stop-opacity=".25"/><stop offset=".17" stop-color="white" stop-opacity=".97"/><stop offset=".88" stop-color="white" stop-opacity=".08"/><stop offset="1" stop-color="white" stop-opacity=".38"/>
+    </linearGradient>
+    <radialGradient id="ink" cx=".32" cy=".2" r=".78">
+      <stop stop-color="#747a85"/><stop offset=".36" stop-color="#40464f"/><stop offset=".84" stop-color="#1a1e25"/><stop offset="1" stop-color="#0b0f13"/>
+    </radialGradient>
+    <g id="dot">
+      <ellipse rx="6.9" ry="6.4" cx=".5" cy="1.8" fill="#ecff9d"/>
+      <circle r="6.5" fill="#779a13"/>
+      <circle r="6" cx=".12" cy="-.4" fill="url(#ink)"/>
+      <path d="M-4.5-2.9q1.2-2.1 3.6-2.4" stroke="#b4bdc1" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+    <path id="rear" d="M29 15h39q22 0 22 22v16q0 22-22 22H41L23 87q-4 2-4-3l1-11Q7 68 7 53V37q0-22 22-22Z"/>
+    <path id="front" d="M57 39h40q21 0 21 21v17q0 14-12 19l1.5 12q.5 5-4.4 2.4L84 98H57q-22 0-22-21V60q0-21 22-21Z"/>
+  </defs>
+  <ellipse cx="68" cy="114" rx="54" ry="9" fill="url(#ground)"/>
+  <g transform="rotate(-10 46 51)">
+    <use href="#rear" x="4" y="5" fill="url(#rim)" stroke="#565c64"/>
+    <use href="#rear" fill="url(#graphite)" stroke="#757d84" stroke-width="1.1"/>
+    <path d="M9 48V36q0-19 20-19h38q18 0 20 16" stroke="url(#shine)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M11 31q3-13 18-13h36q14 0 19 10Q41 22 11 45Z" fill="#fff" opacity=".06"/>
+    <g transform="translate(22 30)">
+      <rect x=".4" y="1.5" width="43" height="7" rx="3.5" fill="#10141a"/>
+      <rect width="43" height="7" rx="3.5" fill="url(#line)"/>
+      <rect x=".4" y="15.5" width="25" height="7" rx="3.5" fill="#10141a"/>
+      <rect y="14" width="25" height="7" rx="3.5" fill="url(#line)"/>
+    </g>
+    <path d="M30 69q3-36 28-30l31 10v4q0 22-21 22H41l-9 6Z" fill="#0a1019" opacity=".28"/>
+  </g>
+  <g transform="rotate(8 77 75)">
+    <use href="#front" x="3.3" y="5.4" fill="url(#edge)" stroke="#8bb617" stroke-width="1"/>
+    <use href="#front" fill="url(#lime)" stroke="#c8f74d" stroke-width="1.4"/>
+    <path d="M37 75V60q0-19 20-19h40q19 0 19 19v12" stroke="url(#shine)" stroke-linecap="round" stroke-width="2.5"/>
+    <path d="M41 52q4-10 17-10h38q15 0 18 13-42-5-76 13v-8q0-4 3-8" fill="#fff" opacity=".13"/>
+    <path d="M42 90q5 7 16 7h26l20 13" stroke="#e2ff89" stroke-width="1.2" stroke-linecap="round"/>
+    <use href="#dot" x="55" y="69"/><use href="#dot" x="76" y="69"/><use href="#dot" x="97" y="69"/>
+  </g>
+</svg>
