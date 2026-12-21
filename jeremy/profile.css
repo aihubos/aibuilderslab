@@ -1,0 +1,149 @@
+:root {
+  --blue:#3182f6;
+  --action:#1769df;
+  --ink:#191f28;
+  --copy:#4e5968;
+  --gutter:clamp(22px,5vw,76px);
+  --bar:78px;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:var(--ink);
+  background:white;
+  letter-spacing:-.03em;
+  line-height:1.55;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  scroll-padding-top:var(--bar);
+  -webkit-text-size-adjust:100%;
+}
+* {box-sizing:border-box}
+body,p,h1,h2 {margin:0}
+body {-webkit-font-smoothing:antialiased}
+img {max-width:100%;display:block;height:auto}
+a {display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none;touch-action:manipulation}
+svg {flex:none;width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+::selection {color:var(--ink);background:#cde3ff}
+a:focus-visible {outline:3px solid var(--blue);outline-offset:5px}
+.skip:not(:focus),.symbols {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.skip:focus {position:fixed;top:10px;left:12px;padding:10px;background:white;z-index:10}
+.wrap {width:min(1100px,100% - 2 * var(--gutter));margin-inline:auto}
+header {position:sticky;z-index:5;top:0;background:#fffffff5;backdrop-filter:blur(16px);border-bottom:1px solid #1017200e}
+.bar {width:min(1160px,100% - 2 * var(--gutter));height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand {width:156px;height:46px;position:relative}
+.brand img {width:114%;max-width:none;position:absolute;left:-7%}
+.links,footer nav,.actions {display:flex;align-items:center;gap:clamp(20px,3vw,42px)}
+.links a,footer a {min-height:44px;font-weight:630}
+.links [aria-current] {color:var(--action)}
+.button,.more {gap:9px;min-height:54px;font-size:17px;font-weight:700;line-height:1.25;white-space:nowrap}
+.button {background:var(--action);color:#fff;padding:0 23px;border-radius:14px}
+.bar .button {font-size:15px;min-height:43px;border-radius:12px;padding-inline:17px}
+.more {color:var(--action)}
+.down {transform:rotate(90deg)}
+.actions .more {color:var(--copy)}
+
+.intro,.lesson-layout {display:grid;grid-template-columns:1.12fr 1fr;column-gap:8%;align-items:center;padding-block:clamp(65px,7vw,108px)}
+.intro-title,.lesson-heading {align-self:end}
+.label {color:var(--action);font-size:17px;font-weight:700;margin-bottom:15px;letter-spacing:-.025em}
+h1,h2 {font-weight:800;letter-spacing:-.052em;line-height:1.2}
+h1 {font-size:clamp(48px,5.25vw,72px)}
+h1 em {color:var(--blue);font-style:normal}
+.bio,.lesson-copy {align-self:start;margin-top:25px;color:var(--copy);font-size:clamp(17px,1.48vw,20px);line-height:1.72;font-weight:480}
+.bio p+p,.lesson-copy p+p {margin-top:16px}
+.actions {gap:28px;margin-top:34px}
+.portrait {
+  grid-area:1/2/3/3;
+  justify-self:center;
+  position:relative;
+  width:87%;
+  max-width:416px;
+  aspect-ratio:1;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 0 10px #f2f7ff,0 28px 70px #206ace17;
+}
+.portrait::before {
+  content:"";
+  position:absolute;
+  inset:-8%;
+  border-radius:50%;
+  border:1px solid #dfedff;
+}
+.portrait img {width:100%;border-radius:50%}
+.portrait svg {position:absolute;width:8%;height:8%;color:var(--blue);left:1%;top:10%}
+.portrait svg+svg {width:6%;height:6%;color:#7eb2fb;left:auto;right:4%;top:auto;bottom:9%}
+.lesson {background:#f6f8fa}
+.lesson-layout {grid-template-columns:1fr 1fr}
+.lesson-heading,.lesson-copy {grid-column:2}
+h2 {font-size:clamp(32px,3.3vw,46px);line-height:1.26}
+.class-photo {width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;grid-area:1/1/3/2}
+.lesson-copy {font-size:clamp(17px,1.35vw,19px)}
+.lesson-copy .more {margin-top:20px}
+.invite {display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:12px 30px;padding-block:66px}
+.invite img {width:105px}
+.invite h2 {font-size:clamp(26px,2.3vw,34px)}
+.invite p {color:var(--copy);font-size:17px;font-weight:490;margin-top:10px}
+footer {border-top:1px solid #edf0f3;color:#626c7c;font-size:15px}
+footer nav {gap:24px;padding:22px 0 max(22px,env(safe-area-inset-bottom))}
+footer a:first-child {margin-right:auto}
+@media (hover:hover) {
+  .button:hover {background:#125cbe}
+  .links a:hover,.more:hover,footer a:hover {color:#125cbe}
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root {scroll-behavior:smooth}
+  a {transition:color .18s,background-color .18s,transform .18s}
+  .button:active {transform:scale(.97)}
+}
+@media (max-width:960px) {
+  .intro,.lesson-layout {column-gap:6%}
+  .invite {column-gap:20px}
+  .actions {gap:20px}
+  .actions .button {padding-inline:18px}
+  .class-photo {aspect-ratio:5/6}
+}
+@media (max-width:760px) {
+  :root {--bar:64px;--gutter:clamp(18px,5.5vw,32px)}
+  .wrap {max-width:560px}
+  .bar {max-width:none;gap:14px}
+  .brand {width:126px}
+  .links {margin-left:auto;font-size:15px}
+  .links a:not(:last-child) {display:none}
+  .bar .button {min-height:40px;font-size:14px;padding-inline:14px;gap:6px}
+  .intro {grid-template-columns:1fr 35%;column-gap:4%;padding-block:46px 56px}
+  .intro-title {align-self:center}
+  .portrait {grid-area:1/2;justify-self:start;width:91%;box-shadow:0 0 0 5px #f2f7ff,0 10px 30px #206ace14}
+  .portrait svg {width:10%;height:10%;left:0}
+  .label {margin-bottom:10px;font-size:clamp(14px,3.8vw,16px)}
+  h1 {font-size:clamp(28px,8.75vw,50px);line-height:1.26}
+  .bio {grid-column:1/-1;margin-top:28px}
+  .bio,.lesson-copy {font-size:17px;line-height:1.7}
+  .actions {margin-top:28px;gap:24px}
+  .button,.more {font-size:16px;gap:7px;min-height:50px}
+  .lesson-layout {display:flex;flex-direction:column;gap:24px;align-items:stretch;padding-block:52px 42px}
+  .lesson-heading,.lesson-copy {align-self:auto}
+  h2 {font-size:clamp(27px,7.5vw,36px)}
+  .class-photo {aspect-ratio:4/3;border-radius:20px}
+  .lesson-copy {margin-top:0}
+  .lesson-copy .more {margin-top:13px}
+  .invite {grid-template-columns:1fr auto;padding-block:44px;gap:20px 12px}
+  .invite img {grid-area:1/2;width:clamp(58px,17vw,90px)}
+  .invite h2 {font-size:clamp(21px,5.8vw,28px)}
+  .invite p {font-size:16px}
+  .invite .button {grid-column:1/-1}
+  footer nav {font-size:14px;gap:18px}
+}
+@media (max-width:440px) {
+  .links {display:none}
+  .invite {grid-template-columns:1fr auto;gap:5px 8px}
+  .invite div {display:contents}
+  .invite img {width:52px}
+  .invite p {grid-column:1/-1;margin:0 0 16px}
+}
+@media (max-width:359px) {
+  .brand {width:110px}
+  .intro {padding-block:36px 44px}
+  .actions {gap:14px}
+  .actions .button {padding-inline:13px}
+  .button,.more {font-size:15px}
+  .bio,.lesson-copy {font-size:16px}
+  footer nav {gap:14px}
+}
