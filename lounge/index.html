@@ -18,12 +18,12 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="portal.css?v=20261221-7">
+  <link rel="stylesheet" href="portal.css?v=20261222-gdweb">
   <script defer src="/site-config.js?v=20261203"></script>
   <script type="module" src="lounge.js"></script>
   <script defer src="/class/motion.js?v=20261221-2"></script>
   <script defer src="/class/rain.js?v=20261221-2"></script>
-  <script defer src="portal.js?v=20261221-4cohorts"></script>
+  <script defer src="portal.js?v=20261222-gdweb"></script>
   <link rel="stylesheet" href="/assets/home/event-film.css?v=20261221-1">
   <link rel="stylesheet" href="/lounge/showcase/cohort-cards.css?v=20261221-4cohorts">
 </head>
@@ -46,6 +46,7 @@
     <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
     <symbol id="layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h18M11 10v11"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
     <symbol id="chart" viewBox="0 0 24 24"><path d="M4 4v16h17M8 16v-4m5 4V8m5 8V4"/></symbol>
     <symbol id="question" viewBox="0 0 24 24"><path d="M8.8 8.5a3.2 2.8 0 1 1 4.7 2.6Q12 12 12 13.8M12 17h.01"/><circle cx="12" cy="12" r="9.5"/></symbol>
     <symbol id="speech" viewBox="0 0 24 24"><path d="M18 4H6q-3 0-3 3v8q0 3 3 3h2l4 3v-3h6q3 0 3-3V7q0-3-3-3ZM8 9h8m-8 4h5"/></symbol>
@@ -197,11 +198,12 @@
         <a class="more" href="#curriculum">커리큘럼 <svg><use href="#next"/></svg></a>
       </div>
       <div class="filters" aria-label="수업 자료 분류">
-        <button aria-pressed="true" aria-controls="courses">단계별 수업</button>
-        <button aria-pressed="false" aria-controls="examples">실습 예제</button>
+        <!-- 단계별 수업 재공개 시 아래 버튼에서 hidden만 제거합니다. -->
+        <button hidden aria-pressed="false" aria-controls="courses">단계별 수업</button>
+        <button aria-pressed="true" aria-controls="examples">실습 예제</button>
         <button aria-pressed="false" aria-controls="files">교재·다운로드</button>
       </div>
-      <div class="lesson-grid" id="courses">
+      <div class="lesson-grid" id="courses" hidden>
         <div>
           <h3><svg aria-hidden="true"><use href="#book"/></svg>처음 시작하기</h3>
           <a href="/lounge/learn/course/"><div><strong>AI 빌더스랩 배움터</strong><span>단계별 수업과 실습 미션</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
@@ -221,7 +223,7 @@
           <a href="/lounge/learn/course/app.html"><div><strong>Codex로 작은 앱 만들기</strong><span>입력·처리·결과가 있는 할 일 관리 앱</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
         </div>
       </div>
-      <div class="lesson-grid" id="files">
+      <div class="lesson-grid" id="files" hidden>
         <div>
           <h3><svg aria-hidden="true"><use href="#book"/></svg>나의 첫 홈페이지</h3>
           <a href="/lounge/learn/textbooks/courses/homepage/"><div><strong>온라인 교재</strong><span>기획부터 홈페이지 완성까지</span></div><svg aria-hidden="true"><use href="#next"/></svg></a>
@@ -253,6 +255,9 @@
       <div class="lesson-grid" id="examples">
         <div>
           <h3><svg aria-hidden="true"><use href="#layout"/></svg>웹 디자인</h3>
+          <a href="https://www.gdweb.co.kr/sub/list.asp" target="_blank" rel="noopener noreferrer" data-keywords="지디웹 웹디자인 레퍼런스 UI UX">
+            <div><strong>GDWEB 웹 디자인 선정작</strong><span>우수 웹사이트의 구성과 색상</span></div><svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
           <a href="/lounge/fintech/">
             <div><strong>핀테크 페이지 예제</strong><span>가상 금융 서비스 ‘담다’의 화면 구성</span></div><svg aria-hidden="true"><use href="#out"/></svg>
           </a>
@@ -299,6 +304,11 @@
         <div class="links">
           <a href="/lounge/lessons/terms/"><i><svg><use href="#book"/></svg></i><div><strong>바이브 코딩 용어집</strong><span>그림과 예문으로 보는 UI·UX 용어</span></div><svg><use href="#out"/></svg></a>
           <a href="/lounge/community/#lookbook"><i><svg><use href="#layout"/></svg></i><div><strong>브랜드 룩북 284개</strong><span>색상과 디자인 참고 자료</span></div><svg><use href="#out"/></svg></a>
+          <a href="https://www.gdweb.co.kr/sub/list.asp" target="_blank" rel="noopener noreferrer" data-keywords="지디웹 웹디자인 레퍼런스 UI UX">
+            <i><svg aria-hidden="true"><use href="#globe"/></svg></i>
+            <div><strong>GDWEB 웹 디자인 선정작</strong><span>우수 웹사이트의 구성과 색상</span></div>
+            <svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
           <a href="/lounge/community/#prompt-board/new"><i><svg><use href="#plus"/></svg></i><div><strong>프롬프트 올리기</strong><span>이미지와 함께 내 프롬프트 공유하기</span></div><svg><use href="#out"/></svg></a>
         </div>
       </section>

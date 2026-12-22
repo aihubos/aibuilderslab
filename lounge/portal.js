@@ -34,7 +34,8 @@
 })();
 
 (() => {
-  const tabs = [...document.querySelectorAll('.filters button')];
+  const tabs = [...document.querySelectorAll('.filters button:not([hidden])')];
+  const publishedPanels = new Set(tabs.map(button => button.getAttribute('aria-controls')));
   function chooseTab(active) {
     for (const button of tabs) {
       const selected = button === active;
@@ -43,7 +44,17 @@
     }
   }
   for (const button of tabs) button.addEventListener('click', () => chooseTab(button));
-  chooseTab(tabs.find(button => '#' + button.getAttribute('aria-controls') === location.hash) || tabs[0]);
+  function openResourceLink() {
+    const panel = location.hash.slice(1);
+    const linked = tabs.find(button => button.getAttribute('aria-controls') === panel);
+    if (linked) chooseTab(linked);
+    if (panel && document.getElementById(panel)?.classList.contains('lesson-grid')) {
+      document.getElementById('resources').scrollIntoView({block:'start'});
+    }
+  }
+  chooseTab(tabs[0]);
+  openResourceLink();
+  window.addEventListener('hashchange', openResourceLink);
 
   const input = document.getElementById('query');
   const results = document.getElementById('matches');
@@ -51,13 +62,15 @@
   const more = document.getElementById('load-more');
   const records = new Map();
   const normalize = text => text.normalize('NFC').toLowerCase().replace(/\s/g, '');
-  function add(label, title, url, keywords = '') {
-    records.set(url, {label, title, url, text:normalize([title,label,keywords].join(' '))});
+  function add(label, title, url, keywords = '', newTab = false) {
+    records.set(url, {label, title, url, newTab, text:normalize([title,label,keywords].join(' '))});
   }
   for (const el of document.querySelectorAll('.lesson-grid a, .links a, .videos a, .event-films a')) {
+    const panel = el.closest('.lesson-grid');
+    if (panel && !publishedPanels.has(panel.id)) continue;
     const title = el.querySelector('strong')?.textContent;
     if (title) add(el.closest('section')?.querySelector('h2')?.textContent || '모임 영상', title,
-      el.getAttribute('href'), el.querySelector('span')?.textContent || '');
+      el.getAttribute('href'), [el.querySelector('span')?.textContent, el.dataset.keywords].join(' '), el.target === '_blank');
   }
   add('프롬프트', '레비 사이버펑크 영상 연출 가이드', '/lounge/community/#prompt-board/prompt-lebi-cyber', '카메라워크 촬영 장면 전환');
   add('프롬프트', 'AI 숏드라마 제작 가이드', '/lounge/community/#prompt-board/prompt-short-drama-factory', '10초 영상');
@@ -94,6 +107,10 @@
     for (const hit of hits.slice(0,limit)) {
       const link = document.createElement('a');
       link.href = hit.url;
+      if (hit.newTab) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
       const label = document.createElement('span');
       label.textContent = hit.label;
       const title = document.createElement('strong');

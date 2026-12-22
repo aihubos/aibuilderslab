@@ -76,6 +76,12 @@ h2{font-size:clamp(28px,2.35vw,34px);line-height:1.27;font-weight:770;letter-spa
 .more{min-height:39px;gap:5px;flex:none;font-size:16px;font-weight:650;color:#6738cb}
 .more svg{width:17px}
 .links{border:1px solid var(--line);border-radius:21px;overflow:hidden}
+@media(min-width:801px){
+  .resources>section{display:flex;flex-direction:column}
+  .resources .links{display:grid;grid-auto-rows:1fr;flex:1}
+  #examples>div{display:flex;flex-direction:column}
+  #examples a{flex:1}
+}
 .links a,.works a{gap:17px;padding:21px 24px;transition:background .2s}
 .links a+a{border-top:1px solid var(--line)}
 .links i,.badge{display:grid;place-items:center;flex:none;background:#f0ebff;border-radius:15px;width:50px;height:50px;color:var(--violet)}
