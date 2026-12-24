@@ -57,6 +57,43 @@ a.daangn {
 a.daangn img {height:1.54em;width:auto;flex:none;display:block}
 a.daangn svg {margin-left:2px;width:1em;height:1em;color:#ff6f0f;stroke-width:2.3}
 .lab-class a.daangn {background:#22252b;border-color:#ffffff18;color:#fff}
+
+/* Keep the group link outside the collapsible menu. */
+header a.header-group {
+  flex:none;height:43px;padding-inline:13px;gap:4px;border-radius:14px;
+  color:#ac4608;background:#fff5ec;border-color:#ffe4cf;box-shadow:none;
+  font-size:15px;letter-spacing:-.025em;
+}
+.lab-class header a.header-group {background:#33251c;color:#ffb982;border-color:#513323}
+.lab-home header .tools,.lab-class header .header-actions {gap:10px;flex:none}
+@media(min-width:768px) and (max-width:1199px) {
+  .lab-home .bar nav {gap:clamp(9px,3vw - 16px,19px)}
+  .lab-home .bar {gap:12px}
+  header a.header-group {padding-inline:10px;font-size:14px}
+}
+@media(min-width:768px) and (max-width:940px) {
+  .lab-home .bar .tools .btn {padding-inline:10px}
+  .lab-home .bar .tools .btn svg {display:none}
+  .lab-home .bar .tools {gap:6px}
+}
+@media(max-width:767px) {
+  .lab-home header .tools,.lab-class header .header-actions {gap:6px}
+  header a.header-group {width:40px;height:40px;padding:0;border-radius:13px}
+  header a.header-group span {display:none}
+  /* The original wordmark starts with the carrot symbol. */
+  header a.header-group img {width:16px;height:25px;object-fit:cover;object-position:left}
+}
+@media(max-width:420px) {
+  .lab-home .bar .tools .btn svg {display:none}
+  .lab-home .bar .tools .btn {padding-inline:11px}
+  .lab-home .bar .brand {width:clamp(86px,100vw - 255px,125px)}
+}
+@media(max-width:365px) {
+  .lab-home header .tools,.lab-class header .header-actions {gap:4px}
+  .lab-home .bar .tools .btn,.lab-class .bar .contact {padding-inline:8px}
+  header a.header-group {width:36px;height:36px;border-radius:11px}
+  .lab-class .bar {gap:6px}
+}
 :where(a,button):active {scale:.975}
 :where(.solid,.btn,.pick,.pick-date,.option,.shortcuts a,.quick-courses a,.filters button,.suggestions button) {transition:scale .16s var(--ease)}
 @media(hover:hover) {
