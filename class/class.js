@@ -33,6 +33,10 @@ let filter = 'all';
 let pickedDay = null;
 let selected;
 let active;
+// Only honor links to published course cards. The calendar decides which dates
+// can be selected, including when the visitor lands here from the home page.
+const linkedCourse = new URLSearchParams(location.search).get('course');
+let linkedCard = cards.find(card => card.dataset.course === linkedCourse);
 
 function parseCalendar(events) {
   const unique = new Map();
@@ -299,12 +303,26 @@ function renderLessonTimes() {
 function renderDates() {
   const loading = syncState === 'loading';
   const offline = syncState === 'error';
+  $('.cards').setAttribute('aria-busy', String(loading));
   for (const card of cards) {
     const course = card.dataset.course;
-    const dates = [...new Set(sessions.filter(s => s.course === course && canApply(s)).map(s => s.label))];
-    const text = dates.length ? dates.join('  ·  ') + (course === 'regular' ? ' 개강' : '')
-      : loading ? '일정 확인 중' : offline ? '카카오톡으로 일정 문의' : '다음 일정 문의';
-    card.querySelector('.dates span').textContent = text;
+    const slots = sessions.filter(s => s.course === course && canApply(s));
+    const dates = [...new Set(slots.map(s => s.label))];
+    const row = card.querySelector('.dates');
+    if (dates.length) {
+      // Multiple sessions on a date still lead to the complete time picker.
+      const options = dates.map(date => {
+        const button = node('button', date, 'pick-date');
+        button.type = 'button';
+        button.setAttribute('aria-label', courses[course].title + ' ' + date + ' 선택');
+        button.addEventListener('click', () => openForm(course, slots.find(s => s.label === date)));
+        return button;
+      });
+      if (course === 'regular') options.unshift(node('small', '개강'));
+      row.replaceChildren(...options);
+    } else {
+      row.textContent = loading ? '일정 확인 중' : offline ? '카카오톡으로 일정 문의' : '다음 일정 문의';
+    }
     card.querySelector('.short-label').textContent = dates.length ? '신청' : loading ? '확인 중' : '문의';
     const action = dates.length ? '일정 선택하고 신청' : loading ? '일정 확인 중' : '일정 문의';
     card.querySelector('.pick span').textContent = action;
@@ -380,7 +398,9 @@ function fitMessage() {
 }
 
 function openForm(key, requested, refresh = false) {
-  if (!refresh && key in categories && Date.now() - lastSuccess > 2000) syncCalendar();
+  linkedCard = null;
+  if (!refresh && cards.some(card => card.dataset.course === key)) chooseProgram(key);
+  if (!refresh && syncState === 'ready' && key in categories && Date.now() - lastSuccess > 2000) syncCalendar();
   active = key;
   const course = courses[key];
   const choices = $('#choices');
@@ -390,6 +410,8 @@ function openForm(key, requested, refresh = false) {
   $('#apply-title').textContent = first?.inquiry ? first.title : course.title;
   $('label[for="message"]').textContent = available.length ? '신청 문구' : '문의 문구';
   $('#apply-detail').textContent = course.detail;
+  $('#choice-summary').hidden = syncState !== 'error' || !(key in categories);
+  $('#choice-summary').textContent = '캘린더 연결을 다시 시도하고 있어요.';
   $('#options').hidden = !available.length;
   $('#choice-title').textContent = key === 'oneday' ? '희망 날짜 선택' : '희망 일정 선택';
   $('#no-dates').hidden = !!available.length;
@@ -544,6 +566,15 @@ function updateView(next, state) {
   syncState = state;
   sessions = next;
   renderDates();
+  if (linkedCard && state !== 'loading') {
+    const card = linkedCard;
+    const url = new URL(location.href);
+    url.searchParams.delete('course');
+    history.replaceState(history.state, '', url);
+    card.querySelector('.pick').focus({preventScroll:true});
+    openForm(card.dataset.course);
+    return;
+  }
   if (!dialog.open || !(active in categories)) return;
   const matching = next.find(s => selected && s.course === active && s.start === selected.start &&
     s.time === selected.time && s.group === selected.group && !s.closed && s.start > now &&

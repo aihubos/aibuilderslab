@@ -1,0 +1,96 @@
+/* Shared navigation, brand actions and motion. Each page keeps its own accent. */
+:root {
+  --accent:#1b70ec;
+  --wash:#e8f3ff;
+  --orbit-color:rgb(101 168 255 / .32);
+  --ease:cubic-bezier(.22,.8,.26,1);
+  --ink:#191f28;
+  --muted:#596575;
+}
+.lab-class {
+  --accent:#c6ff3d;
+  --wash:#222c19;
+  --orbit-color:rgb(195 255 100 / .22);
+  --muted:#b2bbca;
+}
+.lab-lounge {
+  --accent:#6c40e5;
+  --wash:#f0eaff;
+  --orbit-color:rgb(156 120 244 / .3);
+  --violet:var(--accent);
+}
+header {transition:box-shadow .24s ease}
+header.raised {box-shadow:0 6px 24px rgb(19 33 56 / .06)}
+header::after {
+  content:"";position:absolute;height:2px;inset:auto 0 -1px;background:var(--accent);
+  transform:scaleX(var(--read,0));transform-origin:left;pointer-events:none;
+}
+header .bar nav a[aria-current="location"] {color:var(--accent)}
+header .bar nav a[aria-current="location"]::after {transform:scaleX(1)}
+header .bar nav a {letter-spacing:-.025em}
+header .brand {transition:opacity .2s}
+header .brand:active {opacity:.65}
+header .bar .btn,header .bar .contact {border-radius:14px}
+#motion-control {border:0;background:#f2f4f6;color:#4e5968}
+.lab-class #motion-control {background:#222630;color:#fff}
+h1 em::after {display:none}
+.eyebrow i,.opening i {border-radius:50%}
+.hero-art {isolation:isolate;translate:var(--shift-x,0) var(--shift-y,0);transition:translate .5s var(--ease)}
+.orbit {
+  pointer-events:none;position:absolute;width:109%;height:65%;left:-4.5%;top:18%;
+  border:1px solid var(--orbit-color);border-radius:50%;transform:rotate(-19deg);
+  z-index:-1;
+}
+.orbit::after,.orbit i,.orbit i::after {content:"";position:absolute;border-radius:50%}
+.orbit::after {inset:10% -5%;transform:rotate(27deg);border:1px solid var(--orbit-color);opacity:.7}
+.orbit i,.orbit i::after {
+  background:var(--accent);width:8px;height:8px;box-shadow:0 0 0 5px var(--wash)
+}
+.orbit i {top:50%;left:0;translate:-50% -50%}
+.orbit i::after {top:0;left:0;opacity:.3;transform:scale(1.4)}
+a.daangn {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  background:#fff;color:#353e4d;border:1px solid #e8edf3;border-radius:16px;
+  box-shadow:0 4px 12px #182c4808;font-weight:690;white-space:nowrap;
+  transition:background .2s,color .2s,transform .2s,border-color .2s;
+}
+a.daangn img {height:1.54em;width:auto;flex:none;display:block}
+a.daangn svg {margin-left:2px;width:1em;height:1em;color:#ff6f0f;stroke-width:2.3}
+.lab-class a.daangn {background:#22252b;border-color:#ffffff18;color:#fff}
+:where(a,button):active {scale:.975}
+:where(.solid,.btn,.pick,.pick-date,.option,.shortcuts a,.quick-courses a,.filters button,.suggestions button) {transition:scale .16s var(--ease)}
+@media(hover:hover) {
+  .bar nav a:hover {color:var(--accent)}
+  body a.daangn:hover {color:#bd4800;border-color:#ffc69f;background:#fff5ed;transform:translateY(-2px)}
+  .lab-class a.daangn:hover {color:#fff;background:#39291f;border-color:#ff8f45}
+  #motion-control:hover {color:var(--accent);background:var(--wash)}
+}
+@keyframes lab-rise {from {opacity:.2;transform:translateY(15px)} to {opacity:1;transform:translateY(0)}}
+@keyframes lab-orbit {to {offset-distance:100%}}
+@keyframes lab-signal {50% {box-shadow:0 0 0 7px var(--wash)}}
+@media(prefers-reduced-motion:no-preference) {
+  :root[data-motion="playing"] .lab-reveal {animation:lab-rise .5s var(--ease) both}
+  :root[data-motion="playing"] :is(.eyebrow,.opening) i {animation:lab-signal 2.6s ease-in-out infinite}
+  @supports (offset-path:ellipse(50% 50% at center)) {
+    .orbit i {
+      top:0;left:0;translate:none;offset-path:ellipse(50% 50% at center);
+      animation:lab-orbit 24s linear infinite paused;
+    }
+    :root[data-motion="playing"] .orbit i {animation-play-state:running}
+  }
+  :root[data-motion="playing"] .hero :is(.hero-text,.hero-copy,.headline) {animation:lab-rise .55s var(--ease)}
+  :root[data-motion="playing"] .hero :is(.hero-description,.class-actions,.description) {animation:lab-rise .55s .08s var(--ease) backwards}
+}
+:root[data-motion="paused"] .hero-art {translate:none}
+@media(max-width:800px) {
+  header .bar .btn,header .bar .contact {border-radius:12px}
+  a.daangn {gap:4px}
+  .orbit i,.orbit i::after {height:5px;width:5px;box-shadow:0 0 0 3px var(--wash)}
+}
+@media(max-width:370px) {
+  a.daangn svg {display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-art {translate:none}
+  :root {scroll-behavior:auto}
+}

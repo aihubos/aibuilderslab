@@ -10,7 +10,7 @@ document.documentElement.classList.add("js");
 
 const CONTACT_LINKS = Object.freeze({
   kakaoProfile: application.kakaoProfile || "https://open.kakao.com/me/aibuilderslab",
-  paidWorkshop: application.daangn || "https://daangn.com/kr/share/community/ref/invite-group/baRr2nojJVT?utm_campaign=share_qr",
+  paidWorkshop: application.daangn || "https://www.daangn.com/kr/group/978708/?utm_campaign=share_qr",
   kakaoGroup: application.kakaoGroup || "https://open.kakao.com/o/grZIANIi",
 });
 

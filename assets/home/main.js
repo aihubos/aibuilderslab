@@ -69,17 +69,20 @@
     for (const e of items) {
       if (!dates.has(e?.cat) || !e.date?.startsWith(month + '-') || !/^\d{4}-\d{2}-(0[1-9]|[12]\d|3[01])$/.test(e.date)) continue;
       const title = e.title || e.short || '';
-      if (/마감|취소|휴강|모집\s*종료|코칭/.test(title)) continue;
+      if (/취소|휴강|코칭|1\s*[:대]\s*1/.test(title)) continue;
+      const closed = /마감|모집\s*종료/.test(title);
+      if (closed && e.cat !== 'oneday') continue;
       const lesson = title.match(/(\d+)\s*(?:차시|회차|주차)/)?.[1];
       if (e.cat === 'regular' && (lesson ? Number(lesson) !== 1 : !/개강|첫\s*수업/.test(title))) continue;
-      const match = e.time?.match(/^(\d{1,2}:\d{2})\s*[~–—-]\s*\d{1,2}:\d{2}$/);
-      if (!match) continue;
+      const match = String(e.time).match(/^((?:[01]?\d|2[0-3]):[0-5]\d)\s*[~–—-]\s*((?:[01]?\d|2[0-3]):[0-5]\d)$/);
+      if (!match || match[1].padStart(5,'0') >= match[2].padStart(5,'0')) continue;
       const start = Date.parse(e.date + 'T' + match[1].padStart(5,'0') + ':00+09:00');
       if (!Number.isFinite(start)) continue;
       const days = dates.get(e.cat);
       const current = days.get(e.date) || {starts:new Set(), split:false};
       current.starts.add(start);
       current.split ||= /오전|오후/.test(title);
+      current.closed ||= closed;
       days.set(e.date, current);
     }
     for (const link of courseLinks) {
@@ -87,7 +90,7 @@
       const labels = [];
       for (const [date, info] of [...dates.get(key)].sort(([a],[b]) => a.localeCompare(b))) {
         const available = key === 'oneday'
-          ? Math.min(...info.starts) > now && (!info.split || info.starts.size > 1)
+          ? !info.closed && Math.min(...info.starts) > now && (!info.split || info.starts.size > 1)
           : Math.max(...info.starts) > now;
         if (!available) continue;
         const day = '일월화수목금토'[new Date(date).getUTCDay()];
@@ -96,6 +99,9 @@
       const caption = labels.length ? labels.join(' · ') + (key === 'regular' ? ' 개강' : '') : '다음 일정 문의';
       const line = link.querySelector('strong');
       if (line.textContent !== caption) line.textContent = caption;
+      const quick = $('[data-quick="' + key + '"] small');
+      const shortCaption = labels.length > 2 ? labels[0] + ' 외 ' + (labels.length - 1) + '일' : caption;
+      if (quick.textContent !== shortCaption) quick.textContent = shortCaption;
     }
     status.textContent = '2027년 1월 · 한국 시간 기준 · 구글 캘린더 연동 중';
   }
@@ -117,6 +123,7 @@
       lastRead = Date.now();
     } catch {
       status.textContent = (lastRead ? '마지막으로 확인한 참고용 일정입니다. ' : '') + '최신 일정은 수강 신청 페이지에서 확인하세요.';
+      for (const label of $$('.quick-courses small')) label.textContent = '최신 일정 확인하기';
     } finally {
       clearTimeout(timer);
       busy = false;
@@ -128,4 +135,15 @@
   window.addEventListener('focus',() => { if(Date.now() - lastRead > 1000) refresh(); });
   setInterval(refresh,15000);
   refresh();
+
+  const mobileActions = $('.mobile-actions');
+  function updateActions() {
+    const community = $('.group-row').getBoundingClientRect();
+    mobileActions.hidden = $('.hero .actions').getBoundingClientRect().bottom > 55 ||
+      (community.bottom > 55 && community.top < innerHeight) ||
+      $('#final-cta').getBoundingClientRect().top < innerHeight;
+  }
+  const observer = new IntersectionObserver(updateActions, {rootMargin:'-55px 0px 0px'});
+  for (const el of $$('.hero .actions, .group-row, #final-cta, footer')) observer.observe(el);
+  updateActions();
 })();

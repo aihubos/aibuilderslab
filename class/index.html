@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="lab-class">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -12,10 +12,13 @@
   <link rel="icon" href="./assets/symbol.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="./class.css?v=20261221-7">
-  <script defer src="./class.js?v=20261221-5"></script>
+  <link rel="stylesheet" href="./class.css?v=20261224-1">
+  <script defer src="/site-config.js?v=20261224-1"></script>
+  <script defer src="./class.js?v=20261224-1"></script>
   <script defer src="./motion.js?v=20261221-2"></script>
   <script defer src="./rain.js?v=20261221-2"></script>
+  <link rel="stylesheet" href="/assets/home/lab.css?v=20261224-1">
+  <script defer src="/assets/home/lab.js?v=20261224-1"></script>
 </head>
 <body id="top">
   <canvas id="rain" aria-hidden="true"></canvas>
@@ -35,7 +38,7 @@
     <div class="wrap bar">
       <a class="brand" href="/" aria-label="AI 빌더스랩 홈"><img src="./assets/logo-dark.png" width="2172" height="724" alt="AI Builders Lab"></a>
       <nav id="nav" aria-label="페이지 메뉴">
-        <a href="#tracks">수업 안내</a><a href="#schedule">전체 일정</a><a href="#curriculum">커리큘럼</a><a href="#location">오시는 길</a><a href="#faq">자주 묻는 질문</a>
+        <a href="#tracks">수업 안내</a><a href="#schedule">전체 일정</a><a href="#curriculum">커리큘럼</a><a href="#location">오시는 길</a><a href="#faq">자주 묻는 질문</a><a href="/lounge/">라운지</a>
       </nav>
       <div class="header-actions">
         <button id="motion-control" aria-label="움직임 일시정지" hidden>
@@ -52,10 +55,11 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="opening"><i></i>2027년 1월 수강생 모집</p>
-          <h1 id="title">코딩 없이 만드는<br><em>나만의 AI 비서</em></h1>
-          <p class="lead">업무 자동화부터 홈페이지, 쇼츠 제작까지 직접 배워요.</p>
+          <h1 id="title">내게 맞는 <em>AI 수업</em></h1>
+          <p class="lead">AI 비서부터 홈페이지, 쇼츠까지 직접 만들어요.</p>
         </div>
         <div class="hero-art" aria-hidden="true">
+          <div class="orbit"><i></i></div>
           <img src="./assets/assistant.webp" srcset="./assets/assistant-sm.webp 480w, ./assets/assistant.webp 1080w" sizes="(max-width: 600px) 48vw, (max-width: 1050px) 46vw, 500px" width="1080" height="720" fetchpriority="high" alt="">
           <canvas id="mascot" width="1080" height="720" hidden></canvas>
         </div>
@@ -64,12 +68,17 @@
           <li><svg><use href="#people"/></svg>소규모 실습</li>
           <li><svg><use href="#laptop"/></svg>노트북 지참</li>
         </ul>
+        <div class="class-actions">
+          <a class="solid" href="#schedule"><svg aria-hidden="true"><use href="#cal"/></svg>월간 일정 보기</a>
+          <a class="btn daangn" data-daangn-group href="https://www.daangn.com/kr/group/978708/?utm_campaign=share_qr" target="_blank" rel="noopener noreferrer" aria-label="당근 모임 참여 (새 창)"><img src="/assets/daangn-logo-204.webp" width="204" height="103" alt="당근">모임 참여<svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
     </section>
 
     <section id="tracks" class="wrap courses" aria-labelledby="course-title">
       <div class="section-heading" id="apply">
         <h2 id="course-title">모집 중인 수업</h2>
+        <a class="compare-link" href="#curriculum">커리큘럼 비교 <svg aria-hidden="true"><use href="#chevron"/></svg></a>
       </div>
       <noscript><p>일정을 보려면 자바스크립트를 켜거나 상단 카카오톡으로 문의해 주세요.</p></noscript>
       <div class="cards" aria-live="polite">
@@ -79,7 +88,7 @@
           <h3>무료 설치 체험반</h3>
           <p class="blurb">Aside와 Grok 설치부터 첫 자동화까지</p>
           <div class="tuition"><strong>0원</strong></div>
-          <p class="dates"><svg><use href="#cal"/></svg><span>일정 확인 중</span></p>
+          <div class="dates"><span>일정 확인 중</span></div>
           <button class="pick" data-apply="free" aria-label="무료 설치 체험반 일정 선택 및 신청"><span>일정 선택하고 신청</span><span class="short-label" aria-hidden="true">신청</span><svg><use href="#next"/></svg></button>
         </article>
         <article data-course="regular">
@@ -88,7 +97,7 @@
           <h3>4주 정규 입문반</h3>
           <p class="blurb">AI 비서부터 나만의 대시보드까지</p>
           <div class="tuition"><strong>120,000원</strong><small>총 4회</small></div>
-          <p class="dates"><svg><use href="#cal"/></svg><span>일정 확인 중</span></p>
+          <div class="dates"><span>일정 확인 중</span></div>
           <button class="pick" data-apply="regular" aria-label="4주 정규 입문반 일정 선택 및 신청"><span>일정 선택하고 신청</span><span class="short-label" aria-hidden="true">신청</span><svg><use href="#next"/></svg></button>
         </article>
         <article data-course="oneday">
@@ -97,13 +106,12 @@
           <h3>하루 완성 원데이</h3>
           <p class="blurb">하루에 홈페이지와 영상까지 집중 실습</p>
           <div class="tuition"><strong>150,000원</strong><small class="discount">얼리버드 12만 원 · 1/3 23:59까지</small></div>
-          <p class="dates"><svg><use href="#cal"/></svg><span>일정 확인 중</span></p>
+          <div class="dates"><span>일정 확인 중</span></div>
           <button class="pick" data-apply="oneday" aria-label="하루 완성 원데이 일정 선택 및 신청"><span>일정 선택하고 신청</span><span class="short-label" aria-hidden="true">신청</span><svg><use href="#next"/></svg></button>
         </article>
       </div>
       <p id="month-status" class="sr" role="status"></p>
       <div class="track-links">
-        <a href="#schedule"><svg><use href="#cal"/></svg><span>전체 일정<span class="link-extra"> 보기</span></span><svg><use href="#chevron"/></svg></a>
         <a href="#more"><span><span class="link-extra">1:1 </span>코칭 · 모임<span class="link-extra"> 안내</span></span><svg><use href="#chevron"/></svg></a>
         <a class="group-shortcut" href="https://open.kakao.com/o/grZIANIi" target="_blank" rel="noopener noreferrer" aria-label="AI 빌더스랩 단체 카톡방 열기 (새 창)"><img class="talk-icon" src="./assets/kakaotalk.svg" width="24" height="24" alt="">단체 카톡방<svg><use href="#out"/></svg></a>
       </div>
@@ -253,7 +261,7 @@
   <footer>
     <div class="wrap"><a class="brand" href="/" aria-label="AI 빌더스랩 홈"><img src="./assets/logo-dark.png" width="2172" height="724" alt="AI Builders Lab"></a><span>AI빌더스랩 · 동탄 오피스</span><a href="#tracks">수업 선택하기 ↑</a></div>
   </footer>
-  <div class="dock" hidden><a href="#tracks" class="solid">수업 선택하고 신청하기<svg><use href="#next"/></svg></a></div>
+  <div class="dock" hidden><a href="#tracks" class="solid">수업 선택·신청<svg aria-hidden="true"><use href="#next"/></svg></a><a class="btn daangn" data-daangn-group href="https://www.daangn.com/kr/group/978708/?utm_campaign=share_qr" target="_blank" rel="noopener noreferrer" aria-label="당근 모임 참여 (새 창)"><img src="/assets/daangn-logo-204.webp" width="204" height="103" alt="당근">모임 참여<svg aria-hidden="true"><use href="#out"/></svg></a></div>
 
   <dialog id="enroll" aria-labelledby="apply-title">
     <div class="sheet-head">
@@ -263,6 +271,7 @@
     <div class="sheet-body">
       <fieldset id="options"><legend><span id="choice-title">희망 일정 선택</span> <small>2027년 · 한국 시간</small></legend><div id="choices"></div></fieldset>
       <p id="no-dates" hidden></p>
+      <p id="choice-summary" aria-live="polite" hidden></p>
       <label for="message">신청 문구</label>
       <textarea id="message" rows="4" readonly></textarea>
       <p class="howto">카카오톡이 열리면 문구를 <strong>붙여넣고 보내 주세요.</strong><br>담당자가 잔여석과 신청 확정 여부를 안내합니다.</p>

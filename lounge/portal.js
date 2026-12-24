@@ -60,10 +60,18 @@
   const results = document.getElementById('matches');
   const list = results.querySelector('.match-list');
   const more = document.getElementById('load-more');
+  const types = results.querySelector('.result-types');
+  const suggestions = document.querySelector('.suggestions');
+  const resultCount = document.getElementById('result-count');
   const records = new Map();
   const normalize = text => text.normalize('NFC').toLowerCase().replace(/\s/g, '');
   function add(label, title, url, keywords = '', newTab = false) {
-    records.set(url, {label, title, url, newTab, text:normalize([title,label,keywords].join(' '))});
+    const type = label.startsWith('리포트') ? '리포트'
+      : label.startsWith('프롬프트') ? '프롬프트'
+      : label.startsWith('커뮤니티') ? '커뮤니티' : label;
+    const name = normalize(title);
+    const detail = normalize(keywords);
+    records.set(url, {label, type, title, url, newTab, name, detail, text:name + detail + normalize(label)});
   }
   for (const el of document.querySelectorAll('.lesson-grid a, .links a, .videos a, .event-films a')) {
     const panel = el.closest('.lesson-grid');
@@ -81,9 +89,10 @@
     add('수강생 작품', link.getAttribute('aria-label'), link.getAttribute('href'));
   }
   add('커뮤니티', '빌더버스 입장', '/builderbus');
-  let loading, incomplete = false, limit = 8;
+  let loading, incomplete = false, pending = false, limit = 8, chosenType = '';
   function loadCatalogs() {
     if (loading) return;
+    pending = true;
     loading = Promise.allSettled([
       import('./community/lookbook-data.js').then(({BRANDS}) => {
         for (const brand of BRANDS) add('브랜드 룩북', [brand.brand_ko,brand.brand].filter(Boolean).join(' · '),
@@ -93,6 +102,7 @@
         for (const item of reports) add('리포트 · ' + item.category, item.title, item.url, item.summary);
       })
     ]).then(status => {
+      pending = false;
       incomplete = status.some(result => result.status === 'rejected');
       render();
     });
@@ -101,8 +111,33 @@
     const keywords = input.value.trim().toLowerCase().split(/\s+/).map(normalize);
     results.hidden = !keywords[0];
     if (results.hidden) return;
-    const hits = [...records.values()].filter(item => keywords.every(word => item.text.includes(word)));
-    document.getElementById('result-count').textContent = '검색 결과 ' + hits.length + '개';
+    // Prioritize a resource's own title over words shared by its whole category.
+    const term = keywords.join('');
+    function rank(item) {
+      if (item.name === term || item.name === term + '전체보기') return 0;
+      if (item.name.startsWith(term)) return 1;
+      if (keywords.every(word => item.name.includes(word))) return 2;
+      if (keywords.every(word => item.detail.includes(word))) return 3;
+      return 4;
+    }
+    const all = [...records.values()].filter(item => keywords.every(word => item.text.includes(word)))
+      .sort((a,b) => rank(a) - rank(b));
+    const counts = new Map([['', all.length]]);
+    for (const {type} of all) counts.set(type, (counts.get(type) || 0) + 1);
+    if (!counts.has(chosenType)) chosenType = '';
+    const hits = chosenType ? all.filter(item => item.type === chosenType) : all;
+    resultCount.textContent = pending ? '자료를 찾고 있어요' : '검색 결과 ' + hits.length + '개';
+    types.hidden = counts.size <= 2;
+    const focused = types.contains(document.activeElement) ? document.activeElement.dataset.type : undefined;
+    types.replaceChildren(...[...counts].map(([type, count]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.type = type;
+      btn.textContent = (type || '전체') + ' ' + count;
+      btn.setAttribute('aria-pressed', String(chosenType === type));
+      return btn;
+    }));
+    if (focused !== undefined) [...types.children].find(b => b.dataset.type === focused)?.focus({preventScroll:true});
     list.replaceChildren();
     for (const hit of hits.slice(0,limit)) {
       const link = document.createElement('a');
@@ -118,26 +153,52 @@
       link.append(label,title);
       list.append(link);
     }
-    if (!hits.length || incomplete) {
+    if ((!hits.length && !pending) || incomplete) {
       const notice = document.createElement('p');
       notice.textContent = incomplete ? '일부 목록을 불러오지 못했어요. 아래 메뉴에서 자료를 열어 보세요.' : '검색어를 줄이거나 다른 단어로 찾아보세요.';
       list.append(notice);
     }
     more.hidden = hits.length <= limit;
   }
+  types.addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    chosenType = button.dataset.type;
+    limit = 8;
+    render();
+  });
+  suggestions.hidden = false;
+  suggestions.addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    input.value = button.textContent;
+    input.form.requestSubmit();
+  });
+  function search() {
+    chosenType = '';
+    limit = 8;
+    loadCatalogs();
+    render();
+  }
   input.addEventListener('focus', loadCatalogs);
-  input.addEventListener('input', () => { limit = 8; loadCatalogs(); render(); });
+  input.addEventListener('input', search);
   input.form.addEventListener('submit', event => {
     event.preventDefault();
     if (!input.value.trim()) return input.focus();
-    loadCatalogs();
-    render();
-    input.blur();
+    search();
+    resultCount.focus({preventScroll:true});
     results.scrollIntoView({block:'start'});
   });
   more.addEventListener('click', () => { limit += 16; render(); });
   function clear() { input.value = ''; render(); input.focus(); }
   document.getElementById('reset-query').addEventListener('click', clear);
   input.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+  document.addEventListener('keydown', event => {
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.isComposing ||
+        event.target.closest('input, textarea, [contenteditable]')) return;
+    event.preventDefault();
+    input.focus();
+    input.select();
+  });
   if (input.value) { loadCatalogs(); render(); }
 })();

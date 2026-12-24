@@ -452,3 +452,111 @@ a.story:hover{background:#f2f7ff;border-color:#a8cfff}
  .review-links{gap:12px}
  .review-links button,.review-links a{font-size:13px}
 }
+
+/* Entry points and calendar overview */
+:root {--action:#176be4;--soft:#f4f7fb;--line:#e9edf3}
+.bar nav a:not([aria-current]) {color:#424d5e}
+.hero {background:linear-gradient(132deg,#fff 10%,#f6fbff 43%,#eaf4ff 100%);padding-bottom:66px}
+.hero:before {background:radial-gradient(ellipse 36% 55% at 73% 46%,#b7daffb3,transparent)}
+.intro {min-height:clamp(410px,36vw,515px);padding-block:clamp(35px,4vw,58px)}
+.eyebrow {color:var(--action);font-weight:710}
+h1 {font-weight:800;letter-spacing:-.055em;line-height:1.2;margin:18px 0}
+.hero-description p {color:#4e5968;font-size:clamp(16px,1.36vw,20px);font-weight:510}
+.hero-description .actions {gap:10px;margin-top:26px}
+.actions .btn {font-size:clamp(15px,1.3vw,18px);min-height:56px;border-radius:17px;padding-inline:clamp(15px,1.52vw,24px);white-space:nowrap}
+.actions .primary,.mobile-actions .primary {background:var(--accent);box-shadow:0 7px 16px #3182f62b}
+.hero .hero-description .office-enter {
+  border:0;background:transparent;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;
+  font-size:clamp(14px,1.1vw,16px);font-weight:675;color:#2267c6;white-space:nowrap;
+  padding-inline:10px;border-radius:14px;transition:background .2s;
+}
+.hero-description .office-enter svg:last-child {width:1em}
+.hero-description .visit-counts {margin-top:18px;font-size:13px}
+.quick-courses {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;
+  border-radius:28px;box-shadow:0 12px 42px #1c457315,0 1px 4px #2149780a;
+  padding:14px;margin-top:-60px;position:relative;isolation:isolate;
+}
+.quick-courses a {
+  display:flex;align-items:center;gap:clamp(9px,1.4vw,20px);padding:17px clamp(13px,1.7vw,27px);
+  position:relative;border-radius:18px;transition:background .2s,transform .2s;
+}
+.quick-courses a+a:before {content:"";position:absolute;left:0;width:1px;height:58%;background:#ebeff4}
+.quick-courses img {width:clamp(48px,4.5vw,64px);height:auto;transition:transform .35s var(--ease)}
+.quick-courses span {display:grid;gap:3px}
+.quick-courses strong {font-size:clamp(17px,1.48vw,21px);font-weight:740;letter-spacing:-.035em}
+.quick-courses small {font-size:clamp(14px,1.1vw,16px);font-weight:590;color:#4e617b;letter-spacing:-.025em}
+.quick-courses svg {margin-left:auto;color:#97a7bb;flex:none;transition:transform .25s}
+#builderbus {padding-top:clamp(44px,5vw,70px)}
+.office-film a {box-shadow:0 12px 32px #192c4714}
+.office-link {border-radius:14px;padding:0 16px;font-size:16px;background:#eaf3ff}
+.shortcuts a,.story {background:#f6f8fb;border-color:transparent}
+.courses {border-color:transparent;box-shadow:0 5px 22px #2942540a}
+.courses .when strong {color:var(--action)}
+.group-row .daangn {background:#fff6ef;border-color:#ffdec7}
+.mobile-actions {display:none}
+@media(hover:hover) {
+  .hero .hero-description .office-enter:hover {background:#e4f0ff;color:#125dc6}
+  .actions .primary:hover,.mobile-actions .primary:hover {background:#105fcf;transform:translateY(-2px)}
+  .quick-courses a:hover,.quick-courses a:focus-visible {background:#f1f7ff}
+  .quick-courses a:hover img {transform:translateY(-4px) rotate(-6deg)}
+  .quick-courses a:hover svg {transform:translateX(3px);color:var(--accent)}
+}
+@media(min-width:601px) and (max-width:1050px) {
+  .intro {grid-template-columns:54% 46%}
+  .hero-description .actions {display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;gap:8px}
+  .hero-description .actions .btn {padding-inline:14px;min-height:48px;gap:6px;font-size:15px}
+  .hero .hero-description .office-enter {min-height:38px;padding-inline:4px}
+  .quick-courses {padding:9px}
+  .quick-courses a {padding:15px 9px;gap:9px}
+  .quick-courses svg {display:none}
+  .quick-courses small {font-size:13px}
+}
+@media(max-width:767px) {
+  .quick-courses {grid-template-columns:1fr;padding:5px 17px;border-radius:22px;margin-top:-50px}
+  .quick-courses a {padding:12px 0;gap:9px;min-height:62px}
+  .quick-courses a+a:before {top:0;left:0;width:100%;height:1px}
+  .quick-courses img {width:38px}
+  .quick-courses span {flex:1;display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+  .quick-courses strong {font-size:16px}
+  .quick-courses small {font-size:13px;font-weight:580}
+  .quick-courses svg {width:16px}
+  .hero {padding-bottom:50px}
+  #builderbus {padding-top:28px}
+  .office-link {padding-inline:11px;min-height:38px}
+  .mobile-actions {
+    display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:8;
+    background:#ffffffed;backdrop-filter:blur(16px);box-shadow:0 -4px 20px #192b420d;
+    padding:10px var(--gutter) max(10px,env(safe-area-inset-bottom));gap:8px;
+  }
+  .mobile-actions .btn {padding-inline:5px;gap:5px;min-height:48px;font-size:15px;border-radius:14px}
+  .menu-open .mobile-actions {display:none}
+  html {scroll-padding-bottom:90px}
+}
+@media(max-width:600px) {
+  .hero:before {background:radial-gradient(ellipse 75% 37% at 50% 47%,#c5e2ff,transparent)}
+  .hero-description p {font-size:clamp(14px,3.8vw,17px)}
+  h1 {font-size:clamp(32px,9.55vw,49px);margin:11px 0 0}
+  .intro {padding:26px 0 20px;min-height:0}
+  .hero-art {width:clamp(200px,60vw,290px);margin:12px 0}
+  .hero-description .actions {margin:18px auto 0;gap:8px;display:grid;grid-template-columns:1fr 1fr}
+  .hero-description .actions .btn {min-height:49px;border-radius:15px}
+  .hero .hero-description .office-enter {grid-column:1/-1;min-height:38px;padding-inline:8px;justify-self:center}
+  .hero-description .visit-counts {margin:3px 0 0;color:#627087;font-size:12px}
+  .quick-courses {padding:4px 14px}
+  .quick-courses a {gap:7px}
+  .quick-courses small {font-size:clamp(12px,3.25vw,14px)}
+  .quick-courses strong {font-size:clamp(14px,3.95vw,17px)}
+  .group-row .daangn img {height:23px}
+}
+@media(max-width:410px) {
+  .quick-courses svg {width:14px}
+  .quick-courses img {width:33px}
+}
+@media(max-width:360px) {
+  .quick-courses span {display:grid;gap:0}
+  .quick-courses svg {display:block}
+  .quick-courses a {padding-block:7px}
+  .mobile-actions .btn {font-size:14px}
+}

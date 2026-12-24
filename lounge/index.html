@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="lab-lounge">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -18,14 +18,16 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="portal.css?v=20261222-gdweb">
-  <script defer src="/site-config.js?v=20261203"></script>
+  <link rel="stylesheet" href="portal.css?v=20261224-1">
+  <script defer src="/site-config.js?v=20261224-1"></script>
   <script type="module" src="lounge.js"></script>
   <script defer src="/class/motion.js?v=20261221-2"></script>
   <script defer src="/class/rain.js?v=20261221-2"></script>
-  <script defer src="portal.js?v=20261222-gdweb"></script>
+  <script defer src="portal.js?v=20261224-1"></script>
   <link rel="stylesheet" href="/assets/home/event-film.css?v=20261221-1">
   <link rel="stylesheet" href="/lounge/showcase/cohort-cards.css?v=20261221-4cohorts">
+  <link rel="stylesheet" href="/assets/home/lab.css?v=20261224-1">
+  <script defer src="/assets/home/lab.js?v=20261224-1"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -80,10 +82,11 @@
       <canvas id="rain" aria-hidden="true"></canvas>
       <div class="wrap intro">
         <div class="headline">
-          <p class="eyebrow"><i></i>AI BUILDERS LAB</p>
+          <p class="eyebrow"><i></i>AI 빌더스랩 자료실</p>
           <h1 id="hero-title">빌더스 <em>라운지</em></h1>
         </div>
         <div class="hero-art" aria-hidden="true">
+          <div class="orbit"><i></i></div>
           <div class="robot">
             <img src="/class/assets/assistant.webp" srcset="/class/assets/assistant-sm.webp 480w, /class/assets/assistant.webp 1080w" sizes="(max-width:600px) 63vw, (max-width:1200px) 44vw, 490px" width="1080" height="720" fetchpriority="high" alt="">
             <canvas id="mascot" width="1080" height="720" hidden></canvas>
@@ -91,16 +94,24 @@
           <svg class="spark s1"><use href="#star"/></svg><svg class="spark s2"><use href="#star"/></svg><svg class="spark s3"><use href="#star"/></svg>
         </div>
         <div class="description">
-          <p>수업에서 쓴 자료를 찾고, 직접 만든 작품을 나눠요.</p>
+          <p>수업 자료를 찾고, 직접 만든 작품을 나눠요.</p>
           <form id="finder" role="search">
             <input id="query" type="search" placeholder="교재, 프롬프트, 브랜드, 리포트 검색" aria-label="라운지 자료 검색" maxlength="100" autocomplete="off" aria-controls="matches">
             <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
           </form>
+          <div class="suggestions" role="group" aria-label="추천 검색어" hidden>
+            <span>추천 검색</span>
+            <button type="button">웹 디자인</button>
+            <button type="button">프롬프트</button>
+            <button type="button">브랜드 룩북</button>
+            <button type="button">AI 비서</button>
+          </div>
         </div>
       </div>
     </section>
     <section class="wrap" id="matches" hidden aria-labelledby="result-count">
-      <div class="heading"><h2 id="result-count" aria-live="polite">검색 결과</h2><button class="more" id="reset-query">검색 닫기 ×</button></div>
+      <div class="heading"><h2 id="result-count" tabindex="-1" aria-live="polite">검색 결과</h2><button class="more" id="reset-query">검색 닫기 ×</button></div>
+      <div class="result-types" role="group" aria-label="자료 종류별로 검색 결과 좁히기" hidden></div>
       <div class="match-list"></div>
       <button class="more" id="load-more" hidden>결과 더 보기 ＋</button>
     </section>
