@@ -722,7 +722,6 @@ h1 {font-size:clamp(44px,4.55vw,65px);font-weight:800;letter-spacing:-.053em;mar
 .coach-price{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;justify-content:flex-end}
 .coach-price strong{font-size:clamp(23px,1.96vw,28px);font-weight:760;letter-spacing:-.033em;line-height:1.25}
 .coach-price small{color:#b8bec8;font-size:14px;font-weight:550}
-.coach-perk{font-size:13px;font-weight:620;color:var(--lime)}
 .coach-apply .solid{margin-top:9px;min-height:48px}
 @media(max-width:760px){
   .coaching{grid-template-columns:auto minmax(0,1fr);gap:12px 14px;border-radius:16px;padding:18px 20px;margin-top:10px}
