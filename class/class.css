@@ -743,3 +743,11 @@ footer .wrap a{white-space:nowrap}
 @media(max-width:760px){
   footer .foot-extra{display:none}
 }
+/* The lead must stay on one line; a second line makes the hero art spill past the viewport. */
+@media(max-width:359px){
+  .lead-extra{display:none}
+}
+@media(max-width:374px){
+  footer .wrap{gap:12px;font-size:13px}
+  footer .brand{width:94px}
+}
