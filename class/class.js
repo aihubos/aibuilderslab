@@ -14,6 +14,10 @@ const courses = {
   regular: {title:'4주 정규 입문반', detail:'총 120,000원 · 주 1회 2시간씩 4회'},
   oneday: {title:'하루 완성 원데이', detail:'하루 150,000원 · 1/3(일) 23:59까지 120,000원'},
   online: {title:'격주 온라인 미팅', detail:'무료 · 온라인 AI 활용 사례 나눔'},
+  coaching: {
+    title:'1:1 맞춤 코칭', detail:'1시간 40,000원 · 30분 20,000원 · 일정 협의',
+    inquiry:'배우고 싶은 주제와 가능한 일정을 상담하고 싶어요.'
+  },
   mogakco: {
     title:'모각코', detail:'5,000원 · 정기 모임',
     inquiry:'참여할 수 있는 일정을 알려 주세요.'

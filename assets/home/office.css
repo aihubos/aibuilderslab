@@ -46,7 +46,7 @@
   .hero-description .actions .btn{padding-inline:14px}
 }
 @media(min-width:768px) and (max-width:865px){
-  .bar nav a[href="#business"]{display:none}
+  .bar nav .office-nav{display:none}
 }
 @media(max-width:767px){
   .bar nav.is-open{max-height:calc(100dvh - var(--header));overflow-y:auto}

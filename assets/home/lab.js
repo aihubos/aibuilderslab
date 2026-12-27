@@ -49,7 +49,21 @@
     stage.style.setProperty('--shift-y', ((event.clientY - rect.top) / rect.height - .5) * 14 + 'px');
   });
   hero.addEventListener('pointerleave', resetStage);
-  document.getElementById('motion-control').addEventListener('click', resetStage);
+  const motionControl = document.getElementById('motion-control');
+  motionControl.addEventListener('click', resetStage);
+  // Narrow headers hide the round toggle; a text button elsewhere drives the same control.
+  const proxies = [...document.querySelectorAll('[data-motion-proxy]')];
+  if (proxies.length) {
+    const label = () => proxies.forEach(button => {
+      button.textContent = root.dataset.motion === 'paused' ? '움직임 재생' : '움직임 멈추기';
+    });
+    proxies.forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', () => motionControl.click());
+    });
+    new MutationObserver(label).observe(root, {attributes:true, attributeFilter:['data-motion']});
+    label();
+  }
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
