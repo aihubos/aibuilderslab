@@ -173,7 +173,8 @@ header a.header-kakao .one-mark {height:32px}
    Below 1101px the motion toggle is offered in the footer instead. */
 @media(min-width:1320px) {
   .lab-home .bar {gap:16px}
-  .lab-home .bar nav {gap:23px}
+  .lab-home .bar nav {gap:20px}
+  .lab-home .bar nav a {font-size:15px}
   .lab-home header .tools {gap:8px}
   .lab-home .bar .tools .btn {padding-inline:15px}
 }
@@ -304,4 +305,19 @@ header a.header-kakao .one-mark {height:32px}
   .lab-home .quick-courses {grid-template-columns:repeat(2,minmax(0,1fr))}
   .lab-home .quick-courses a:nth-child(3):before {display:none}
   .lab-home .quick-courses a:nth-child(n+3) {border-top:1px solid #ebeff4;border-radius:0 0 18px 18px}
+}
+
+/* Nine menu items: on narrow tablets the reports link stays and the lounge link steps aside. */
+@media(min-width:768px) and (max-width:865px) {
+  .lab-home .bar nav a.lounge-link {display:none}
+  .lab-home .bar nav a.reports-link {margin-left:.55em}
+  .lab-home .bar nav a.reports-link::before {
+    content:"";position:absolute;left:-.62em;top:50%;width:1px;height:13px;translate:-50% -50%;background:#d3d9e2;
+  }
+}
+@media(min-width:1041px) and (max-width:1127px) {
+  .lab-home .bar nav a[href="#community"] {display:none}
+}
+@media(min-width:866px) and (max-width:887px) {
+  .lab-home .bar nav .office-nav {display:none}
 }
