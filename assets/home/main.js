@@ -99,9 +99,6 @@
       const caption = labels.length ? labels.join(' · ') + (key === 'regular' ? ' 개강' : '') : '다음 일정 문의';
       const line = link.querySelector('strong');
       if (line.textContent !== caption) line.textContent = caption;
-      const quick = $('[data-quick="' + key + '"] small');
-      const shortCaption = labels.length > 2 ? labels[0] + ' 외 ' + (labels.length - 1) + '일' : caption;
-      if (quick.textContent !== shortCaption) quick.textContent = shortCaption;
     }
     status.textContent = '2027년 1월 · 한국 시간 기준 · 구글 캘린더 연동 중';
   }
@@ -123,7 +120,6 @@
       lastRead = Date.now();
     } catch {
       status.textContent = (lastRead ? '마지막으로 확인한 참고용 일정입니다. ' : '') + '최신 일정은 수강 신청 페이지에서 확인하세요.';
-      for (const label of $$('.quick-courses small')) label.textContent = '최신 일정 확인하기';
     } finally {
       clearTimeout(timer);
       busy = false;

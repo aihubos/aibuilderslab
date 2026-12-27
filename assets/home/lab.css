@@ -288,3 +288,20 @@ header a.header-kakao .one-mark {height:32px}
   .place-actions .kakao-one {grid-column:1/-1}
   .place-actions .btn {padding-inline:8px}
 }
+
+/* Quick course strip: four courses, described by format instead of dates. */
+@media(min-width:768px) {
+  .lab-home .quick-courses {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lab-home .quick-courses a {gap:clamp(8px,1vw,15px);padding:17px clamp(9px,1.15vw,18px)}
+  .lab-home .quick-courses img {width:clamp(44px,4vw,58px)}
+  .lab-home .quick-courses strong {font-size:clamp(16px,1.36vw,19px);white-space:nowrap}
+  .lab-home .quick-courses small {font-size:clamp(13px,1.02vw,15px);white-space:nowrap}
+}
+@media(min-width:768px) and (max-width:1199px) {
+  .lab-home .quick-courses svg {display:none}
+}
+@media(min-width:768px) and (max-width:1023px) {
+  .lab-home .quick-courses {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lab-home .quick-courses a:nth-child(3):before {display:none}
+  .lab-home .quick-courses a:nth-child(n+3) {border-top:1px solid #ebeff4;border-radius:0 0 18px 18px}
+}
