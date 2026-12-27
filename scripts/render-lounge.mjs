@@ -30,7 +30,6 @@ function esc(value) {
 }
 
 const won = (value) => `${Number(value).toLocaleString("ko-KR")}원`;
-const placeholder = (text) => `<span class="lx-placeholder">${esc(text)}</span>`;
 
 async function siteConfig() {
   const source = await readFile(resolve(root, "site-config.js"), "utf8");
@@ -148,10 +147,9 @@ function recruitHtml(kakao, assets) {
   const status = RECRUIT_STATUS[RECRUIT.status] || RECRUIT_STATUS.waitlist;
   const label = RECRUIT.label || "다음 기수";
   const hasCount = Number.isInteger(RECRUIT.applicants);
-  const rows = [
-    `<div><dt>정원</dt><dd>${esc(RECRUIT.capacity)}명</dd></div>`,
-    `<div><dt>현재 신청</dt><dd>${hasCount ? `${esc(RECRUIT.applicants)}명` : placeholder("인원 입력 필요")}</dd></div>`,
-  ];
+  // 모르는 값은 "입력 필요" 같은 운영자용 표시 없이 항목째 숨깁니다.
+  const rows = [`<div><dt>정원</dt><dd>${esc(RECRUIT.capacity)}명</dd></div>`];
+  if (hasCount) rows.push(`<div><dt>현재 신청</dt><dd>${esc(RECRUIT.applicants)}명</dd></div>`);
   if (hasCount && RECRUIT.status === "open") {
     rows.push(`<div><dt>남은 자리</dt><dd>${Math.max(0, RECRUIT.capacity - RECRUIT.applicants)}명</dd></div>`);
   }
@@ -173,9 +171,8 @@ function recruitHtml(kakao, assets) {
 }
 
 function factRow(label, value, note) {
-  const body = value != null && value !== ""
-    ? `${esc(value)}${note ? `<small>${esc(note)}</small>` : ""}`
-    : placeholder(`${label} 입력 필요`);
+  if (value == null || value === "") return "";
+  const body = `${esc(value)}${note ? `<small>${esc(note)}</small>` : ""}`;
   return `<div><dt>${esc(label)}</dt><dd>${body}</dd></div>`;
 }
 
@@ -189,10 +186,10 @@ function cohortHtml(cohort, kakao, assets) {
   const status = COHORT_STATUS[cohort.status];
   const statusBadge = status
     ? `<span class="${["lx-badge", status[1]].filter(Boolean).join(" ")}">${status[0]}</span>`
-    : placeholder("모집 상태 입력 필요");
+    : "";
   const graduates = Number.isInteger(cohort.graduates)
     ? `<span class="lx-badge lx-badge-count">수료생 ${cohort.graduates}명</span>`
-    : placeholder("수료생 수 입력 필요");
+    : "";
   const facts = [
     factRow("대상", cohort.target),
     factRow("일정", cohort.schedule),
@@ -200,7 +197,13 @@ function cohortHtml(cohort, kakao, assets) {
     factRow("교육비", cohort.price != null ? `정규 교육비 ${won(cohort.price)}` : null, cohort.priceNote),
     factRow("정원", cohort.capacity != null ? `${cohort.capacityUnit ? `${cohort.capacityUnit} ` : ""}${cohort.capacity}명` : null),
     factRow("신청 마감", cohort.deadline),
-  ];
+  ].filter(Boolean);
+  const summary = cohort.summary ? `
+              <p>${esc(cohort.summary)}</p>` : "";
+  const factList = facts.length ? `
+              <dl class="lx-facts">
+                ${facts.join("\n                ")}
+              </dl>` : "";
   const flow = cohort.flow?.length
     ? `
               <p class="lx-cohort-note">${esc(cohort.flowTitle || "진행 흐름")}</p>
@@ -217,12 +220,8 @@ function cohortHtml(cohort, kakao, assets) {
   return `
             <article class="lx-cohort" id="cohort-${esc(cohort.id)}" aria-labelledby="cohort-${esc(cohort.id)}-title">
               <div class="lx-cohort-head"><h3 id="cohort-${esc(cohort.id)}-title">${esc(cohort.label)}</h3>${statusBadge}</div>
-              <p class="lx-cohort-badges">${graduates}<a class="lx-badge lx-badge-blue" href="/lounge/showcase/?cohort=${esc(cohort.id)}" data-entries-badge="${esc(cohort.id)}">작품 보기</a></p>
-              <p>${cohort.summary ? esc(cohort.summary) : placeholder("한 줄 소개 입력 필요")}</p>
-              <dl class="lx-facts">
-                ${facts.join("\n                ")}
-              </dl>${flow}${pending ? `
-              <p class="lx-cohort-note">‘확정 전’ 항목은 정해지는 대로 이곳에 안내합니다. 먼저 궁금하면 카카오톡으로 물어보세요.</p>` : ""}
+              <p class="lx-cohort-badges">${graduates}<a class="lx-badge lx-badge-blue" href="/lounge/showcase/?cohort=${esc(cohort.id)}" data-entries-badge="${esc(cohort.id)}">작품 보기</a></p>${summary}${factList}${flow}${pending ? `
+              <p class="lx-cohort-note">아직 정해지지 않은 내용은 정해지는 대로 이곳에 안내합니다. 먼저 궁금하면 카카오톡으로 물어보세요.</p>` : ""}
               <div class="lx-cohort-foot">${curriculum}${action}</div>
             </article>`;
 }
@@ -234,7 +233,7 @@ function cohortsHtml(kakao, assets) {
             <div>
               <p class="lx-kicker">COHORTS</p>
               <h2 class="lx-title" id="cohorts-title">${esc(COURSE.name)}</h2>
-              <p class="lx-lead">${esc(COURSE.description)} ‘확정 전’ 표시가 있는 항목은 아직 정해지지 않은 내용이에요.</p>
+              <p class="lx-lead">${esc(COURSE.description)}</p>
             </div>
           </div>
           <nav class="lx-cohort-tabs" aria-label="기수 바로가기">${tabs}</nav>
@@ -244,10 +243,11 @@ function cohortsHtml(kakao, assets) {
 }
 
 function faqHtml(items, { wrap }) {
-  const rows = items.map((item, index) => `
+  // 답이 아직 없는 질문은 화면에도 싣지 않습니다. (검색용 데이터 faqLd와 같은 기준)
+  const rows = items.filter((item) => item.a).map((item, index) => `
               <div class="lx-faq-item" id="faq-${index + 1}">
                 <dt>${esc(item.q)}</dt>
-                <dd>${item.a ? esc(item.a) : placeholder("답변 준비 중")}</dd>
+                <dd>${esc(item.a)}</dd>
               </div>`).join("");
   const inner = `
             <div class="lx-section-head">

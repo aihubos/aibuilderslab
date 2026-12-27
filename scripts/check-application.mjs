@@ -176,7 +176,8 @@ expect(loungeHtml.includes('class="lx-recruit ') && loungeHtml.includes(RECRUIT_
 expect(/class="lx-recruit [^"]*"[\s\S]*?data-config-link="kakaoProfile"/.test(loungeHtml), "모집 상태 카드에 카카오톡 버튼이 없습니다.");
 expect(loungeHtml.indexOf("lx-recruit") < loungeHtml.indexOf("SAMPLE VIDEOS"), "모집 상태가 홈 첫 화면 히어로에 있지 않습니다.");
 expect(cohortData.every((cohort) => applyHtml.includes(`data-entries-badge="${cohort.id}"`)), "기수별 결과물 수 배지가 없습니다.");
-expect(cohortData.every((cohort) => applyHtml.includes(Number.isInteger(cohort.graduates) ? `수료생 ${cohort.graduates}명` : "수료생 수 입력 필요")), "기수별 수료생 배지가 없습니다.");
+expect(cohortData.every((cohort) => !Number.isInteger(cohort.graduates) || applyHtml.includes(`수료생 ${cohort.graduates}명`)), "기수별 수료생 배지가 없습니다.");
+expect(!/입력 필요|답변 준비 중/.test(applyHtml), "기수 신청 페이지에 운영자용 빈칸 표시가 남아 있습니다.");
 const statsScript = await readFile(resolve(root, "lounge/data/stats.js"), "utf8");
 expect(statsScript.includes('"/lounge/api/stats"') && !/method:\s*"(POST|PUT|PATCH|DELETE)"/.test(statsScript), "기수 통계는 읽기 전용 /stats API를 써야 합니다.");
 expect(showcaseScript.includes("/like`") && showcaseScript.includes("이 빌더에게 질문하기") && showcaseScript.includes("safeContactUrl"), "결과물 카드 반응(좋아요·질문하기)이 없습니다.");
